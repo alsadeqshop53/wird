@@ -8,20 +8,23 @@ import {
 import { buildAppGiftShareMessage } from './shareUtils';
 import { createEmptyDailyLog } from './wirdLogic';
 
+// الأحد ٢٠ ديسمبر ٢٠٢٦ — يوم ثابت يجعل دوران الافتتاحيات محدداً في الاختبارات
+const SUNDAY = new Date(2026, 11, 20);
+
 test('getTimeOfDaySanctuaryContext maps all 6 Islamic periods cleanly with optional display name', () => {
-  assert.equal(getTimeOfDaySanctuaryContext(4, 'علي').periodKey, 'fajr_dawn');
-  assert.match(getTimeOfDaySanctuaryContext(4, 'علي').greetingAr, /فجرٌ مبارك يا علي/);
-  assert.equal(getTimeOfDaySanctuaryContext(4, '').greetingAr, 'فجرٌ مبارك');
-  assert.doesNotMatch(getTimeOfDaySanctuaryContext(22, '').greetingAr, /علي/);
+  assert.equal(getTimeOfDaySanctuaryContext(4, 'علي', SUNDAY).periodKey, 'fajr_dawn');
+  assert.match(getTimeOfDaySanctuaryContext(4, 'علي', SUNDAY).greetingAr, /فجرٌ مبارك يا علي/);
+  assert.equal(getTimeOfDaySanctuaryContext(4, '', SUNDAY).greetingAr, 'فجرٌ مبارك');
+  assert.doesNotMatch(getTimeOfDaySanctuaryContext(22, '', SUNDAY).greetingAr, /علي/);
 
-  assert.equal(getTimeOfDaySanctuaryContext(9, 'علي').periodKey, 'morning_duha');
-  assert.match(getTimeOfDaySanctuaryContext(9, 'علي').greetingAr, /صباح النور/);
+  assert.equal(getTimeOfDaySanctuaryContext(9, 'علي', SUNDAY).periodKey, 'morning_duha');
+  assert.match(getTimeOfDaySanctuaryContext(9, 'علي', SUNDAY).greetingAr, /صباح النور/);
 
-  assert.equal(getTimeOfDaySanctuaryContext(13, 'علي').periodKey, 'midday_dhuhr');
-  assert.equal(getTimeOfDaySanctuaryContext(16, 'علي').periodKey, 'afternoon_asr');
-  assert.equal(getTimeOfDaySanctuaryContext(19, 'علي').periodKey, 'sunset_maghrib');
-  assert.equal(getTimeOfDaySanctuaryContext(22, 'علي').periodKey, 'night_isha');
-  assert.equal(getTimeOfDaySanctuaryContext(1, 'علي').periodKey, 'night_isha');
+  assert.equal(getTimeOfDaySanctuaryContext(13, 'علي', SUNDAY).periodKey, 'midday_dhuhr');
+  assert.equal(getTimeOfDaySanctuaryContext(16, 'علي', SUNDAY).periodKey, 'afternoon_asr');
+  assert.equal(getTimeOfDaySanctuaryContext(19, 'علي', SUNDAY).periodKey, 'sunset_maghrib');
+  assert.equal(getTimeOfDaySanctuaryContext(22, 'علي', SUNDAY).periodKey, 'night_isha');
+  assert.equal(getTimeOfDaySanctuaryContext(1, 'علي', SUNDAY).periodKey, 'night_isha');
 });
 
 test('buildAppGiftShareMessage personalizes loved-one name, note, and link cleanly under Wird brand', () => {
@@ -112,4 +115,12 @@ test('computeTodayUnifiedPulse calculates core milestones, fard prayers, and raw
   assert.equal(pulse.rawatibTotal, 12);
   assert.equal(pulse.istighfarCount, 45);
   assert.equal(pulse.salawatCount, 30);
+});
+
+test('warm greetings rotate deterministically across weekdays', () => {
+  const monday = new Date(2026, 11, 21);
+  const sunday = getTimeOfDaySanctuaryContext(22, '', SUNDAY).greetingAr;
+  const mondayGreeting = getTimeOfDaySanctuaryContext(22, '', monday).greetingAr;
+  assert.notEqual(sunday, mondayGreeting);
+  assert.equal(sunday, 'ليلة هادئة بحفظ الله');
 });

@@ -1,6 +1,7 @@
 import type { DailyWirdLog } from '../types/wird';
 import { computeRawatibSummary } from './superCompanionLogic';
 import { formatArabicNumber, getDailyCompletionStats } from './wirdLogic';
+import { pickWarmGreeting } from '../data/humanVoiceMessages';
 
 export type SanctuaryPeriodKey =
   | 'fajr_dawn'
@@ -58,16 +59,18 @@ export type TodayViewMode = 'all' | 'essentials' | 'worship';
  */
 export function getTimeOfDaySanctuaryContext(
   hour: number,
-  displayName = ''
+  displayName = '',
+  date: Date = new Date()
 ): SanctuaryTimeContext {
   const safeName = (displayName || '').trim();
   const suffix = safeName ? ` يا ${safeName}` : '';
   const normalizedHour = ((Math.floor(hour) % 24) + 24) % 24;
+  const weekdayIndex = date && !Number.isNaN(date.getTime()) ? date.getDay() : 0;
 
   if (normalizedHour >= 3 && normalizedHour < 6) {
     return {
       periodKey: 'fajr_dawn',
-      greetingAr: `فجرٌ مبارك${suffix}`,
+      greetingAr: `${pickWarmGreeting('fajr_dawn', weekdayIndex)}${suffix}`,
       subtitleAr: 'ساعات السحر والفجر مفتاح البركة والطمأنينة طوال اليوم',
       periodLabelAr: 'وقت الفجر والسحر',
     };
@@ -76,7 +79,7 @@ export function getTimeOfDaySanctuaryContext(
   if (normalizedHour >= 6 && normalizedHour < 12) {
     return {
       periodKey: 'morning_duha',
-      greetingAr: `صباح النور والبركة${suffix}`,
+      greetingAr: `${pickWarmGreeting('morning_duha', weekdayIndex)}${suffix}`,
       subtitleAr: 'ابدأ يومك بحصن الذكر وتيسير الله وبركة الضحى',
       periodLabelAr: 'وقت الصبح والضحى',
     };
@@ -85,7 +88,7 @@ export function getTimeOfDaySanctuaryContext(
   if (normalizedHour >= 12 && normalizedHour < 15) {
     return {
       periodKey: 'midday_dhuhr',
-      greetingAr: `طاب نهارك بالسكينة${suffix}`,
+      greetingAr: `${pickWarmGreeting('midday_dhuhr', weekdayIndex)}${suffix}`,
       subtitleAr: 'لحظات ذكر هادئة في منتصف اليوم تجدّد القلب والهمّة',
       periodLabelAr: 'منتصف النهار',
     };
@@ -94,7 +97,7 @@ export function getTimeOfDaySanctuaryContext(
   if (normalizedHour >= 15 && normalizedHour < 18) {
     return {
       periodKey: 'afternoon_asr',
-      greetingAr: `مساء السكينة واليسر${suffix}`,
+      greetingAr: `${pickWarmGreeting('afternoon_asr', weekdayIndex)}${suffix}`,
       subtitleAr: 'وقت آخر النهار بابٌ لتهليل المساء وأذكار التحصين',
       periodLabelAr: 'وقت العصر وآخر النهار',
     };
@@ -103,7 +106,7 @@ export function getTimeOfDaySanctuaryContext(
   if (normalizedHour >= 18 && normalizedHour < 20) {
     return {
       periodKey: 'sunset_maghrib',
-      greetingAr: `مساء الطمأنينة${suffix}`,
+      greetingAr: `${pickWarmGreeting('sunset_maghrib', weekdayIndex)}${suffix}`,
       subtitleAr: 'مع الغروب يُحفظ القلب بالذكر والشكر وتلاوة آيات الحفظ',
       periodLabelAr: 'وقت المغرب والمساء',
     };
@@ -111,7 +114,7 @@ export function getTimeOfDaySanctuaryContext(
 
   return {
     periodKey: 'night_isha',
-    greetingAr: `ليلة هادئة بحفظ الله${suffix}`,
+    greetingAr: `${pickWarmGreeting('night_isha', weekdayIndex)}${suffix}`,
     subtitleAr: 'اختم يومك بسورة الملك والوتر وأذكار النوم بقلب مطمئن',
     periodLabelAr: 'وقت العشاء والليل',
   };

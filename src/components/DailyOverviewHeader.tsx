@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { SHEIKH_OPENING_DUA } from '../data/quranFallback';
+import { resolveSeasonIdentity } from '../utils/seasonalIdentity';
 import type { DailyWirdLog, PrayerLocationConfig } from '../types/wird';
 import {
   calculatePrayerTimesForLocation,
@@ -71,6 +72,7 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
   }, []);
 
   const dates = getCairoFormattedDates(now);
+  const season = resolveSeasonIdentity(now);
   const cairoHour = getCairoTimeParts(now).hour;
   const stats = getDailyCompletionStats(todayLog);
   const pulse = useMemo(() => computeTodayUnifiedPulse(todayLog), [todayLog]);
@@ -195,6 +197,21 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
                 <p className="mt-0.5 text-xs leading-relaxed text-[#54665F] sm:mt-1 sm:text-sm dark:text-[#AEBFBA]">
                   {timeContext.subtitleAr}
                 </p>
+                {season.id !== 'normal' && (
+                  <p
+                    data-testid="season-identity-chip"
+                    className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                    style={{
+                      backgroundColor: `${season.accentHex}1F`,
+                      color: season.accentHex,
+                    }}
+                  >
+                    <span aria-hidden="true">✦</span>
+                    <span className="truncate">
+                      {season.labelAr} · {season.hintAr}
+                    </span>
+                  </p>
+                )}
               </div>
             </div>
 

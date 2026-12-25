@@ -408,3 +408,19 @@
     transition-duration: 0ms;
   }
 }
+
+
+/* ─── Wing 12: mobile-safe modal sizing ──────────────────────────────────
+   متصفحات الهاتف تطوي شريط العنوان فيصبح 100vh أكبر من المساحة المرئية
+   فيخرج رأس النافذة خارج الشاشة. dvh يتتبع المساحة الحقيقية، والسطر
+   الأول fallback قديم للمتصفحات التي لا تدعم dvh. */
+.app-modal-overlay {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.app-modal-sheet {
+  max-height: 88vh;
+  max-height: 88dvh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Loader2,
   Pause,
@@ -79,6 +79,19 @@ export const QuranRadioModal: React.FC<QuranRadioModalProps> = ({
     return QURAN_RADIO_STATIONS.filter((s) => s.category === category);
   }, [category]);
 
+  // قفل تمرير الصفحة الخلفية أثناء فتح النافذة (إصلاح تمرير الخلفية على الهاتف)
+  useEffect(() => {
+    if (!open) return;
+    const prevHtml = document.documentElement.style.overflow;
+    const prevBody = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.documentElement.style.overflow = prevHtml;
+      document.body.style.overflow = prevBody;
+    };
+  }, [open]);
+
   if (!open) return null;
 
   return (
@@ -87,11 +100,11 @@ export const QuranRadioModal: React.FC<QuranRadioModalProps> = ({
       aria-modal="true"
       aria-label="إذاعة القرآن الكريم المباشرة"
       data-testid="quran-radio-modal"
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="app-modal-overlay fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
-        className="sanctuary-card flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-[#0F1F1C] sm:rounded-3xl"
+        className="sanctuary-card app-modal-sheet flex w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-[#0F1F1C] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

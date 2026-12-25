@@ -41,6 +41,8 @@ export default defineConfig(() => {
             if (id.includes('node_modules')) {
               if (id.includes('lucide-react')) return 'vendor-icons';
               if (id.includes('react-dom') || id.includes('/react/')) return 'vendor-react';
+              // hls.js يُحمّل عند الطلب فقط (اختيار إذاعة القاهرة) — لا يُسبق تحميله
+              if (id.includes('hls.js')) return 'vendor-hls';
               return 'vendor-misc';
             }
             if (

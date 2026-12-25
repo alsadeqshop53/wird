@@ -54,6 +54,8 @@ export interface QuranRadioStation {
   subtitle: string;
   category: 'cairo' | 'reciter' | 'calm';
   streamUrl: string;
+  /** true when the stream is HLS (m3u8) and needs the lazy hls.js player */
+  isHls?: boolean;
 }
 
 export const AUTO_DHIKR_INTERVAL_OPTIONS: Array<{
@@ -529,7 +531,11 @@ export const QURAN_RADIO_STATIONS: QuranRadioStation[] = [
     name: 'إذاعة القرآن الكريم — القاهرة',
     subtitle: 'بث مباشر متواصل للتلاوات الخاشعة',
     category: 'cairo',
-    streamUrl: 'https://stream.radiojar.com/8s5u5tpdtwzuv',
+    // البث الرسمي لإذاعة القرآن الكريم من القاهرة (misrquran.gov.eg) — بث HLS مباشر.
+    // رابط radiojar القديم أصبح يحوّل إلى http غير آمن فيمنعه المتصفح على مواقع HTTPS.
+    streamUrl:
+      'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8',
+    isHls: true,
   },
   {
     id: 'husary',

@@ -44,6 +44,19 @@ export const KhushuAmbientModal: React.FC<KhushuAmbientModalProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
+  // قفل تمرير الصفحة الخلفية أثناء فتح النافذة (إصلاح تمرير الخلفية على الهاتف)
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevHtml = document.documentElement.style.overflow;
+    const prevBody = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.documentElement.style.overflow = prevHtml;
+      document.body.style.overflow = prevBody;
+    };
+  }, [isOpen]);
+
   if (!isOpen || typeof document === 'undefined') return null;
 
   const formattedRemaining =
@@ -59,12 +72,12 @@ export const KhushuAmbientModal: React.FC<KhushuAmbientModalProps> = ({
       aria-modal="true"
       aria-labelledby="khushu-ambient-title"
       data-testid="khushu-ambient-modal"
-      className="fixed inset-0 z-[120] flex items-end justify-center bg-[#06110E]/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="app-modal-overlay fixed inset-0 z-[120] flex items-end justify-center bg-[#06110E]/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[#E6DEC8] bg-[#FFFDF9] shadow-2xl sm:rounded-3xl dark:border-white/10 dark:bg-[#0D1A17]"
+        className="app-modal-sheet flex w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[#E6DEC8] bg-[#FFFDF9] shadow-2xl sm:rounded-3xl dark:border-white/10 dark:bg-[#0D1A17]"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#E6DEC8]/80 px-4 py-3.5 sm:px-5 dark:border-white/10">

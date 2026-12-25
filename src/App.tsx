@@ -374,7 +374,9 @@ export default function App() {
   const [radioSleepRemainingSec, setRadioSleepRemainingSec] = useState<
     number | null
   >(null);
-  const radioAudioRef = useRef<HTMLAudioElement | null>(null);
+  const radioMediaRef = useRef<HTMLMediaElement | null>(null);
+  const radioMediaKindRef = useRef<'audio' | 'hls' | null>(null);
+  const radioHlsRef = useRef<{ destroy: () => void } | null>(null);
 
   // 100% Offline Khushu Ambient Soundscape Mixer
   const [khushuOpen, setKhushuOpen] = useState(false);
@@ -2243,11 +2245,15 @@ export default function App() {
 
   // Persistent Live 24/7 Quran Radio handlers & sleep timer
   const handleStopRadio = useCallback(() => {
-    const audio = radioAudioRef.current;
+    const audio = radioMediaRef.current;
     if (audio) {
       audio.pause();
       audio.removeAttribute('src');
       audio.load();
+    }
+    if (radioHlsRef.current) {
+      radioHlsRef.current.destroy();
+      radioHlsRef.current = null;
     }
     setRadioPlaying(false);
     setRadioLoading(false);
@@ -2263,29 +2269,53 @@ export default function App() {
         setRadioError('تعذّر التشغيل لعدم وجود اتصال بالإنترنت حالياً.');
         return;
       }
-      if (!radioAudioRef.current) {
-        const audio = new Audio();
-        audio.preload = 'none';
-        audio.addEventListener('playing', () => {
+      const wantsHls = station.isHls === true || station.streamUrl.includes('.m3u8');
+      const kind: 'audio' | 'hls' = wantsHls ? 'hls' : 'audio';
+      if (radioMediaRef.current && radioMediaKindRef.current !== kind) {
+        // تغيير وسيلة التشغيل (صوت أصلي ⇄ بث HLS) يتطلب عنصراً جديداً
+        if (radioHlsRef.current) {
+          radioHlsRef.current.destroy();
+          radioHlsRef.current = null;
+        }
+        radioMediaRef.current.pause();
+        radioMediaRef.current.removeAttribute('src');
+        radioMediaRef.current.remove();
+        radioMediaRef.current = null;
+        radioMediaKindRef.current = null;
+      }
+
+      if (!radioMediaRef.current) {
+        const el: HTMLMediaElement = wantsHls
+          ? document.createElement('video')
+          : new Audio();
+        el.preload = 'none';
+        el.addEventListener('playing', () => {
           setRadioLoading(false);
           setRadioPlaying(true);
           setRadioError(null);
         });
-        audio.addEventListener('pause', () => {
+        el.addEventListener('pause', () => {
           setRadioPlaying(false);
         });
-        audio.addEventListener('waiting', () => {
+        el.addEventListener('waiting', () => {
           setRadioLoading(true);
         });
-        audio.addEventListener('error', () => {
+        el.addEventListener('error', () => {
           setRadioLoading(false);
           setRadioPlaying(false);
           setRadioError('تعذّر الاتصال بهذه الإذاعة الآن — جرّب محطة أخرى.');
         });
-        radioAudioRef.current = audio;
+        if (wantsHls) {
+          const video = el as HTMLVideoElement;
+          video.setAttribute('playsinline', 'true');
+          video.setAttribute('hidden', '');
+          document.body.appendChild(video);
+        }
+        radioMediaRef.current = el;
+        radioMediaKindRef.current = kind;
       }
 
-      const audio = radioAudioRef.current;
+      const audio = radioMediaRef.current;
       if (radioStation?.id === station.id && radioPlaying) {
         audio.pause();
         return;
@@ -2294,18 +2324,61 @@ export default function App() {
       setRadioError(null);
       setRadioStation(station);
       setRadioLoading(true);
-      audio.src = station.streamUrl;
-      audio.play().catch(() => {
-        setRadioLoading(false);
-        setRadioPlaying(false);
-        setRadioError('اضغط تشغيل مرة أخرى للسماح بالصوت أو جرّب محطة أخرى.');
-      });
+
+      const startNative = () => {
+        audio.src = station.streamUrl;
+        audio.play().catch(() => {
+          setRadioLoading(false);
+          setRadioPlaying(false);
+          setRadioError('اضغط تشغيل مرة أخرى للسماح بالصوت أو جرّب محطة أخرى.');
+        });
+      };
+
+      if (wantsHls) {
+        const video = audio as HTMLVideoElement;
+        if (video.canPlayType('application/vnd.apple.mpegurl')) {
+          // Safari يشغّل البث المباشر أصلياً دون مكتبات
+          startNative();
+          return;
+        }
+        import('hls.js')
+          .then(({ default: Hls }) => {
+            if (!Hls.isSupported()) {
+              startNative();
+              return;
+            }
+            const hls = new Hls({ maxBufferLength: 20 });
+            hls.loadSource(station.streamUrl);
+            hls.attachMedia(video);
+            hls.on(Hls.Events.ERROR, (_event, data) => {
+              if (data.fatal) {
+                hls.destroy();
+                if (radioHlsRef.current === hls) radioHlsRef.current = null;
+                setRadioLoading(false);
+                setRadioPlaying(false);
+                setRadioError('تعذّر الاتصال بهذه الإذاعة الآن — جرّب محطة أخرى.');
+              }
+            });
+            radioHlsRef.current = hls;
+            video.play().catch(() => {
+              setRadioLoading(false);
+              setRadioError('اضغط تشغيل مرة أخرى للسماح بالصوت.');
+            });
+          })
+          .catch(() => {
+            setRadioLoading(false);
+            setRadioError('تعذّر تجهيز مشغّل البث المباشر — تأكد من الاتصال وحاول مجدداً.');
+          });
+        return;
+      }
+
+      startNative();
     },
     [isOnline, radioPlaying, radioStation?.id]
   );
 
   const handleToggleRadioPlay = useCallback(() => {
-    const audio = radioAudioRef.current;
+    const audio = radioMediaRef.current;
     if (!audio || !radioStation) return;
     if (radioPlaying) {
       audio.pause();
@@ -2352,10 +2425,15 @@ export default function App() {
 
   useEffect(() => {
     return () => {
-      const audio = radioAudioRef.current;
+      const audio = radioMediaRef.current;
       if (audio) {
         audio.pause();
         audio.removeAttribute('src');
+        audio.remove();
+      }
+      if (radioHlsRef.current) {
+        radioHlsRef.current.destroy();
+        radioHlsRef.current = null;
       }
     };
   }, []);
@@ -2848,12 +2926,12 @@ export default function App() {
         className="mx-auto max-w-[1360px] px-3 pt-2 pb-6 sm:px-5 lg:pt-5 lg:pb-10 xl:px-8"
       >
         {/* Mobile Non-Sticky Compact Jewel Top Bar */}
-        <div className="mb-2 flex items-center justify-between gap-2 lg:hidden">
+        <div className="mb-2 flex flex-col items-stretch gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 lg:hidden">
           <button
             type="button"
             onClick={() => setActiveTab('today')}
             aria-label="العودة إلى رئيسية وِرد"
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full pr-0.5 pl-1 text-[#124E39] dark:text-[#E9CE78]"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 self-start rounded-full pr-0.5 pl-1 text-[#124E39] dark:text-[#E9CE78]"
           >
             <img
               src="./pwa-192x192.png"
@@ -2869,7 +2947,7 @@ export default function App() {
 
           <div
             data-testid="mobile-top-utility-capsule"
-            className="flex shrink-0 items-center gap-0.5 rounded-full border border-[#E6DEC8]/90 bg-[#FFFDF9]/95 px-1 py-0.5 shadow-xs backdrop-blur-sm dark:border-white/10 dark:bg-[#0D1C19]/95"
+            className="flex items-center justify-between gap-0.5 rounded-full border border-[#E6DEC8]/90 bg-[#FFFDF9]/95 px-2 py-0.5 shadow-xs backdrop-blur-sm sm:flex-none sm:justify-start dark:border-white/10 dark:bg-[#0D1C19]/95"
           >
             <button
               type="button"
