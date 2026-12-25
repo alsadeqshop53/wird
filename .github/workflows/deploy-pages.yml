@@ -46,9 +46,6 @@ jobs:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run build
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@5983edfe76a1b59a942c25df61668f0af686facf # v5
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@5abd6d2e035406f412d089536ee922a104d12f2b # v3
         with:
