@@ -1,0 +1,410 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-ui: 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-quran: 'Amiri', 'Geeza Pro', 'Traditional Arabic', Georgia, serif;
+    --font-quran-line-height: 2.35;
+    --ease-serene: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html[data-reading-font='amiri'] {
+    --font-quran: 'Amiri', 'Geeza Pro', 'Traditional Arabic', Georgia, serif;
+    --font-quran-line-height: 2.35;
+  }
+
+  html[data-reading-font='scheherazade'] {
+    --font-quran: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+    --font-quran-line-height: 2.48;
+  }
+
+  html[data-reading-font='noto_naskh'] {
+    --font-quran: 'Noto Naskh Arabic', 'Amiri', Georgia, serif;
+    --font-quran-line-height: 2.24;
+  }
+
+  html[data-reading-font='ibm_plex'] {
+    --font-quran: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+    --font-quran-line-height: 2.08;
+  }
+
+  html {
+    font-family: var(--font-ui);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-ui);
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: var(--ease-serene);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+  }
+}
+
+.font-quran {
+  font-family: var(--font-quran);
+}
+
+.heading-balance {
+  text-wrap: balance;
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Serene Sanctuary Ambient Backdrop (warm sunlit parchment in light, soothing deep emerald in dark) */
+.sanctuary-bg {
+  background-color: #f9f6ee;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212, 175, 55, 0.09), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 15%, rgba(20, 83, 61, 0.05), transparent 65%);
+}
+
+.dark .sanctuary-bg {
+  background-color: #081311;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(30, 92, 70, 0.28), transparent 68%),
+    radial-gradient(ellipse 55% 35% at 0% 25%, rgba(212, 175, 55, 0.06), transparent 65%);
+}
+
+/* Elevated, calm heirloom surface */
+.sanctuary-card {
+  background-color: #ffffff;
+  border: 1px solid #e6dec8;
+  box-shadow: 0 2px 14px -4px rgba(18, 78, 57, 0.06);
+}
+
+.dark .sanctuary-card {
+  background-color: #0f1f1c;
+  border: 1px solid rgba(226, 198, 117, 0.17);
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Majestic Today Sanctuary Hero (heirloom sunlit ivory in light, serene deep emerald-gold in dark) */
+.sanctuary-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 68% 85% at 15% 0%, rgba(212, 175, 55, 0.14), transparent 68%),
+    radial-gradient(ellipse 55% 75% at 95% 100%, rgba(20, 83, 61, 0.08), transparent 65%),
+    linear-gradient(165deg, #fffdf8 0%, #f8f3e6 100%);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 12px 34px -16px rgba(18, 78, 57, 0.16);
+}
+
+.dark .sanctuary-hero {
+  background-color: #0e201c;
+  background-image:
+    radial-gradient(ellipse 68% 85% at 15% 0%, rgba(212, 175, 55, 0.13), transparent 66%),
+    radial-gradient(ellipse 60% 80% at 92% 100%, rgba(26, 109, 80, 0.28), transparent 66%),
+    linear-gradient(165deg, #112622 0%, #0b1916 100%);
+  border: 1px solid rgba(226, 198, 117, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(229, 198, 111, 0.16),
+    0 18px 42px -18px rgba(0, 0, 0, 0.72);
+}
+
+/* Tactile satin buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #165e45 0%, #104634 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -4px rgba(16, 70, 52, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1a6d50 0%, #13533d 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -4px rgba(16, 70, 52, 0.42);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.dark .btn-primary {
+  background: linear-gradient(135deg, #e5c66f 0%, #cfaa42 100%);
+  color: #081311;
+  box-shadow: 0 4px 14px -4px rgba(212, 175, 55, 0.32);
+}
+
+.dark .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #eed283 0%, #d9b64e 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -4px rgba(212, 175, 55, 0.42);
+}
+
+.btn-secondary {
+  background-color: #f8f4ea;
+  border: 1px solid #e3d9c0;
+  color: #162822;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #f0eadc;
+  border-color: rgba(181, 142, 42, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.dark .btn-secondary {
+  background-color: #122420;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f3efe6;
+}
+
+.dark .btn-secondary:hover:not(:disabled) {
+  background-color: #18302b;
+  border-color: rgba(226, 198, 117, 0.34);
+  transform: translateY(-1px);
+}
+
+/* Serene WhatsApp share button (harmonized emerald-leaf tone) */
+.btn-whatsapp {
+  background-color: rgba(21, 128, 61, 0.1);
+  border: 1px solid rgba(21, 128, 61, 0.28);
+  color: #14533d;
+}
+
+.btn-whatsapp:hover {
+  background-color: rgba(21, 128, 61, 0.18);
+  border-color: rgba(21, 128, 61, 0.48);
+  transform: translateY(-1px);
+}
+
+.btn-whatsapp:active {
+  transform: scale(0.97);
+}
+
+.dark .btn-whatsapp {
+  background-color: rgba(37, 211, 102, 0.11);
+  border: 1px solid rgba(37, 211, 102, 0.26);
+  color: #6ee7a8;
+}
+
+.dark .btn-whatsapp:hover {
+  background-color: rgba(37, 211, 102, 0.18);
+  border-color: rgba(37, 211, 102, 0.46);
+  transform: translateY(-1px);
+}
+
+/* Soft jewel-like icon tile (unified compact proportion) */
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 0.75rem;
+  background-color: rgba(20, 83, 61, 0.08);
+  color: #14533d;
+  border: 1px solid rgba(20, 83, 61, 0.12);
+}
+
+.icon-tile > svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.dark .icon-tile {
+  background-color: rgba(212, 175, 55, 0.12);
+  color: #e5c66f;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Precision-crafted segmented tab bar (guaranteed zero text collision on narrow phones) */
+.segmented-track {
+  position: relative;
+  isolation: isolate;
+  background-color: #f3ede0;
+  border: 1px solid #e4dac2;
+  border-radius: 0.9rem;
+  padding: 0.25rem;
+}
+
+.dark .segmented-track {
+  background-color: #0b1815;
+  border: 1px solid rgba(226, 198, 117, 0.16);
+}
+
+.segmented-tab {
+  min-width: 0;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 0.68rem;
+  padding: 0.4rem 0.55rem;
+  text-align: center;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: break-word;
+  color: #4f625b;
+  transition:
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+
+.segmented-tab:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgba(212, 175, 55, 0.8);
+}
+
+.segmented-tab:hover:not(.segmented-tab-active) {
+  color: #15241f;
+  background-color: rgba(20, 83, 61, 0.06);
+}
+
+.segmented-tab:active {
+  transform: scale(0.98);
+}
+
+.dark .segmented-tab {
+  color: #b8c8c2;
+}
+
+.dark .segmented-tab:hover:not(.segmented-tab-active) {
+  color: #f4efe4;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.segmented-tab-active {
+  background: linear-gradient(135deg, #165e45 0%, #104634 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px -3px rgba(16, 70, 52, 0.42);
+}
+
+.dark .segmented-tab-active {
+  background: linear-gradient(135deg, #e5c66f 0%, #cfaa42 100%);
+  color: #081311;
+  box-shadow: 0 3px 12px -3px rgba(212, 175, 55, 0.38);
+}
+
+/* Compositor-only serene view & panel transitions (<= 200ms) */
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: view-enter 190ms var(--ease-serene) both;
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panel-enter 170ms var(--ease-serene) both;
+}
+
+@keyframes gentle-pulse-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.012);
+  }
+  100% {
+    opacity: 0.55;
+    transform: scale(0.985);
+  }
+}
+
+.animate-gentle-glow {
+  animation: gentle-pulse-ring 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Ornate Mushaf Page Canvas (authentic double gold hairline manuscript frame) */
+.mushaf-frame {
+  position: relative;
+  border-radius: 1.5rem;
+  border-width: 1.5px;
+  border-style: solid;
+  box-shadow:
+    inset 0 0 0 5px transparent,
+    inset 0 0 0 6px rgba(212, 175, 55, 0.34),
+    0 12px 32px -18px rgba(18, 78, 57, 0.25);
+}
+
+.mushaf-surah-cartouche {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.08) 0%,
+    rgba(212, 175, 55, 0.16) 50%,
+    rgba(212, 175, 55, 0.08) 100%
+  );
+}
+
+.mushaf-text-flow {
+  text-align: justify;
+  text-align-last: center;
+  line-height: var(--font-quran-line-height, 2.38);
+  word-spacing: 0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-glow,
+  .animate-view-enter,
+  .animate-panel-enter {
+    animation: none;
+  }
+
+  button,
+  a {
+    transition-duration: 0ms;
+  }
+}
