@@ -18,7 +18,7 @@
 
 يدعم المشروع النشر الفوري بملفات جاهزة ومُؤمّنة (`vercel.json` و`public/_headers` و`.github/workflows/deploy-pages.yml`)، ويتبدّل رابط المشاركة داخل التطبيق تلقائياً فور النشر:
 
-- **Vercel أو Cloudflare Pages (الأسرع والأسهل)**: اربط مستودع GitHub واختر **Build command:** `npm run build` و**Output directory:** `dist` — سيعمل تطبيقك فوراً على رابط قصير دائم (`https://wird.vercel.app` أو `https://wird.pages.dev`).
+- **Vercel أو Cloudflare Pages (الأسرع والأسهل)**: اربط مستودع GitHub واختر **Build command:** `npm run build` و**Output directory:** `dist` — سيعمل تطبيقك فوراً على رابط قصير دائم (`https://wird.vercel.app` أو `https://wirddaily.pages.dev`).
 - **GitHub Pages**: افتح **Settings → Pages → Build and deployment → Source** واختر **GitHub Actions**، وسيُنشر تلقائياً على `https://<your-username>.github.io/<your-repo-name>/`.
 - **التثبيت على الهاتف**: افتح الرابط من هاتفك (Chrome أو Safari) واضغط **«تثبيت التطبيق»** (أو *Add to Home Screen*) ليظهر «وِرد» بأيقونته على شاشة هاتفك ويعمل حتى بدون إنترنت.
 

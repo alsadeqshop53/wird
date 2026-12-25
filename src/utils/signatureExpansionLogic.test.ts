@@ -31,11 +31,11 @@ test('resolveEffectiveShareUrl prioritizes custom URL, then env URL, then preser
   assert.equal(
     resolveEffectiveShareUrl({
       customUrl: '',
-      envUrl: 'https://wird.pages.dev',
+      envUrl: 'https://wirddaily.pages.dev',
       windowOrigin: 'https://ais-dev-123.run.app',
       windowPathname: '/',
     }),
-    'https://wird.pages.dev'
+    'https://wirddaily.pages.dev'
   );
 
   assert.equal(
@@ -58,7 +58,7 @@ test('resolveEffectiveShareUrl prioritizes custom URL, then env URL, then preser
   assert.equal(isTemporaryPreviewHost('ais-dev-abc.europe-west2.run.app'), true);
   assert.equal(isTemporaryPreviewHost('localhost'), true);
   assert.equal(isTemporaryPreviewHost('wird.vercel.app'), false);
-  assert.equal(isTemporaryPreviewHost('wird.pages.dev'), false);
+  assert.equal(isTemporaryPreviewHost('wirddaily.pages.dev'), false);
 });
 
 test('calculateSacredNightAndDayWindows computes Maghrib-to-Fajr thirds, Islamic midnight, Duha, and 3 forbidden windows', () => {
