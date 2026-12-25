@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bell,
   BookMarked,
@@ -28,35 +28,81 @@ import {
   RUQYAH_INTERACTIVE_DUAS,
 } from './data/manasikAndRuqyahData';
 import { AQEEDAH_ANCHOR } from './data/quranFallback';
-import {
-  AdhkarAndQuranLibraryView,
-  type AdhkarJumpRequest,
-  type LibrarySection,
+import type {
+  AdhkarJumpRequest,
+  LibrarySection,
 } from './components/AdhkarAndQuranLibraryView';
+
+const AdhkarAndQuranLibraryView = lazy(() =>
+  import('./components/AdhkarAndQuranLibraryView').then((m) => ({
+    default: m.AdhkarAndQuranLibraryView,
+  })),
+);
+
+const ViewSuspenseFallback = () => (
+  <div
+    role="status"
+    aria-live="polite"
+    className="flex min-h-[40vh] items-center justify-center"
+  >
+    <span className="animate-pulse text-sm font-medium text-emerald-700 dark:text-emerald-300">
+      جارٍ تجهيز هذا القسم…
+    </span>
+  </div>
+);
 import { AutoDhikrWhisperToast } from './components/AutoDhikrWhisperToast';
 import { CairoPrayerCard } from './components/CairoPrayerCard';
 import { DailyOverviewHeader } from './components/DailyOverviewHeader';
-import { DailyReflectionShareCard } from './components/DailyReflectionShareCard';
+const DailyReflectionShareCard = lazy(() =>
+  import('./components/DailyReflectionShareCard').then((m) => ({
+    default: m.DailyReflectionShareCard,
+  })),
+);
 import { DailyWorshipHubCard } from './components/DailyWorshipHubCard';
-import {
-  DuasAndJournalView,
-  type DuasTabSection,
-} from './components/DuasAndJournalView';
-import {
-  FullQuranKhatmahView,
-  type MushafDirectoryTab,
-} from './components/FullQuranKhatmahView';
-import { GlobalSearchOverlay } from './components/GlobalSearchOverlay';
-import { KhushuAmbientModal } from './components/KhushuAmbientModal';
-import {
-  IslamicKnowledgeView,
-  type KnowledgeJumpRequest,
-} from './components/IslamicKnowledgeView';
+import type { DuasTabSection } from './components/DuasAndJournalView';
+
+const DuasAndJournalView = lazy(() =>
+  import('./components/DuasAndJournalView').then((m) => ({
+    default: m.DuasAndJournalView,
+  })),
+);
+import type { MushafDirectoryTab } from './components/FullQuranKhatmahView';
+
+const FullQuranKhatmahView = lazy(() =>
+  import('./components/FullQuranKhatmahView').then((m) => ({
+    default: m.FullQuranKhatmahView,
+  })),
+);
+const GlobalSearchOverlay = lazy(() =>
+  import('./components/GlobalSearchOverlay').then((m) => ({
+    default: m.GlobalSearchOverlay,
+  })),
+);
+const KhushuAmbientModal = lazy(() =>
+  import('./components/KhushuAmbientModal').then((m) => ({
+    default: m.KhushuAmbientModal,
+  })),
+);
+import type { KnowledgeJumpRequest } from './components/IslamicKnowledgeView';
+
+const IslamicKnowledgeView = lazy(() =>
+  import('./components/IslamicKnowledgeView').then((m) => ({
+    default: m.IslamicKnowledgeView,
+  })),
+);
 import type { MuslimToolsJumpRequest } from './components/MuslimToolsView';
 import { NightClosingCard } from './components/NightClosingCard';
-import { NightFocusOverlay } from './components/NightFocusOverlay';
+const NightFocusOverlay = lazy(() =>
+  import('./components/NightFocusOverlay').then((m) => ({
+    default: m.NightFocusOverlay,
+  })),
+);
 import { PWAInstallButton } from './components/PWAInstallButton';
-import { QuickAccessHubModal } from './components/QuickAccessHubModal';
+const QuickAccessHubModal = lazy(() =>
+  import('./components/QuickAccessHubModal').then((m) => ({
+    default: m.QuickAccessHubModal,
+  })),
+);
 import { QuranProtectionSection } from './components/QuranProtectionSection';
 import {
   QuranRadioMiniBar,
@@ -64,7 +110,11 @@ import {
   type RadioSleepTimerMinutes,
 } from './components/QuranRadioModal';
 import { ReadingTypographyPopover } from './components/ReadingTypographyPopover';
-import { RecordAndSettingsView } from './components/RecordAndSettingsView';
+const RecordAndSettingsView = lazy(() =>
+  import('./components/RecordAndSettingsView').then((m) => ({
+    default: m.RecordAndSettingsView,
+  })),
+);
 import { SalawatAndKhalwahCard } from './components/SalawatAndKhalwahCard';
 import { ShareAppButton } from './components/ShareAppButton';
 import { TahlilCounterCard } from './components/TahlilCounterCard';
@@ -3173,13 +3223,15 @@ export default function App() {
                     }
                   />
 
-                  <DailyReflectionShareCard
-                    todayCairo={todayCairo}
-                    onOpenCardsStudio={() => {
-                      setActiveTab('record');
-                      setToolsJump({ section: 'cards_studio', nonce: Date.now() });
-                    }}
-                  />
+                  <Suspense fallback={null}>
+                    <DailyReflectionShareCard
+                      todayCairo={todayCairo}
+                      onOpenCardsStudio={() => {
+                        setActiveTab('record');
+                        setToolsJump({ section: 'cards_studio', nonce: Date.now() });
+                      }}
+                    />
+                  </Suspense>
 
                   <WeeklySunnahChallengeCard />
 
@@ -3247,13 +3299,15 @@ export default function App() {
 
                   {todayViewMode === 'all' && (
                     <>
-                      <DailyReflectionShareCard
-                        todayCairo={todayCairo}
-                        onOpenCardsStudio={() => {
-                          setActiveTab('record');
-                          setToolsJump({ section: 'cards_studio', nonce: Date.now() });
-                        }}
-                      />
+                      <Suspense fallback={null}>
+                        <DailyReflectionShareCard
+                          todayCairo={todayCairo}
+                          onOpenCardsStudio={() => {
+                            setActiveTab('record');
+                            setToolsJump({ section: 'cards_studio', nonce: Date.now() });
+                          }}
+                        />
+                      </Suspense>
                       <WeeklySunnahChallengeCard />
                       <JannahGardenCard
                         todayKey={todayCairo}
@@ -3378,6 +3432,7 @@ export default function App() {
         )}
 
         {activeTab === 'quran' && (
+          <Suspense fallback={<ViewSuspenseFallback />}>
           <FullQuranKhatmahView
             key={quranJump.nonce}
             initialSurahNumber={quranJump.surahNumber}
@@ -3437,9 +3492,11 @@ export default function App() {
             isPrivacyUnlocked={isPrivacyUnlocked}
             onUnlockPrivacy={() => setIsPrivacyUnlocked(true)}
           />
+          </Suspense>
         )}
 
         {activeTab === 'library' && (
+          <Suspense fallback={<ViewSuspenseFallback />}>
           <AdhkarAndQuranLibraryView
             key={libraryJump.nonce}
             initialSection={libraryJump.section}
@@ -3499,9 +3556,11 @@ export default function App() {
             onIncrementParadiseTreasure={handleIncrementParadiseTreasure}
             onToggleRevivedSunnah={handleToggleRevivedSunnah}
           />
+          </Suspense>
         )}
 
         {activeTab === 'duas' && (
+          <Suspense fallback={<ViewSuspenseFallback />}>
           <DuasAndJournalView
             key={`duas-${duasJump.nonce}`}
             initialSection={duasJump.nonce > 0 ? duasJump.section : undefined}
@@ -3564,9 +3623,11 @@ export default function App() {
             onUnlockPrivacy={() => setIsPrivacyUnlocked(true)}
             onJumpToLibrarySection={handleJumpToLibrarySection}
           />
+          </Suspense>
         )}
 
         {activeTab === 'knowledge' && (
+          <Suspense fallback={<ViewSuspenseFallback />}>
           <IslamicKnowledgeView
             progress={knowledgeProgress}
             displayName={settings.display_name || ''}
@@ -3583,9 +3644,11 @@ export default function App() {
             onSaveLessonNote={handleSaveLessonNote}
             knowledgeJump={knowledgeJump}
           />
+          </Suspense>
         )}
 
         {activeTab === 'record' && (
+          <Suspense fallback={<ViewSuspenseFallback />}>
           <RecordAndSettingsView
             todayCairo={todayCairo}
             logsMap={logsMap}
@@ -3649,6 +3712,7 @@ export default function App() {
             onTriggerAutoDhikrNow={triggerAutoDhikrWhisper}
             onOpenQuranRadio={() => setRadioOpen(true)}
           />
+          </Suspense>
         )}
 
         {/* Permanent Subtle Aqeedah & Tawakkul Anchor Footer + Loved-Ones Gift Share */}
@@ -3696,10 +3760,12 @@ export default function App() {
         </button>
       )}
 
-      {/* Distraction-Free Night Focus Overlay */}
-      <NightFocusOverlay
-        target={focusTarget}
-        onClose={() => setFocusTarget(null)}
+      {/* Distraction-Free Night Focus Overlay — lazy */}
+      {focusTarget && (
+        <Suspense fallback={null}>
+          <NightFocusOverlay
+            target={focusTarget}
+            onClose={() => setFocusTarget(null)}
         tahlilPeriod={tahlilPeriod}
         tahlilCount={activeTahlilCount}
         onIncrementTahlil={() => handleTahlilIncrement(tahlilPeriod)}
@@ -3720,21 +3786,31 @@ export default function App() {
         onStopAudio={repeatEngine.stopPlayback}
         hapticsEnabled={settings.haptics_enabled}
         soundEnabled={settings.sound_enabled}
-      />
+          />
+        </Suspense>
+      )}
 
-      {/* Global Offline Search Overlay (Ctrl+K) */}
-      <GlobalSearchOverlay
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onSelectDestination={handleNavigateGlobalDestination}
-      />
+      {/* Global Offline Search Overlay (Ctrl+K) — lazy: keeps the search corpus off first load */}
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <GlobalSearchOverlay
+            isOpen={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            onSelectDestination={handleNavigateGlobalDestination}
+          />
+        </Suspense>
+      )}
 
-      {/* Organized Quick Access Hub Modal */}
-      <QuickAccessHubModal
-        isOpen={quickAccessOpen}
-        onClose={() => setQuickAccessOpen(false)}
-        onNavigate={handleNavigateGlobalDestination}
-      />
+      {/* Organized Quick Access Hub Modal — lazy */}
+      {quickAccessOpen && (
+        <Suspense fallback={null}>
+          <QuickAccessHubModal
+            isOpen={quickAccessOpen}
+            onClose={() => setQuickAccessOpen(false)}
+            onNavigate={handleNavigateGlobalDestination}
+          />
+        </Suspense>
+      )}
 
       {/* Serene Auto-Dhikr Whisper Toast (Athkari-inspired) */}
       <AutoDhikrWhisperToast
@@ -3744,19 +3820,23 @@ export default function App() {
         onDismiss={() => setActiveWhisper(null)}
       />
 
-      {/* 100% Offline Khushu Ambient Soundscape Modal */}
-      <KhushuAmbientModal
-        isOpen={khushuOpen}
-        onClose={() => setKhushuOpen(false)}
-        isPlaying={khushuPlaying}
-        levels={khushuLevels}
-        sleepMinutes={khushuSleepMin}
-        sleepRemainingSeconds={khushuSleepRemainingSec}
-        onTogglePlay={handleToggleKhushuPlay}
-        onChangeLevel={handleChangeKhushuLevel}
-        onApplyPreset={handleApplyKhushuPreset}
-        onSelectSleepTimer={handleSelectKhushuSleepTimer}
-      />
+      {/* 100% Offline Khushu Ambient Soundscape Modal — lazy */}
+      {khushuOpen && (
+        <Suspense fallback={null}>
+          <KhushuAmbientModal
+            isOpen={khushuOpen}
+            onClose={() => setKhushuOpen(false)}
+            isPlaying={khushuPlaying}
+            levels={khushuLevels}
+            sleepMinutes={khushuSleepMin}
+            sleepRemainingSeconds={khushuSleepRemainingSec}
+            onTogglePlay={handleToggleKhushuPlay}
+            onChangeLevel={handleChangeKhushuLevel}
+            onApplyPreset={handleApplyKhushuPreset}
+            onSelectSleepTimer={handleSelectKhushuSleepTimer}
+          />
+        </Suspense>
+      )}
 
       {/* Live 24/7 Quran Radio Modal & Docked Mini-Bar */}
       <QuranRadioModal

@@ -1,6 +1,16 @@
 const APP_CACHE = 'wird-shell-v7';
 const QURAN_API_CACHE = 'wird-ali-quran-api-v1';
 const QURAN_AUDIO_CACHE = 'wird-ali-quran-audio-v1';
+const MAX_AUDIO_CACHE_ENTRIES = 200;
+
+// Keeps device storage bounded: evicts the oldest cached audio segments first.
+async function trimAudioCache(cache) {
+  const keys = await cache.keys();
+  if (keys.length <= MAX_AUDIO_CACHE_ENTRIES) return;
+  await Promise.all(
+    keys.slice(0, keys.length - MAX_AUDIO_CACHE_ENTRIES).map((k) => cache.delete(k)),
+  );
+}
 
 const SHELL_ASSETS = [
   './',
@@ -83,6 +93,7 @@ self.addEventListener('fetch', (event) => {
           const response = await fetch(request);
           if (response && (response.ok || response.type === 'opaque')) {
             cache.put(request, response.clone());
+            await trimAudioCache(cache);
           }
           return response;
         } catch {

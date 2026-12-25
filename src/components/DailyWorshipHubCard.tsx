@@ -13,8 +13,6 @@ import {
   Trash2,
 } from 'lucide-react';
 import { HEART_REMEDIES } from '../data/heartRemediesData';
-import { KNOWLEDGE_LESSONS } from '../data/islamicKnowledgeLessons';
-import { NAWAWI_HADITHS } from '../data/nawawiHadithsData';
 import type {
   AppTab,
   CustomDailyHabit,
@@ -93,9 +91,30 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
     [todayLog, khatmah, customHabits, todayCairo]
   );
 
+  // Knowledge corpus (lessons + Nawawi totals) loads lazily so the Today hub
+  // does not pull the whole knowledge dataset into the first-load bundle.
+  const [nawawiHadithsTotal, setNawawiHadithsTotal] = useState(0);
+  const [knowledgeLessonIds, setKnowledgeLessonIds] = useState<string[]>([]);
+  useEffect(() => {
+    let alive = true;
+    Promise.all([
+      import('../data/islamicKnowledgeLessons'),
+      import('../data/nawawiHadithsData'),
+    ])
+      .then(([lessons, nawawi]) => {
+        if (!alive) return;
+        setKnowledgeLessonIds(lessons.KNOWLEDGE_LESSONS.map((l) => l.id));
+        setNawawiHadithsTotal(nawawi.NAWAWI_HADITHS.length);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const studiedNawawiCount = (knowledgeProgress.studiedHadithIds ?? []).length;
   const completedLessonsCount = knowledgeProgress.completedLessonIds.filter(
-    (id) => KNOWLEDGE_LESSONS.some((l) => l.id === id)
+    (id) => knowledgeLessonIds.includes(id)
   ).length;
 
   const previewHeart = previewHeartId
@@ -311,7 +330,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
           </span>
           <p className="mt-1.5 text-sm font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
             {formatArabicNumber(completedLessonsCount)} درس ·{' '}
-            {formatArabicNumber(studiedNawawiCount)}/{formatArabicNumber(NAWAWI_HADITHS.length)}
+            {formatArabicNumber(studiedNawawiCount)}/{formatArabicNumber(nawawiHadithsTotal)}
           </p>
           <span className="mt-0.5 text-[11px] text-[#14533D] dark:text-[#E9CE78]">
             تابع طلب العلم ←

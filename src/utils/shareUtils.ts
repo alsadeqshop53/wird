@@ -17,6 +17,20 @@ export function isTemporaryPreviewHost(hostname: string): boolean {
   );
 }
 
+/**
+ * Red-team finding S2 fix: share text carries user-typed strings into
+ * WhatsApp links and the clipboard. Strip control characters and line-break
+ * injection, remove bidi-override spoofing, and cap the length.
+ */
+export function sanitizeShareText(raw: string, maxLength = 200): string {
+  return raw
+    .replace(/[\u202A-\u202E\u2066-\u2069]/g, '')
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLength);
+}
+
 export function normalizeShareUrl(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return '';
@@ -86,8 +100,8 @@ export function buildAppGiftShareMessage(params: {
   personalNote?: string;
   appUrl: string;
 }): string {
-  const recipient = (params.recipientName ?? '').trim();
-  const note = (params.personalNote ?? '').trim();
+  const recipient = sanitizeShareText(params.recipientName ?? '', 120);
+  const note = sanitizeShareText(params.personalNote ?? '', 500);
   const url = params.appUrl.trim();
 
   const greeting = recipient
