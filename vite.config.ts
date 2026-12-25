@@ -34,6 +34,43 @@ export default defineConfig(() => {
     optimizeDeps: {
       include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules')) {
+              if (id.includes('lucide-react')) return 'vendor-icons';
+              if (id.includes('react-dom') || id.includes('/react/')) return 'vendor-react';
+              return 'vendor-misc';
+            }
+            if (
+              id.includes('/src/data/quran') ||
+              id.includes('/src/data/mushaf') ||
+              id.includes('/src/data/surahCatalog')
+            ) {
+              return 'data-quran';
+            }
+            if (
+              id.includes('/src/data/islamicKnowledge') ||
+              id.includes('/src/data/nawawiHadiths') ||
+              id.includes('/src/data/prophetsAndCompanions') ||
+              id.includes('/src/data/extraStories') ||
+              id.includes('/src/data/seerahAndSunnah') ||
+              id.includes('/src/data/knowledgeEncyclopedia') ||
+              id.includes('/src/data/worshipGuide') ||
+              id.includes('/src/data/hadithGems') ||
+              id.includes('/src/data/adabMuslim')
+            ) {
+              return 'data-knowledge';
+            }
+            if (id.includes('/src/data/')) {
+              return 'data-adhkar-duas';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
