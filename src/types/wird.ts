@@ -570,6 +570,9 @@ export interface UserSettings {
   morning_reminder_time: string; // HH:mm default '06:30'
   evening_reminder_time: string; // HH:mm default '15:45'
   mulk_reminder_time: string; // HH:mm default '21:30'
+  custom_reminder_enabled?: boolean; // Wing 8 — التذكير الخاص باسم المستخدم
+  custom_reminder_time?: string; // HH:mm default '12:30'
+  custom_reminder_label?: string; // ≤ 40 chars
   istighfar_nudge_enabled: boolean;
   local_reminders_enabled: boolean;
   haptics_enabled: boolean;

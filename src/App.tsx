@@ -83,6 +83,16 @@ const KhushuAmbientModal = lazy(() =>
     default: m.KhushuAmbientModal,
   })),
 );
+const FirstVisitOnboarding = lazy(() =>
+  import('./components/FirstVisitOnboarding').then((m) => ({
+    default: m.FirstVisitOnboarding,
+  })),
+);
+const SmartRatingPrompt = lazy(() =>
+  import('./components/SmartRatingPrompt').then((m) => ({
+    default: m.SmartRatingPrompt,
+  })),
+);
 import type { KnowledgeJumpRequest } from './components/IslamicKnowledgeView';
 
 const IslamicKnowledgeView = lazy(() =>
@@ -110,6 +120,14 @@ import {
   type RadioSleepTimerMinutes,
 } from './components/QuranRadioModal';
 import { ReadingTypographyPopover } from './components/ReadingTypographyPopover';
+import {
+  DEFAULT_RATING_STATE,
+  parseRatingState,
+  shouldShowRatingPrompt,
+  applyRatingSeen,
+  applyRatingSubmitted,
+  type RatingPromptState,
+} from './utils/smartRatingLogic';
 const RecordAndSettingsView = lazy(() =>
   import('./components/RecordAndSettingsView').then((m) => ({
     default: m.RecordAndSettingsView,
@@ -374,6 +392,22 @@ export default function App() {
   const [radioSleepRemainingSec, setRadioSleepRemainingSec] = useState<
     number | null
   >(null);
+  // Wing 8: onboarding + smart rating state (تُحفظ محلياً على الجهاز)
+  const [onboardingOpen, setOnboardingOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('wird.onboarding.v1') !== 'done';
+    } catch {
+      return true;
+    }
+  });
+  const [ratingState, setRatingState] = useState<RatingPromptState>(() => {
+    try {
+      return parseRatingState(localStorage.getItem('wird.rating.v1'));
+    } catch {
+      return DEFAULT_RATING_STATE;
+    }
+  });
+  const [ratingOpen, setRatingOpen] = useState(false);
   const radioMediaRef = useRef<HTMLMediaElement | null>(null);
   const radioMediaKindRef = useRef<'audio' | 'hls' | null>(null);
   const radioHlsRef = useRef<{ destroy: () => void } | null>(null);
@@ -632,6 +666,22 @@ export default function App() {
   useEffect(() => {
     void registerServiceWorker();
     void requestPersistentStorage();
+  }, []);
+
+  // Wing 8: manifest shortcuts deep links (?go=today|quran|library|radio|khushu)
+  useEffect(() => {
+    const go = new URLSearchParams(window.location.search).get('go');
+    if (!go) return;
+    if (go === 'radio') {
+      setActiveTab('today');
+      setRadioOpen(true);
+    } else if (go === 'khushu') {
+      setActiveTab('today');
+      setKhushuOpen(true);
+    } else if (go === 'today' || go === 'quran' || go === 'library') {
+      setActiveTab(go);
+    }
+    window.history.replaceState({}, '', window.location.pathname);
   }, []);
 
   // Global Ctrl+K / Cmd+K shortcut for Global Search
@@ -2671,6 +2721,26 @@ export default function App() {
     [logsMap, todayCairo]
   );
 
+  // Wing 8: طلب التقييم الذكي — بعد سلسلة استخدام فعلية، مرتين على الأكثر
+  useEffect(() => {
+    if (onboardingOpen || ratingOpen) return;
+    if (
+      shouldShowRatingPrompt(ratingState, {
+        streakDays,
+        now: Date.now(),
+      })
+    ) {
+      setRatingOpen(true);
+      const next = applyRatingSeen(ratingState, Date.now());
+      setRatingState(next);
+      try {
+        localStorage.setItem('wird.rating.v1', JSON.stringify(next));
+      } catch {
+        // التخزين غير متاح — لا شيء حرِج
+      }
+    }
+  }, [streakDays, ratingState, onboardingOpen, ratingOpen]);
+
   const heatmapDays = useMemo(
     () => buildLast30DaysHeatmap(logsMap, todayCairo),
     [logsMap, todayCairo]
@@ -3889,6 +3959,50 @@ export default function App() {
           />
         </Suspense>
       )}
+
+      {/* Wing 8: first-visit onboarding — مرة واحدة في العمر */}
+      {onboardingOpen && (
+        <Suspense fallback={null}>
+          <FirstVisitOnboarding
+            onFinish={() => {
+              setOnboardingOpen(false);
+              try {
+                localStorage.setItem('wird.onboarding.v1', 'done');
+              } catch {
+                // التخزين غير متاح — لا شيء حرِج
+              }
+            }}
+          />
+        </Suspense>
+      )}
+
+      {/* Wing 8: smart rating prompt — يذكّر بلطف ولا يُلحّ */}
+      <Suspense fallback={null}>
+        <SmartRatingPrompt
+          open={ratingOpen}
+          onClose={() => setRatingOpen(false)}
+          onSubmitted={(stars, note) => {
+            const next = applyRatingSubmitted(ratingState, stars, note);
+            setRatingState(next);
+            setRatingOpen(false);
+            try {
+              localStorage.setItem('wird.rating.v1', JSON.stringify(next));
+            } catch {
+              // التخزين غير متاح — لا شيء حرِج
+            }
+          }}
+          onDismissForever={() => {
+            const next = { ...ratingState, dismissedForever: true };
+            setRatingState(next);
+            setRatingOpen(false);
+            try {
+              localStorage.setItem('wird.rating.v1', JSON.stringify(next));
+            } catch {
+              // التخزين غير متاح — لا شيء حرِج
+            }
+          }}
+        />
+      </Suspense>
 
       {/* Serene Auto-Dhikr Whisper Toast (Athkari-inspired) */}
       <AutoDhikrWhisperToast

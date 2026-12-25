@@ -2017,6 +2017,79 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                 </div>
               </div>
 
+              {/* التذكير الخاص — الجناح الثامن */}
+              <div className="space-y-2 rounded-2xl border border-[#E5DEC9]/70 p-3 dark:border-white/10">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold text-[#16221E] dark:text-[#F3EFE6]">
+                      تذكيرك الخاص
+                    </p>
+                    <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                      وقت واسم تختارهما أنت — إشعار محلي هادئ يومياً
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={settings.custom_reminder_enabled === true}
+                    aria-label="تفعيل التذكير الخاص"
+                    data-testid="custom-reminder-toggle"
+                    onClick={() =>
+                      onUpdateSettings({
+                        custom_reminder_enabled: !(settings.custom_reminder_enabled === true),
+                      })
+                    }
+                    className={`flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors ${
+                      settings.custom_reminder_enabled === true
+                        ? 'justify-end bg-[#14533D] dark:bg-[#D4AF37]'
+                        : 'justify-start bg-[#D5CEBE] dark:bg-white/15'
+                    }`}
+                  >
+                    <span className="block h-5 w-5 rounded-full bg-white shadow-xs" />
+                  </button>
+                </div>
+                {settings.custom_reminder_enabled === true && (
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label
+                        htmlFor="custom-reminder-label"
+                        className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                      >
+                        اسم التذكير
+                      </label>
+                      <input
+                        id="custom-reminder-label"
+                        type="text"
+                        maxLength={40}
+                        value={settings.custom_reminder_label || ''}
+                        onChange={(e) =>
+                          onUpdateSettings({ custom_reminder_label: e.target.value })
+                        }
+                        placeholder="وردك الخاص"
+                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3 text-sm font-semibold text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="custom-reminder-time"
+                        className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                      >
+                        وقت التذكير
+                      </label>
+                      <input
+                        id="custom-reminder-time"
+                        type="time"
+                        value={settings.custom_reminder_time || '12:30'}
+                        onChange={(e) =>
+                          onUpdateSettings({ custom_reminder_time: e.target.value })
+                        }
+                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3 text-sm font-semibold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6] dark:[color-scheme:dark]"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-[#16221E] dark:text-[#F3EFE6]">

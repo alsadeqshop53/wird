@@ -60,6 +60,9 @@ export const DEFAULT_SETTINGS: UserSettings = {
   morning_reminder_time: '06:30',
   evening_reminder_time: '15:45',
   mulk_reminder_time: '21:30',
+  custom_reminder_enabled: false,
+  custom_reminder_time: '12:30',
+  custom_reminder_label: 'وردك الخاص',
   istighfar_nudge_enabled: true,
   local_reminders_enabled: true,
   haptics_enabled: true,
@@ -543,7 +546,7 @@ export function isWithinReminderWindow(
 }
 
 export interface LocalReminderNotification {
-  kind: 'morning' | 'evening' | 'istighfar' | 'mulk' | 'kahf';
+  kind: 'morning' | 'evening' | 'istighfar' | 'mulk' | 'kahf' | 'custom';
   title: string;
   body: string;
   tag: string;
@@ -563,6 +566,9 @@ export function evaluateLocalReminders(
     | 'mulk_reminder_time'
     | 'istighfar_nudge_enabled'
     | 'local_reminders_enabled'
+    | 'custom_reminder_enabled'
+    | 'custom_reminder_time'
+    | 'custom_reminder_label'
   >,
   todayLog: DailyWirdLog | null,
   options: { isFriday?: boolean; windowMinutes?: number } = {}
@@ -629,6 +635,23 @@ export function evaluateLocalReminders(
       body: 'تذكير لطيف 🌙 سورة الملك المنجية قبل النوم (٣٠ آية).',
       tag: 'wird-mulk',
       targetTab: 'library',
+    });
+  }
+
+  if (
+    settings.custom_reminder_enabled &&
+    isWithinReminderWindow(
+      currentCairoHHMM,
+      settings.custom_reminder_time || '12:30',
+      windowMinutes
+    )
+  ) {
+    notifications.push({
+      kind: 'custom',
+      title: settings.custom_reminder_label || 'وردك الخاص',
+      body: 'تذكيرك الخاص 🤍 حان الوقت الذي اخترته لنفسك — أتمّ وردك وأنت مطمئن.',
+      tag: 'wird-custom',
+      targetTab: 'today',
     });
   }
 
@@ -874,6 +897,20 @@ export function parseAndValidateBackupPayload(
       parseHHMMToMinutes(rawSettings.mulk_reminder_time) !== null
         ? rawSettings.mulk_reminder_time
         : DEFAULT_SETTINGS.mulk_reminder_time,
+    custom_reminder_time:
+      typeof rawSettings.custom_reminder_time === 'string' &&
+      parseHHMMToMinutes(rawSettings.custom_reminder_time) !== null
+        ? rawSettings.custom_reminder_time
+        : DEFAULT_SETTINGS.custom_reminder_time,
+    custom_reminder_enabled:
+      typeof rawSettings.custom_reminder_enabled === 'boolean'
+        ? rawSettings.custom_reminder_enabled
+        : DEFAULT_SETTINGS.custom_reminder_enabled,
+    custom_reminder_label:
+      typeof rawSettings.custom_reminder_label === 'string' &&
+      rawSettings.custom_reminder_label.trim().length > 0
+        ? rawSettings.custom_reminder_label.trim().slice(0, 40)
+        : DEFAULT_SETTINGS.custom_reminder_label,
     istighfar_nudge_enabled:
       typeof rawSettings.istighfar_nudge_enabled === 'boolean'
         ? rawSettings.istighfar_nudge_enabled
