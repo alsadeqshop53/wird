@@ -108,6 +108,8 @@ const NightFocusOverlay = lazy(() =>
   })),
 );
 import { PWAInstallButton } from './components/PWAInstallButton';
+import { ConnectivityBanner } from './components/ConnectivityBanner';
+import { ServiceWorkerUpdateToast } from './components/ServiceWorkerUpdateToast';
 const QuickAccessHubModal = lazy(() =>
   import('./components/QuickAccessHubModal').then((m) => ({
     default: m.QuickAccessHubModal,
@@ -4011,6 +4013,10 @@ export default function App() {
         onNextWhisper={triggerAutoDhikrWhisper}
         onDismiss={() => setActiveWhisper(null)}
       />
+
+      {/* Operational reliability: connectivity guard + service worker update prompt */}
+      <ConnectivityBanner />
+      <ServiceWorkerUpdateToast />
 
       {/* 100% Offline Khushu Ambient Soundscape Modal — lazy */}
       {khushuOpen && (
