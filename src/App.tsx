@@ -294,6 +294,13 @@ import {
   evaluateRadioWatchdog,
   getRadioConnectTimeoutMessageAr,
 } from './utils/radioResilienceLogic';
+import { SidebarShell } from './components/SidebarShell';
+import { Menu } from 'lucide-react';
+import { findSidebarPage } from './data/sidebarRegistry';
+import {
+  buildSidebarHash,
+  parseSidebarPageHash,
+} from './utils/sidebarHashLogic';
 import { playTasbihSound } from './utils/tasbihAudio';
 import type { SmartWirdTargetType, TodayViewMode } from './utils/todayMasterLogic';
 import {
@@ -365,6 +372,7 @@ export default function App() {
   }>({ section: 'istighfar', nonce: 0 });
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickAccessOpen, setQuickAccessOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [quranJump, setQuranJump] = useState<{
     surahNumber: number | null;
     directoryTab?: MushafDirectoryTab;
@@ -694,6 +702,53 @@ export default function App() {
     }
     window.history.replaceState({}, '', window.location.pathname);
   }, []);
+
+  // القائمة الجانبية الخارقة: روابط عميقة #/p/<صفحة> مع دعم كامل لزر الرجوع
+  const dispatchSidebarPage = useCallback((pageId: string) => {
+    const page = findSidebarPage(pageId);
+    if (!page) return;
+    setSidebarOpen(false);
+    switch (page.target) {
+      case 'radio':
+        setActiveTab('today');
+        setRadioOpen(true);
+        break;
+      case 'khushu':
+        setActiveTab('today');
+        setKhushuOpen(true);
+        break;
+      case 'search':
+        setSearchOpen(true);
+        break;
+      case 'quick-access':
+        setQuickAccessOpen(true);
+        break;
+      default:
+        setActiveTab(page.target);
+    }
+  }, []);
+
+  const handleSidebarNavigate = useCallback(
+    (pageId: string) => {
+      const nextHash = buildSidebarHash(pageId);
+      if (window.location.hash === nextHash) {
+        dispatchSidebarPage(pageId);
+      } else {
+        window.location.hash = nextHash;
+      }
+    },
+    [dispatchSidebarPage]
+  );
+
+  useEffect(() => {
+    const handleHashNavigation = () => {
+      const pageId = parseSidebarPageHash(window.location.hash);
+      if (pageId) dispatchSidebarPage(pageId);
+    };
+    handleHashNavigation();
+    window.addEventListener('hashchange', handleHashNavigation);
+    return () => window.removeEventListener('hashchange', handleHashNavigation);
+  }, [dispatchSidebarPage]);
 
   // Global Ctrl+K / Cmd+K shortcut for Global Search
   useEffect(() => {
@@ -2869,7 +2924,15 @@ export default function App() {
       : todayLog.evening_tahlil_count;
 
   return (
-    <div className="sanctuary-bg min-h-screen pb-20 text-[#16221E] transition-colors duration-200 lg:pb-10 dark:text-[#F3EFE6]">
+    <div className="sanctuary-bg min-h-screen pb-20 text-[#16221E] transition-colors duration-200 lg:pb-10 lg:pr-[304px] dark:text-[#F3EFE6]">
+      {/* القائمة الجانبية الخارقة: فصول ← صفحات ← تفاصيل، بروابط عميقة وتثبيت */}
+      <SidebarShell
+        open={sidebarOpen}
+        onOpen={() => setSidebarOpen(true)}
+        onClose={() => setSidebarOpen(false)}
+        onNavigate={handleSidebarNavigate}
+        activeTab={activeTab}
+      />
       {/* Desktop Top Navigation Bar (Clean 3-Zone Contract) */}
       <header className="sticky top-0 z-30 hidden border-b border-[#E6DEC8]/90 bg-[#FAF7F0]/92 backdrop-blur-md lg:block dark:border-[#E2C675]/14 dark:bg-[#081311]/92">
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-3 px-5 py-2.5 xl:px-8">
@@ -3056,6 +3119,16 @@ export default function App() {
             data-testid="mobile-top-utility-capsule"
             className="flex items-center justify-between gap-0.5 rounded-full border border-[#E6DEC8]/90 bg-[#FFFDF9]/95 px-2 py-0.5 shadow-xs backdrop-blur-sm sm:flex-none sm:justify-start dark:border-white/10 dark:bg-[#0D1C19]/95"
           >
+            <button
+              type="button"
+              data-testid="mobile-sidebar-btn"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="فتح القائمة الجانبية الشاملة"
+              title="القائمة الجانبية"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
+            >
+              <Menu className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
             <button
               type="button"
               data-testid="mobile-khushu-audio-btn"
