@@ -285,7 +285,15 @@ import { DEFAULT_PRAYER_LOCATION } from './utils/companionToolsLogic';
 import { toggleJournalPersistToday } from './utils/duasMasterLogic';
 import { getUiFontScalePercent } from './utils/finalMasterLogic';
 import type { GlobalSearchDestination } from './utils/globalSearchLogic';
-import { resolveReadingFontOption } from './utils/readingTypographyLogic';
+import {
+  clampQuranFontSize,
+  resolveReadingFontOption,
+} from './utils/readingTypographyLogic';
+import {
+  RADIO_CONNECT_TIMEOUT_MS,
+  evaluateRadioWatchdog,
+  getRadioConnectTimeoutMessageAr,
+} from './utils/radioResilienceLogic';
 import { playTasbihSound } from './utils/tasbihAudio';
 import type { SmartWirdTargetType, TodayViewMode } from './utils/todayMasterLogic';
 import {
@@ -413,6 +421,7 @@ export default function App() {
   const radioMediaRef = useRef<HTMLMediaElement | null>(null);
   const radioMediaKindRef = useRef<'audio' | 'hls' | null>(null);
   const radioHlsRef = useRef<{ destroy: () => void } | null>(null);
+  const radioWatchdogRef = useRef<number | null>(null);
 
   // 100% Offline Khushu Ambient Soundscape Mixer
   const [khushuOpen, setKhushuOpen] = useState(false);
@@ -2348,6 +2357,7 @@ export default function App() {
         });
         el.addEventListener('pause', () => {
           setRadioPlaying(false);
+          setRadioLoading(false);
         });
         el.addEventListener('waiting', () => {
           setRadioLoading(true);
@@ -2474,6 +2484,31 @@ export default function App() {
     }, 1000);
     return () => window.clearInterval(id);
   }, [radioPlaying, radioSleepRemainingSec, handleStopRadio]);
+
+  // Radio connect watchdog: a hung stream host never fires 'error' or
+  // 'playing' — this guarantees the listener never spins forever (wing 11)
+  useEffect(() => {
+    if (!radioLoading) {
+      if (radioWatchdogRef.current !== null) {
+        window.clearTimeout(radioWatchdogRef.current);
+        radioWatchdogRef.current = null;
+      }
+      return;
+    }
+    const startedAt = Date.now();
+    const id = window.setTimeout(() => {
+      radioWatchdogRef.current = null;
+      if (evaluateRadioWatchdog(true, Date.now() - startedAt) === 'give-up') {
+        setRadioLoading(false);
+        setRadioPlaying(false);
+        setRadioError(getRadioConnectTimeoutMessageAr());
+      }
+    }, RADIO_CONNECT_TIMEOUT_MS + 500);
+    radioWatchdogRef.current = id;
+    return () => {
+      window.clearTimeout(id);
+    };
+  }, [radioLoading]);
 
   useEffect(() => {
     return () => {
@@ -2955,7 +2990,7 @@ export default function App() {
                 handleUpdateSettings({ reading_font_family })
               }
               onChangeQuranFontSize={(quran_font_size) =>
-                handleUpdateSettings({ quran_font_size })
+                handleUpdateSettings({ quran_font_size: clampQuranFontSize(quran_font_size) })
               }
               onChangeUiFontScale={(ui_font_scale) =>
                 handleUpdateSettings({ ui_font_scale })
@@ -3072,7 +3107,7 @@ export default function App() {
                 handleUpdateSettings({ reading_font_family })
               }
               onChangeQuranFontSize={(quran_font_size) =>
-                handleUpdateSettings({ quran_font_size })
+                handleUpdateSettings({ quran_font_size: clampQuranFontSize(quran_font_size) })
               }
               onChangeUiFontScale={(ui_font_scale) =>
                 handleUpdateSettings({ ui_font_scale })
@@ -3482,7 +3517,7 @@ export default function App() {
                     }
                     fontSize={settings.quran_font_size}
                     onChangeFontSize={(quran_font_size) =>
-                      handleUpdateSettings({ quran_font_size })
+                      handleUpdateSettings({ quran_font_size: clampQuranFontSize(quran_font_size) })
                     }
                     onToggleDone={handleToggleQuranDone}
                     onOpenFocusPassage={(passage) =>
