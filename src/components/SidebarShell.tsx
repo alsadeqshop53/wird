@@ -5,6 +5,7 @@ import {
   BookMarked,
   ChevronDown,
   Compass,
+  Gift,
   GraduationCap,
   HeartHandshake,
   LayoutGrid,
@@ -44,6 +45,7 @@ const CHAPTER_ICON_MAP: Record<
   graduation: GraduationCap,
   compass: Compass,
   archive: Archive,
+  gift: Gift,
 };
 
 interface SidebarShellProps {

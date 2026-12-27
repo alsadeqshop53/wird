@@ -707,92 +707,6 @@ export default function App() {
     window.history.replaceState({}, '', window.location.pathname);
   }, []);
 
-  // القائمة الجانبية الخارقة: روابط عميقة #/p/<صفحة|تفصيل> مع دعم كامل لزر الرجوع
-  const navigateToSidebarTarget = useCallback((target: SidebarTarget) => {
-    switch (target) {
-      case 'radio':
-        setActiveTab('today');
-        setRadioOpen(true);
-        break;
-      case 'khushu':
-        setActiveTab('today');
-        setKhushuOpen(true);
-        break;
-      case 'search':
-        setSearchOpen(true);
-        break;
-      case 'quick-access':
-        setQuickAccessOpen(true);
-        break;
-      default:
-        setActiveTab(target);
-    }
-  }, []);
-
-  const dispatchSidebarPage = useCallback(
-    (pageId: string) => {
-      const page = findSidebarPage(pageId);
-      if (!page) return;
-      setSidebarOpen(false);
-      setDetailPageId(null);
-      navigateToSidebarTarget(page.target);
-    },
-    [navigateToSidebarTarget]
-  );
-
-  const handleSidebarNavigate = useCallback(
-    (pageId: string) => {
-      const nextHash = buildSidebarHash(pageId);
-      if (window.location.hash === nextHash) {
-        dispatchSidebarPage(pageId);
-      } else {
-        window.location.hash = nextHash;
-      }
-    },
-    [dispatchSidebarPage]
-  );
-
-  const handleCloseDetailPage = useCallback(() => {
-    setDetailPageId(null);
-    if (window.location.hash) {
-      window.history.pushState(
-        {},
-        '',
-        window.location.pathname + window.location.search
-      );
-    }
-  }, []);
-
-  const handleDetailAction = useCallback(
-    (target: SidebarTarget) => {
-      handleCloseDetailPage();
-      navigateToSidebarTarget(target);
-    },
-    [handleCloseDetailPage, navigateToSidebarTarget]
-  );
-
-  useEffect(() => {
-    const handleHashNavigation = () => {
-      const pageId = parseSidebarPageHash(window.location.hash);
-      if (!pageId) {
-        setDetailPageId(null);
-        return;
-      }
-      if (findSidebarPage(pageId)) {
-        dispatchSidebarPage(pageId);
-        return;
-      }
-      if (findDetailContentById(pageId)) {
-        setSidebarOpen(false);
-        setDetailPageId(pageId);
-        window.scrollTo(0, 0);
-      }
-    };
-    handleHashNavigation();
-    window.addEventListener('hashchange', handleHashNavigation);
-    return () => window.removeEventListener('hashchange', handleHashNavigation);
-  }, [dispatchSidebarPage]);
-
   // Global Ctrl+K / Cmd+K shortcut for Global Search
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -933,6 +847,133 @@ export default function App() {
       return next;
     });
   }, []);
+
+  // القائمة الجانبية الخارقة: روابط عميقة #/p/<صفحة|تفصيل> مع دعم كامل لزر الرجوع
+  // (موضعة بعد handleUpdateSettings لأن أهداف الأوضاع والأقسام تستخدمه)
+  const navigateToSidebarTarget = useCallback(
+    (target: SidebarTarget) => {
+      switch (target) {
+        case 'radio':
+          setActiveTab('today');
+          setRadioOpen(true);
+          break;
+        case 'khushu':
+          setActiveTab('today');
+          setKhushuOpen(true);
+          break;
+        case 'search':
+          setSearchOpen(true);
+          break;
+        case 'quick-access':
+          setQuickAccessOpen(true);
+          break;
+        case 'today-essentials':
+          setActiveTab('today');
+          setTodayViewMode('essentials');
+          handleUpdateSettings({ today_compact_mode: true });
+          break;
+        case 'today-worship':
+          setActiveTab('today');
+          setTodayViewMode('worship');
+          handleUpdateSettings({ today_compact_mode: false });
+          break;
+        case 'tools-heart-daily':
+          setToolsJump({ section: 'heart_daily', nonce: Date.now() });
+          setActiveTab('record');
+          break;
+        case 'tools-friday':
+          setToolsJump({ section: 'friday_seasons', nonce: Date.now() });
+          setActiveTab('record');
+          break;
+        case 'tools-manasik':
+          setToolsJump({ section: 'manasik', nonce: Date.now() });
+          setActiveTab('record');
+          break;
+        case 'tools-repentance':
+          setToolsJump({ section: 'repentance_privacy', nonce: Date.now() });
+          setActiveTab('record');
+          break;
+        case 'tools-finance-qibla':
+          setToolsJump({ section: 'finance_qibla', nonce: Date.now() });
+          setActiveTab('record');
+          break;
+        case 'tools-cards-studio':
+          setToolsJump({ section: 'cards_studio', nonce: Date.now() });
+          setActiveTab('record');
+          break;
+        case 'tools-log-settings':
+          setActiveTab('record');
+          break;
+        default:
+          setActiveTab(target);
+      }
+    },
+    [handleUpdateSettings]
+  );
+
+  const dispatchSidebarPage = useCallback(
+    (pageId: string) => {
+      const page = findSidebarPage(pageId);
+      if (!page) return;
+      setSidebarOpen(false);
+      setDetailPageId(null);
+      navigateToSidebarTarget(page.target);
+    },
+    [navigateToSidebarTarget]
+  );
+
+  const handleSidebarNavigate = useCallback(
+    (pageId: string) => {
+      const nextHash = buildSidebarHash(pageId);
+      if (window.location.hash === nextHash) {
+        dispatchSidebarPage(pageId);
+      } else {
+        window.location.hash = nextHash;
+      }
+    },
+    [dispatchSidebarPage]
+  );
+
+  const handleCloseDetailPage = useCallback(() => {
+    setDetailPageId(null);
+    if (window.location.hash) {
+      window.history.pushState(
+        {},
+        '',
+        window.location.pathname + window.location.search
+      );
+    }
+  }, []);
+
+  const handleDetailAction = useCallback(
+    (target: SidebarTarget) => {
+      handleCloseDetailPage();
+      navigateToSidebarTarget(target);
+    },
+    [handleCloseDetailPage, navigateToSidebarTarget]
+  );
+
+  useEffect(() => {
+    const handleHashNavigation = () => {
+      const pageId = parseSidebarPageHash(window.location.hash);
+      if (!pageId) {
+        setDetailPageId(null);
+        return;
+      }
+      if (findSidebarPage(pageId)) {
+        dispatchSidebarPage(pageId);
+        return;
+      }
+      if (findDetailContentById(pageId)) {
+        setSidebarOpen(false);
+        setDetailPageId(pageId);
+        window.scrollTo(0, 0);
+      }
+    };
+    handleHashNavigation();
+    window.addEventListener('hashchange', handleHashNavigation);
+    return () => window.removeEventListener('hashchange', handleHashNavigation);
+  }, [dispatchSidebarPage]);
 
   const handleTahlilIncrement = useCallback(
     (period: TahlilPeriod) => {

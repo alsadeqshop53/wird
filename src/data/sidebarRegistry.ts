@@ -15,7 +15,16 @@ export type SidebarTarget =
   | 'radio'
   | 'khushu'
   | 'search'
-  | 'quick-access';
+  | 'quick-access'
+  | 'today-essentials'
+  | 'today-worship'
+  | 'tools-heart-daily'
+  | 'tools-friday'
+  | 'tools-manasik'
+  | 'tools-repentance'
+  | 'tools-finance-qibla'
+  | 'tools-cards-studio'
+  | 'tools-log-settings';
 
 export const SIDEBAR_TAB_TARGETS: readonly SidebarTarget[] = [
   'today',
@@ -33,9 +42,23 @@ export const SIDEBAR_OVERLAY_TARGETS: readonly SidebarTarget[] = [
   'quick-access',
 ];
 
+/** أهداف إجراء حي: تفتح وضعاً أو قسماً محدداً داخل العرض */
+export const SIDEBAR_ACTION_TARGETS: readonly SidebarTarget[] = [
+  'today-essentials',
+  'today-worship',
+  'tools-heart-daily',
+  'tools-friday',
+  'tools-manasik',
+  'tools-repentance',
+  'tools-finance-qibla',
+  'tools-cards-studio',
+  'tools-log-settings',
+];
+
 const ALL_SIDEBAR_TARGETS = new Set<string>([
   ...SIDEBAR_TAB_TARGETS,
   ...SIDEBAR_OVERLAY_TARGETS,
+  ...SIDEBAR_ACTION_TARGETS,
 ]);
 
 export function isValidSidebarTarget(value: unknown): value is SidebarTarget {
@@ -49,7 +72,8 @@ export type SidebarIconId =
   | 'heart'
   | 'graduation'
   | 'compass'
-  | 'archive';
+  | 'archive'
+  | 'gift';
 
 export interface SidebarDetailNode {
   id: string;
@@ -104,6 +128,16 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
             id: 'daily-wird-whisper',
             titleAr: 'الذكر التلقائي المُهمَس',
             subtitleAr: 'يظهر في وقته دون أن تطلبه',
+          },
+          {
+            id: 'today-essentials-mode',
+            titleAr: 'الأساسيات الهادئة',
+            subtitleAr: 'وضع تركيز مختصر: صلواتك وتهليلك وتحصينك',
+          },
+          {
+            id: 'today-worship-mode',
+            titleAr: 'العادات والخلوة',
+            subtitleAr: 'مساحة النية والعادات الخاصة والصلاة على النبي',
           },
         ],
       },
@@ -257,6 +291,75 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
             id: 'knowledge-meaning',
             titleAr: 'تشريح المعنى',
             subtitleAr: 'شرح ميسّر لكل ذكر تقوله',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'muslim-zad',
+    titleAr: 'زاد المسلم',
+    subtitleAr: 'قلبك وموسمك ورحلتك ومالك وسجلّك — مفصولة بمكانها',
+    icon: 'gift',
+    pages: [
+      {
+        id: 'muslim-tools',
+        titleAr: 'الأذكار والمحاسبة',
+        subtitleAr: 'أقسام الزاد: القلب والمواسم والمناسك والتوبة والزكاة',
+        target: 'tools-heart-daily',
+        details: [
+          {
+            id: 'muslim-heart-daily',
+            titleAr: 'القلب والمحاسبة',
+            subtitleAr: 'محاسبة يومية لستة أعمال وحالات القلب',
+          },
+          {
+            id: 'muslim-heart-pharmacy',
+            titleAr: 'صيدلية القلب',
+            subtitleAr: 'اختر حال قلبك تجد وصفة من القرآن والسنة',
+          },
+          {
+            id: 'muslim-friday-seasons',
+            titleAr: 'الجمعة والمواسم',
+            subtitleAr: 'سنن الجمعة والأيام البيض ومناسبات السنة',
+          },
+          {
+            id: 'muslim-manasik',
+            titleAr: 'العمرة والحج',
+            subtitleAr: 'دليل مناسك متدرج وقائمة تجهيز قبل السفر',
+          },
+          {
+            id: 'muslim-repentance-privacy',
+            titleAr: 'التوبة والوصية',
+            subtitleAr: 'عهد توبة متابَع وخاتمة حسنة ووصية عادلة',
+          },
+          {
+            id: 'muslim-finance-qibla',
+            titleAr: 'القبلة والزكاة',
+            subtitleAr: 'قبلة دقيقة وزكاة محسوبة بفقه ميسّر',
+          },
+          {
+            id: 'muslim-cards-studio',
+            titleAr: 'استوديو البطاقات',
+            subtitleAr: 'صمّم بطاقات ذكر ودعاء جميلة ومشارِكة',
+          },
+        ],
+      },
+      {
+        id: 'muslim-log',
+        titleAr: 'السجل والإعدادات',
+        subtitleAr: 'سجل الثبات وكل تفضيلاتك في مكان هادئ',
+        target: 'tools-log-settings',
+        details: [
+          {
+            id: 'muslim-record-log',
+            titleAr: 'سجل الثبات',
+            subtitleAr: 'خريطة أيامك: الصلاة والذكر والصيام والسلاسل',
+          },
+          {
+            id: 'muslim-settings-typography',
+            titleAr: 'الإعدادات والخطوط',
+            subtitleAr: 'خصّص الخط والأحجام والأصوات والتنبيهات',
           },
         ],
       },

@@ -64,7 +64,7 @@ const SEASONS: Record<Exclude<SeasonId, 'normal'>, Omit<SeasonIdentity, 'id'>> =
   },
   rajab: {
     labelAr: 'شهر رجب',
-    hintAr: 'شهرٌ من الأشهر الحُرم — أحِ به بالاستغفار',
+    hintAr: 'شهرٌ من الأشهر الحُرم — أكثر فيه من الاستغفار',
     accentHex: '#3E6B8C',
   },
   shaban: {
