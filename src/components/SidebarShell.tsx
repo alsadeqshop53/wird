@@ -51,6 +51,7 @@ interface SidebarShellProps {
   onOpen: () => void;
   onClose: () => void;
   onNavigate: (pageId: string) => void;
+  onNavigateDetail: (detailId: string) => void;
   activeTab: AppTab;
 }
 
@@ -85,6 +86,7 @@ interface NavigationContentProps {
   expandedChapterId: string | null;
   onToggleChapter: (chapterId: string) => void;
   onNavigatePage: (page: SidebarPageNode) => void;
+  onNavigateDetail: (detailId: string) => void;
   onTogglePin: (pageId: string) => void;
 }
 
@@ -95,6 +97,7 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
   expandedChapterId,
   onToggleChapter,
   onNavigatePage,
+  onNavigateDetail,
   onTogglePin,
 }) => {
   const season = useMemo(() => resolveSeasonIdentity(), []);
@@ -241,27 +244,6 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
                                 <span className="mt-0.5 block text-[10px] leading-relaxed text-[#586A63] dark:text-[#98ACA5]">
                                   {page.subtitleAr}
                                 </span>
-                                {page.details.length > 0 && (
-                                  <span className="mt-1 block space-y-0.5">
-                                    {page.details.map((detail) => (
-                                      <span
-                                        key={detail.id}
-                                        className="flex items-start gap-1 text-[9.5px] leading-relaxed text-[#586A63]/85 dark:text-[#98ACA5]/80"
-                                      >
-                                        <span
-                                          aria-hidden="true"
-                                          className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-[#124E39]/40 dark:bg-[#E5C66F]/40"
-                                        />
-                                        <span className="min-w-0">
-                                          <span className="font-semibold">
-                                            {detail.titleAr}
-                                          </span>
-                                          <span> — {detail.subtitleAr}</span>
-                                        </span>
-                                      </span>
-                                    ))}
-                                  </span>
-                                )}
                               </button>
                               <button
                                 type="button"
@@ -285,6 +267,32 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
                                 )}
                               </button>
                             </div>
+                            {page.details.length > 0 && (
+                              <ul className="mr-1.5 mt-1.5 space-y-0.5 border-r border-[#E6DEC8]/70 pr-1.5 dark:border-white/10">
+                                {page.details.map((detail) => (
+                                  <li key={detail.id}>
+                                    <button
+                                      type="button"
+                                      data-testid={`sidebar-detail-${detail.id}`}
+                                      onClick={() => onNavigateDetail(detail.id)}
+                                      aria-label={`فتح صفحة ${detail.titleAr}`}
+                                      className="flex w-full items-start gap-1.5 rounded-md px-1.5 py-1 text-right transition hover:bg-[#124E39]/8 dark:hover:bg-[#E5C66F]/10"
+                                    >
+                                      <span
+                                        aria-hidden="true"
+                                        className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-[#124E39]/40 dark:bg-[#E5C66F]/40"
+                                      />
+                                      <span className="min-w-0 text-[9.5px] leading-relaxed text-[#586A63]/85 dark:text-[#98ACA5]/80">
+                                        <span className="font-semibold text-[#124E39]/90 dark:text-[#E9CE78]/90">
+                                          {detail.titleAr}
+                                        </span>
+                                        <span> — {detail.subtitleAr}</span>
+                                      </span>
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </li>
                         );
                       })}
@@ -311,6 +319,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
   onOpen,
   onClose,
   onNavigate,
+  onNavigateDetail,
   activeTab,
 }) => {
   const [state, setState] = useState<SidebarPersistedState>(
@@ -405,6 +414,14 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
     [onNavigate, onClose]
   );
 
+  const handleNavigateDetail = useCallback(
+    (detailId: string) => {
+      onNavigateDetail(detailId);
+      onClose();
+    },
+    [onNavigateDetail, onClose]
+  );
+
   const handleTogglePin = useCallback((pageId: string) => {
     setState((prev) => toggleSidebarPin(prev, pageId, VALID_PAGE_IDS));
   }, []);
@@ -440,6 +457,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
           expandedChapterId={expandedChapterId}
           onToggleChapter={handleToggleChapter}
           onNavigatePage={handleNavigatePage}
+          onNavigateDetail={handleNavigateDetail}
           onTogglePin={handleTogglePin}
         />
       </aside>
@@ -529,6 +547,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
                 expandedChapterId={expandedChapterId}
                 onToggleChapter={handleToggleChapter}
                 onNavigatePage={handleNavigatePage}
+                onNavigateDetail={handleNavigateDetail}
                 onTogglePin={handleTogglePin}
               />
             </motion.aside>

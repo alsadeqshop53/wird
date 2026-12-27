@@ -295,8 +295,11 @@ import {
   getRadioConnectTimeoutMessageAr,
 } from './utils/radioResilienceLogic';
 import { SidebarShell } from './components/SidebarShell';
+import { DetailPageShell } from './components/DetailPageShell';
 import { Menu } from 'lucide-react';
 import { findSidebarPage } from './data/sidebarRegistry';
+import type { SidebarTarget } from './data/sidebarRegistry';
+import { findDetailContentById } from './data/detailPageContent';
 import {
   buildSidebarHash,
   parseSidebarPageHash,
@@ -373,6 +376,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickAccessOpen, setQuickAccessOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [detailPageId, setDetailPageId] = useState<string | null>(null);
   const [quranJump, setQuranJump] = useState<{
     surahNumber: number | null;
     directoryTab?: MushafDirectoryTab;
@@ -703,12 +707,9 @@ export default function App() {
     window.history.replaceState({}, '', window.location.pathname);
   }, []);
 
-  // القائمة الجانبية الخارقة: روابط عميقة #/p/<صفحة> مع دعم كامل لزر الرجوع
-  const dispatchSidebarPage = useCallback((pageId: string) => {
-    const page = findSidebarPage(pageId);
-    if (!page) return;
-    setSidebarOpen(false);
-    switch (page.target) {
+  // القائمة الجانبية الخارقة: روابط عميقة #/p/<صفحة|تفصيل> مع دعم كامل لزر الرجوع
+  const navigateToSidebarTarget = useCallback((target: SidebarTarget) => {
+    switch (target) {
       case 'radio':
         setActiveTab('today');
         setRadioOpen(true);
@@ -724,9 +725,20 @@ export default function App() {
         setQuickAccessOpen(true);
         break;
       default:
-        setActiveTab(page.target);
+        setActiveTab(target);
     }
   }, []);
+
+  const dispatchSidebarPage = useCallback(
+    (pageId: string) => {
+      const page = findSidebarPage(pageId);
+      if (!page) return;
+      setSidebarOpen(false);
+      setDetailPageId(null);
+      navigateToSidebarTarget(page.target);
+    },
+    [navigateToSidebarTarget]
+  );
 
   const handleSidebarNavigate = useCallback(
     (pageId: string) => {
@@ -740,10 +752,41 @@ export default function App() {
     [dispatchSidebarPage]
   );
 
+  const handleCloseDetailPage = useCallback(() => {
+    setDetailPageId(null);
+    if (window.location.hash) {
+      window.history.pushState(
+        {},
+        '',
+        window.location.pathname + window.location.search
+      );
+    }
+  }, []);
+
+  const handleDetailAction = useCallback(
+    (target: SidebarTarget) => {
+      handleCloseDetailPage();
+      navigateToSidebarTarget(target);
+    },
+    [handleCloseDetailPage, navigateToSidebarTarget]
+  );
+
   useEffect(() => {
     const handleHashNavigation = () => {
       const pageId = parseSidebarPageHash(window.location.hash);
-      if (pageId) dispatchSidebarPage(pageId);
+      if (!pageId) {
+        setDetailPageId(null);
+        return;
+      }
+      if (findSidebarPage(pageId)) {
+        dispatchSidebarPage(pageId);
+        return;
+      }
+      if (findDetailContentById(pageId)) {
+        setSidebarOpen(false);
+        setDetailPageId(pageId);
+        window.scrollTo(0, 0);
+      }
     };
     handleHashNavigation();
     window.addEventListener('hashchange', handleHashNavigation);
@@ -2931,7 +2974,15 @@ export default function App() {
         onOpen={() => setSidebarOpen(true)}
         onClose={() => setSidebarOpen(false)}
         onNavigate={handleSidebarNavigate}
+        onNavigateDetail={handleSidebarNavigate}
         activeTab={activeTab}
+      />
+      {/* صفحات التفصيل: كل تفصيل صفحة مستقلة مريحة (المرحلة 3) */}
+      <DetailPageShell
+        detailId={detailPageId}
+        onClose={handleCloseDetailPage}
+        onAction={handleDetailAction}
+        onNavigateRelated={handleSidebarNavigate}
       />
       {/* Desktop Top Navigation Bar (Clean 3-Zone Contract) */}
       <header className="sticky top-0 z-30 hidden border-b border-[#E6DEC8]/90 bg-[#FAF7F0]/92 backdrop-blur-md lg:block dark:border-[#E2C675]/14 dark:bg-[#081311]/92">
