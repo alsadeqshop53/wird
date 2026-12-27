@@ -227,7 +227,7 @@ export const MushafKhatmahCard: React.FC<MushafKhatmahCardProps> = ({
             <Minus className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <span className="px-2 text-xs font-bold tabular-nums text-[#15241F] dark:text-[#F4EFE4]">
-            {formatArabicNumber(targetDays)} يوماً
+            {formatArabicNumber(targetDays)} يومًا
           </span>
           <button
             type="button"
@@ -259,7 +259,7 @@ export const MushafKhatmahCard: React.FC<MushafKhatmahCardProps> = ({
             مجموع الوِرد اليومي
           </p>
           <p className="mt-0.5 text-sm font-bold text-[#15241F] tabular-nums dark:text-[#F4EFE4]">
-            {formatArabicNumber(plan.dailyPages)} صفحة يومياً
+            {formatArabicNumber(plan.dailyPages)} صفحة يوميًا
           </p>
         </div>
         <div>
@@ -280,7 +280,7 @@ export const MushafKhatmahCard: React.FC<MushafKhatmahCardProps> = ({
             وِرد الصلوات الخمس اليوم ({formatArabicNumber(completedPrayersCount)} / ٥)
           </span>
           <span className="text-[11px] text-[#586A63] tabular-nums dark:text-[#98ACA5]">
-            كل صلاة تتقدم +{formatArabicNumber(pagesStepPerPrayer)} صفحة تلقائياً
+            كل صلاة تتقدم +{formatArabicNumber(pagesStepPerPrayer)} صفحة تلقائيًا
           </span>
         </div>
 

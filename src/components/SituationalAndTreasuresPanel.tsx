@@ -146,7 +146,7 @@ export const SituationalAndTreasuresPanel: React.FC<
           <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/35 bg-[#D4AF37]/12 px-2.5 py-1 text-xs font-bold text-[#9A7418] dark:text-[#E9CE78]">
             <Gem className="h-3.5 w-3.5 shrink-0" />
             <span data-testid="paradise-total-rewards">
-              {formatArabicNumber(summary.totalRewardsEarned)} كنزاً وغرساً اليوم
+              {formatArabicNumber(summary.totalRewardsEarned)} كنزًا وغرسًا اليوم
             </span>
           </div>
         </div>
@@ -338,7 +338,7 @@ export const SituationalAndTreasuresPanel: React.FC<
             </p>
           </div>
           <span className="text-xs font-bold text-[#14533D] dark:text-[#E9CE78]">
-            {formatArabicNumber(filteredSituations.length)} موقفاً
+            {formatArabicNumber(filteredSituations.length)} موقفًا
           </span>
         </div>
 

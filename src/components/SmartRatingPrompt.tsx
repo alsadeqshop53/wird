@@ -2,7 +2,7 @@
  * طلب التقييم الذكي — الجناح الثامن
  *
  * يظهر بعد استخدام فعلي متواصل (يحدده smartRatingLogic)، بأسلوب إنساني هادئ:
- * نجوم → إن أحب التطبيق يُدعى لمشاركته مع من يحب، وإن احتاج تحسيناً تكتب ملاحظته.
+ * نجوم → إن أحب التطبيق يُدعى لمشاركته مع من يحب، وإن احتاج تحسينًا تكتب ملاحظته.
  */
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -84,7 +84,7 @@ export const SmartRatingPrompt: React.FC<SmartRatingPromptProps> = ({
                 {phase === 'stars'
                   ? 'كيف وجدت تجربتك مع وِرد؟'
                   : phase === 'share'
-                    ? 'شكراً من القلب 🤍'
+                    ? 'شكرًا من القلب 🤍'
                     : 'سامحنا، وسنُحسن إن شاء الله'}
               </h3>
               <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
@@ -153,7 +153,7 @@ export const SmartRatingPrompt: React.FC<SmartRatingPromptProps> = ({
             <div className="flex flex-col items-center gap-3 pb-1">
               <p className="text-center text-xs leading-relaxed text-[#42554E] dark:text-[#C8D6D0]">
                 تسعدنا أن وِرد وجد طريقه لقلبك. الدعوة أثبت من النجوم: من يخيره
-                صديقاً يرفع ميزاننا، ومن يكتبه أجره بلا حد.
+                صديقًا يرفع ميزاننا، ومن يكتبه أجره بلا حد.
               </p>
               <WhatsAppShareButton
                 text={shareMessage}
@@ -167,7 +167,7 @@ export const SmartRatingPrompt: React.FC<SmartRatingPromptProps> = ({
                 onClick={() => onSubmitted(stars, null)}
                 className="min-h-[40px] rounded-xl px-4 text-xs font-bold text-[#586A63] hover:bg-black/5 dark:text-[#98ACA5] dark:hover:bg-white/5"
               >
-                شكراً — إغلاق
+                شكرًا — إغلاق
               </button>
             </div>
           )}

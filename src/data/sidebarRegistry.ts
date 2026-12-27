@@ -1,7 +1,7 @@
 /**
  * خريطة المعلومات لمشروع القائمة الجانبية الخارقة (المرحلة 1).
  * الفصول ← الصفحات ← التفاصيل: كل صفحة هدف حقيقي موجود بالفعل في التطبيق
- * (لا روابط وهمية إطلاقاً)، وكل «تفصيل» يجري تفكيكه إلى صفحة مستقلة في
+ * (لا روابط وهمية إطلاقًا)، وكل «تفصيل» يجري تفكيكه إلى صفحة مستقلة في
  * المرحلة 3 وفق خطة التفكيت التدريجي.
  */
 
@@ -42,7 +42,7 @@ export const SIDEBAR_OVERLAY_TARGETS: readonly SidebarTarget[] = [
   'quick-access',
 ];
 
-/** أهداف إجراء حي: تفتح وضعاً أو قسماً محدداً داخل العرض */
+/** أهداف إجراء حي: تفتح وضعًا أو قسمًا محددًا داخل العرض */
 export const SIDEBAR_ACTION_TARGETS: readonly SidebarTarget[] = [
   'today-essentials',
   'today-worship',
@@ -110,14 +110,14 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
       {
         id: 'daily-wird',
         titleAr: 'وِرد اليوم',
-        subtitleAr: 'طقسك اليوم كاملاً في شاشة واحدة تتجدد كل فجر',
+        subtitleAr: 'طقسك اليوم كاملًا في شاشة واحدة تتجدد كل فجر',
         target: 'today',
         badgeAr: 'يومي',
         details: [
           {
             id: 'daily-wird-tahlil',
             titleAr: 'تهليل اليوم — ١٠٠ مرة',
-            subtitleAr: 'عداد لطيف بأصوات وفواصل ذكية',
+            subtitleAr: 'عدّاد لطيف بأصوات وفواصل ذكية',
           },
           {
             id: 'daily-wird-istighfar',
@@ -347,7 +347,7 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
       },
       {
         id: 'muslim-log',
-        titleAr: 'السجل والإعدادات',
+        titleAr: 'السجل والإعدّادات',
         subtitleAr: 'سجل الثبات وكل تفضيلاتك في مكان هادئ',
         target: 'tools-log-settings',
         details: [
@@ -358,7 +358,7 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
           },
           {
             id: 'muslim-settings-typography',
-            titleAr: 'الإعدادات والخطوط',
+            titleAr: 'الإعدّادات والخطوط',
             subtitleAr: 'خصّص الخط والأحجام والأصوات والتنبيهات',
           },
         ],

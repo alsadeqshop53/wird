@@ -251,7 +251,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
                       {customUrl
                         ? 'رابط المشاركة المخصّص مفعّل'
                         : isPreview
-                          ? 'الرابط يتبدّل تلقائياً فور النشر على Vercel أو Cloudflare أو GitHub'
+                          ? 'الرابط يتبدّل تلقائيًا فور النشر على Vercel أو Cloudflare أو GitHub'
                           : 'الرابط الدائم للتطبيق جاهز للمشاركة'}
                     </span>
                   </div>
@@ -369,7 +369,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
                   className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]"
                   aria-hidden="true"
                 />
-                <span>كل من تصله هديتك يعمل لديه التطبيق ببياناته الخاصة وخصوصية كاملة</span>
+                <span>كل من يصله إهداؤك يستخدم التطبيق ببياناته الخاصة وبخصوصية كاملة</span>
               </p>
             </div>
           </div>,

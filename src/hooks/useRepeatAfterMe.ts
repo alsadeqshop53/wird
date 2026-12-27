@@ -368,7 +368,7 @@ export function useRepeatAfterMe({
           repeatTotalSec: 0,
           repeatProgressPct: 0,
           errorMessage:
-            'تعذّر تشغيل الصوت الآن (قد تكون دون اتصال ولم يُحفظ الصوت بعد). يمكنك تجهيز التلاوات من الإعدادات أو القراءة الصامتة.',
+            'تعذّر تشغيل الصوت الآن (قد تكون دون اتصال ولم يُحفظ الصوت بعد). يمكنك تجهيز التلاوات من الإعدّادات أو القراءة الصامتة.',
           activeRange: null,
         }));
       };
@@ -389,7 +389,7 @@ export function useRepeatAfterMe({
             repeatTotalSec: 0,
             repeatProgressPct: 0,
             errorMessage:
-              'لم يتمكن المتصفح من تشغيل الصوت تلقائياً. اضغط تشغيل مرة أخرى أو اقرأ صامتاً.',
+              'لم يتمكن المتصفح من تشغيل الصوت تلقائيًا. اضغط تشغيل مرة أخرى أو اقرأ صامتًا.',
             activeRange: null,
           }));
         });

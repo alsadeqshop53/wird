@@ -66,7 +66,7 @@ const RELATION_META: Record<
   parents: {
     label: 'الوالدان',
     defaultDua:
-      'ربِّ ارحمهما كما ربياني صغيراً، وبارك في صحتهما وعمرهما وارزقني برّهما ورضاهما.',
+      'ربِّ ارحمهما كما ربياني صغيرًا، وبارك في صحتهما وعمرهما وارزقني برّهما ورضاهما.',
   },
   family: {
     label: 'الأهل والذرية',
@@ -472,7 +472,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
 
           <label className="block text-xs">
             <span className="font-semibold text-[#586A63] dark:text-[#98ACA5]">
-              دعاء خاص له (اختياري — يُملأ تلقائياً بدعاء مأثور إن تركته فارغاً)
+              دعاء خاص له (اختياري — يُملأ تلقائيًا بدعاء مأثور إن تركته فارغًا)
             </span>
             <textarea
               data-testid="beloved-dua-input"
@@ -616,7 +616,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
               ? 'قائمة الأحباب بانتظار أول اسم غالٍ على قلبك'
               : filter === 'unprayed_today'
                 ? 'ما شاء الله! دعوتَ لكل أحبابك اليوم'
-                : 'لا توجد أسماء ضمن هذا التصنيف حالياً'}
+                : 'لا توجد أسماء ضمن هذا التصنيف حاليًا'}
           </p>
           <p className="mt-1 text-xs text-[#586A63] dark:text-[#98ACA5]">
             أضف والديك وأهلك ومن تحب أو من رحلوا إلى رحمة الله لتتذكرهم في دعائك كل يوم.

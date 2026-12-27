@@ -297,10 +297,10 @@ export const SacredTimesAndTravelCard: React.FC<
             <div className="mt-2.5 grid grid-cols-2 gap-1.5 text-center text-[11px] sm:grid-cols-5">
               {[
                 { p: 'الفجر', r: '٢ (بلا قصر)' },
-                { p: 'الظهر', r: '٢ قصراً' },
-                { p: 'العصر', r: '٢ قصراً' },
+                { p: 'الظهر', r: '٢ قصرًا' },
+                { p: 'العصر', r: '٢ قصرًا' },
                 { p: 'المغرب', r: '٣ (بلا قصر)' },
-                { p: 'العشاء', r: '٢ قصراً' },
+                { p: 'العشاء', r: '٢ قصرًا' },
               ].map((item) => (
                 <div
                   key={item.p}

@@ -554,7 +554,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
           </button>
           {showFidyahNote && (
             <p className="mt-2 rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF8F5] p-3 text-xs leading-relaxed text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412]/70 dark:text-[#C5D1CC]">
-              يُستحب تعجيل قضاء رمضان قبل دخول رمضان التالي (ويصح متفرقاً أو متتابعاً). أما الكبير العاجز والمريض مرضاً لا يُرجى برؤه فيُطعم عن كل يوم مسكيناً (نصف صاع ≈ ١٫٥ كجم من قوت البلد أو وجبة مشبعة).
+              يُستحب تعجيل قضاء رمضان قبل دخول رمضان التالي (ويصح متفرقًا أو متتابعًا). أما الكبير العاجز والمريض مرضًا لا يُرجى برؤه فيُطعم عن كل يوم مسكينًا (نصف صاع ≈ ١٫٥ كجم من قوت البلد أو وجبة مشبعة).
             </p>
           )}
         </div>
@@ -607,7 +607,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
               </h2>
             </div>
             <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
-              خطة رحيمة ومنظّمة لإبراء ذمتك بهدوء — صلِّ فرضاً فائتاً مع كل فرض حاضر حتى تنتهي بإذن الله
+              خطة رحيمة ومنظّمة لإبراء ذمتك بهدوء — صلِّ فرضًا فائتًا مع كل فرض حاضر حتى تنتهي بإذن الله
             </p>
           </div>
 
@@ -687,8 +687,8 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
 
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]">
-                المجموع: {formatArabicNumber(computedEstDays)} يوماً (
-                {formatArabicNumber(computedEstDays * 5)} فرضاً)
+                المجموع: {formatArabicNumber(computedEstDays)} يومًا (
+                {formatArabicNumber(computedEstDays * 5)} فرضًا)
               </span>
               <button
                 type="submit"
@@ -769,7 +769,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
             className="btn-primary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold disabled:opacity-40"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>قضيت يوماً كاملاً (٥ فروض)</span>
+            <span>قضيت يومًا كاملًا (٥ فروض)</span>
           </button>
         </div>
 

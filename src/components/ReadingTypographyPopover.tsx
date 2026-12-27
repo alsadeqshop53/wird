@@ -77,7 +77,7 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
             خط القراءة والمظهر
           </h2>
           <p className="mt-0.5 text-[11px] text-[#586A63] dark:text-[#98ACA5]">
-            يتبدّل فوراً في المصحف والأذكار والأدعية وزاد العلم
+            يتبدّل فورًا في المصحف والأذكار والأدعية وزاد العلم
           </p>
         </div>
         <button

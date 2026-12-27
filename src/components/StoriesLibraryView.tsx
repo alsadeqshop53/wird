@@ -235,7 +235,7 @@ export const StoriesLibraryView: React.FC<StoriesLibraryViewProps> = ({
         </div>
       ) : filtered.length === 0 ? (
         <div className="rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
-          لا توجد قصة مطابقة للبحث حالياً.
+          لا توجد قصة مطابقة للبحث حاليًا.
         </div>
       ) : (
         <div className="space-y-3">

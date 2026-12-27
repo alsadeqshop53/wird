@@ -49,7 +49,7 @@ const KHALWAH_CONTEMPLATIONS = [
   },
   {
     text: '«أقرب ما يكون العبد من ربه وهو ساجد، فأكثروا الدعاء»',
-    hint: 'أطل سجودك أو جلوسك للذكر بعيداً عن الهاتف ومشاغل الدنيا.',
+    hint: 'أطل سجودك أو جلوسك للذكر بعيدًا عن الهاتف ومشاغل الدنيا.',
   },
 ];
 
@@ -105,7 +105,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
             completedSessionRef.current = true;
             onLogKhalwahMinutes(selectedMinutes);
             setKhalwahCompleteNote(
-              `تقبّل الله خلوتك وقيامك (${formatArabicNumber(selectedMinutes)} دقيقة) وجعلها نوراً في قلبك.`
+              `تقبّل الله خلوتك وقيامك (${formatArabicNumber(selectedMinutes)} دقيقة) وجعلها نورًا في قلبك.`
             );
             if (soundEnabled) {
               playTasbihSound(true);
@@ -158,7 +158,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
   return (
     <section
       data-testid="salawat-khalwah-card"
-      aria-label="عدّاد الصلاة على النبي ومؤقت الخلوة وبرّ الوالدين وبركة الذكر"
+      aria-label="عدّاد الصلاة على النبي ومؤقّت الخلوة وبرّ الوالدين وبركة الذكر"
       className="sanctuary-card space-y-4 rounded-2xl p-3.5 sm:rounded-3xl sm:p-5"
     >
       {/* 1. Independent Salawat Counter */}
@@ -173,7 +173,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
                 الصلاة على النبي ﷺ
               </h2>
               <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
-                «من صلى عليّ واحدة صلى الله عليه بها عشراً»
+                «من صلى عليّ واحدة صلى الله عليه بها عشرًا»
               </p>
             </div>
           </div>
@@ -255,7 +255,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
               {salawatCount > 0 && (
                 <button
                   type="button"
-                  aria-label="تصفير عداد الصلاة على النبي"
+                  aria-label="تصفير عدّاد الصلاة على النبي"
                   onClick={onSalawatReset}
                   className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
                 >
@@ -281,7 +281,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
             <MoonStar className="h-4 w-4 text-[#14533D] dark:text-[#D4AF37]" aria-hidden="true" />
             <div>
               <h3 className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">
-                مؤقت الخلوة وقيام الليل والخشوع
+                مؤقّت الخلوة وقيام الليل والخشوع
               </h3>
               <p className="text-[11px] text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
                 دقائق خلوتك اليوم: {formatArabicNumber(todayLog.khalwah_minutes || 0)} دقيقة
@@ -433,7 +433,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
           </div>
         </div>
         <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
-          تقدير تحفيزي مستند إلى «الحرف بحسنة والحسنة بعشر أمثالها» و«من صلى عليّ واحدة صلى الله عليه بها عشراً»، والأجر الفعلي والقبول والمضاعفة بيد الله وحده.
+          تقدير تحفيزي مستند إلى «الحرف بحسنة والحسنة بعشر أمثالها» و«من صلى عليّ واحدة صلى الله عليه بها عشرًا»، والأجر الفعلي والقبول والمضاعفة بيد الله وحده.
         </p>
       </div>
     </section>

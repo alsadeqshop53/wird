@@ -151,7 +151,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
         setPlayingFatihahAll(false);
         setActiveAudioKey(null);
         setAudioNotice(
-          'تعذّر تحميل التلاوة الآن (يتطلب اتصالاً بالإنترنت لأول مرة، ويمكنك استخدام زر «نطق الكلمة» أو توجيهات النطق المرفقة).'
+          'تعذّر تحميل التلاوة الآن (يتطلب اتصالًا بالإنترنت لأول مرة، ويمكنك استخدام زر «نطق الكلمة» أو توجيهات النطق المرفقة).'
         );
       };
       audio.play().catch(() => {
@@ -281,7 +281,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                   aria-hidden="true"
                 />
                 <span>
-                  كل مرحلة هنا مدعومة بالصوت: يمكنك سماع نطق الحروف والكلمات ببطء، والاستماع فوراً لمثال قرآني حقيقي بصوت الشيخ محمود خليل الحصري، من أول حرف وحتى حفظ أول ١٥ سورة.
+                  كل مرحلة هنا مدعومة بالصوت: يمكنك سماع نطق الحروف والكلمات ببطء، والاستماع فورًا لمثال قرآني حقيقي بصوت الشيخ محمود خليل الحصري، من أول حرف وحتى حفظ أول ١٥ سورة.
                 </span>
               </p>
             </div>
@@ -714,7 +714,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
         {activeStage.id === 'stage-3-sukun' && (
           <div className="mt-4 space-y-3">
             <p className="text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
-              الحرف الساكن في المصحف فوقه علامة تشبه رأس الحاء الصغيرة (ـْ). لا يُنطق وحده أبداً، بل يُنطق مع الحرف المتحرك قبله دفعة واحدة. وإذا كان من حروف <strong>(قُطْبُ جَدّ)</strong> أظهرنا له نبرة قلقلة لطيفة.
+              الحرف الساكن في المصحف فوقه علامة تشبه رأس الحاء الصغيرة (ـْ). لا يُنطق وحده أبدًا، بل يُنطق مع الحرف المتحرك قبله دفعة واحدة. وإذا كان من حروف <strong>(قُطْبُ جَدّ)</strong> أظهرنا له نبرة قلقلة لطيفة.
             </p>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {SUKUN_DRILLS.map((d, idx) => {

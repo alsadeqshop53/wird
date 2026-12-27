@@ -489,7 +489,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
                       badge: 'سيد الاستغفار',
                       title: 'أعظم صيغة للاستغفار',
                       mainText: SAYYID_AL_ISTIGHFAR_DATA.text,
-                      subtitle: 'رواه البخاري — من قالها موقناً بها صباحاً أو مساءً',
+                      subtitle: 'رواه البخاري — من قالها موقنًا بها صباحًا أو مساءً',
                       filePrefix: 'wird-sayyid-istighfar',
                     })
                   }
@@ -586,7 +586,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
               تأكيد تصفير استغفار اليوم
             </h3>
             <p className="mt-2 text-sm text-[#5B6B65] dark:text-[#9EB0AA]">
-              هل تريد تصفير عداد الاستغفار لهذا اليوم (
+              هل تريد تصفير عدّاد الاستغفار لهذا اليوم (
               {formatArabicNumber(todayCount)})؟
             </p>
             <div className="mt-6 flex items-center justify-end gap-2">

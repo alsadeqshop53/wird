@@ -414,7 +414,7 @@ export default function App() {
   const [radioSleepRemainingSec, setRadioSleepRemainingSec] = useState<
     number | null
   >(null);
-  // Wing 8: onboarding + smart rating state (تُحفظ محلياً على الجهاز)
+  // Wing 8: onboarding + smart rating state (تُحفظ محليًا على الجهاز)
   const [onboardingOpen, setOnboardingOpen] = useState<boolean>(() => {
     try {
       return localStorage.getItem('wird.onboarding.v1') !== 'done';
@@ -2358,7 +2358,7 @@ export default function App() {
       .filter((log) => (log.muhasabah_note ?? '').trim().length > 0)
       .sort((a, b) => b.wird_date.localeCompare(a.wird_date))
       .slice(0, 30);
-    lines.push('', `٣) خواطر المحاسبة اليومية (آخر ${muhasabahDays.length} يوماً):`);
+    lines.push('', `٣) خواطر المحاسبة اليومية (آخر ${muhasabahDays.length} يومًا):`);
     if (muhasabahDays.length === 0) {
       lines.push('— لا توجد خواطر مسجلة بعد.');
     } else {
@@ -2466,13 +2466,13 @@ export default function App() {
   const handleSelectRadioStation = useCallback(
     (station: QuranRadioStation) => {
       if (!isOnline) {
-        setRadioError('تعذّر التشغيل لعدم وجود اتصال بالإنترنت حالياً.');
+        setRadioError('تعذّر التشغيل لعدم وجود اتصال بالإنترنت حاليًا.');
         return;
       }
       const wantsHls = station.isHls === true || station.streamUrl.includes('.m3u8');
       const kind: 'audio' | 'hls' = wantsHls ? 'hls' : 'audio';
       if (radioMediaRef.current && radioMediaKindRef.current !== kind) {
-        // تغيير وسيلة التشغيل (صوت أصلي ⇄ بث HLS) يتطلب عنصراً جديداً
+        // تغيير وسيلة التشغيل (صوت أصلي ⇄ بث HLS) يتطلب عنصرًا جديدًا
         if (radioHlsRef.current) {
           radioHlsRef.current.destroy();
           radioHlsRef.current = null;
@@ -2538,7 +2538,7 @@ export default function App() {
       if (wantsHls) {
         const video = audio as HTMLVideoElement;
         if (video.canPlayType('application/vnd.apple.mpegurl')) {
-          // Safari يشغّل البث المباشر أصلياً دون مكتبات
+          // Safari يشغّل البث المباشر أصليًا دون مكتبات
           startNative();
           return;
         }
@@ -2568,7 +2568,7 @@ export default function App() {
           })
           .catch(() => {
             setRadioLoading(false);
-            setRadioError('تعذّر تجهيز مشغّل البث المباشر — تأكد من الاتصال وحاول مجدداً.');
+            setRadioError('تعذّر تجهيز مشغّل البث المباشر — تأكد من الاتصال وحاول مجددًا.');
           });
         return;
       }
@@ -2585,7 +2585,7 @@ export default function App() {
       audio.pause();
     } else {
       if (!isOnline) {
-        setRadioError('تعذّر التشغيل لعدم وجود اتصال بالإنترنت حالياً.');
+        setRadioError('تعذّر التشغيل لعدم وجود اتصال بالإنترنت حاليًا.');
         return;
       }
       setRadioError(null);
@@ -3359,7 +3359,7 @@ export default function App() {
           >
             <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
-              أنت تعمل الآن دون اتصال — جميع أذكارك ووِردك محفوظة محلياً على جهازك.
+              أنت تعمل الآن دون اتصال — جميع أذكارك ووِردك محفوظة محليًا على جهازك.
             </span>
           </div>
         )}

@@ -108,7 +108,7 @@ export const PrivacyPinGate: React.FC<PrivacyPinGateProps> = ({
 
       <p className="mt-4 inline-flex items-center justify-center gap-1.5 text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
         <ShieldCheck className="h-3.5 w-3.5 text-[#2E9E6B]" aria-hidden="true" />
-        <span>يُفتح لبقية الجلسة الحالية، ويمكنك قفله يدوياً من الإعدادات</span>
+        <span>يُفتح لبقية الجلسة الحالية، ويمكنك قفله يدويًا من الإعدّادات</span>
       </p>
     </section>
   );

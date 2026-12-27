@@ -43,11 +43,11 @@ export const SUNNAH_CHALLENGE_TRACKS: SunnahChallengeTrack[] = [
     titleAr: 'تحدّي اللسان الذاكر',
     subtitleAr: 'عمارة الأوقات البينية بالباقيات الصالحات',
     dailyChecklistAr: [
-      'التهليل (١٠٠ صباحاً و١٠٠ مساءً)',
+      'التهليل (١٠٠ صباحًا و١٠٠ مساءً)',
       'الاستغفار والصلاة على النبي ﷺ (١٠٠+)',
       'سبحان الله وبحمده ١٠٠ مرة',
     ],
-    virtueAr: '«لا يزال لسانك رطباً من ذكر الله» — رواه الترمذي.',
+    virtueAr: '«لا يزال لسانك رطبًا من ذكر الله» — رواه الترمذي.',
   },
   {
     id: 'salam_heart',
@@ -240,15 +240,15 @@ export function getUpcomingSunnahFastingRadar(
     nextMonThuDaysLeft === 0
       ? `اليوم (${nextMonThuName})`
       : nextMonThuDaysLeft === 1
-        ? `غداً (${nextMonThuName})`
+        ? `غدًا (${nextMonThuName})`
         : `${nextMonThuName} بعد ${formatArabicNumber(nextMonThuDaysLeft)} أيام`;
 
   const nextWhiteDayLabelAr =
     nextWhiteDaysLeft === 0
       ? `اليوم (${nextWhiteMonthAr})`
       : nextWhiteDaysLeft === 1
-        ? `غداً (١٣ ${nextWhiteMonthAr})`
-        : `بعد ${formatArabicNumber(nextWhiteDaysLeft)} يوماً (${nextWhiteMonthAr})`;
+        ? `غدًا (١٣ ${nextWhiteMonthAr})`
+        : `بعد ${formatArabicNumber(nextWhiteDaysLeft)} يومًا (${nextWhiteMonthAr})`;
 
   return {
     isSunnahFastToday,

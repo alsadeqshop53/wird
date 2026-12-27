@@ -52,7 +52,7 @@ export const KaffarahGuideAndCalcCard: React.FC = () => {
           {(
             [
               { key: 'oath_yamin', label: 'كفارة اليمين / النذر' },
-              { key: 'ramadan_fidyah', label: 'فدية الصيام (عاجز دائماً)' },
+              { key: 'ramadan_fidyah', label: 'فدية الصيام (عاجز دائمًا)' },
               { key: 'ramadan_intentional', label: 'كفارة إفطار عمد بالجماع' },
             ] as const
           ).map((opt) => (
@@ -152,7 +152,7 @@ export const KaffarahGuideAndCalcCard: React.FC = () => {
             <span className="font-semibold">
               {' '}
               (مقدار الصيام عند العذر/الترتيب:{' '}
-              {formatArabicNumber(estimate.fastingAlternativeDays)} يوماً).
+              {formatArabicNumber(estimate.fastingAlternativeDays)} يومًا).
             </span>
           )}
         </p>

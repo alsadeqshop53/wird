@@ -193,7 +193,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
           </h2>
         </div>
         <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-          دوّن حاجاتك بالتاريخ الهجري والميلادي، ثبّت أدعية الإلحاح، ووثّق قصص استجابة الله وفضله لتتذكر نعمته دائماً.
+          دوّن حاجاتك بالتاريخ الهجري والميلادي، ثبّت أدعية الإلحاح، ووثّق قصص استجابة الله وفضله لتتذكر نعمته دائمًا.
         </p>
 
         <label htmlFor="dua-journal-input" className="sr-only">
@@ -331,7 +331,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
       {visibleEntries.length === 0 ? (
         <div className="sanctuary-card rounded-3xl p-8 text-center text-sm text-[#5B6B65] dark:text-[#9EB0AA]">
           {entries.length === 0
-            ? 'دفتر أدعيتك فارغ حالياً — اكتب أول دعاء لك اليوم ليُحفظ بتاريخه.'
+            ? 'دفتر أدعيتك فارغ حاليًا — اكتب أول دعاء لك اليوم ليُحفظ بتاريخه.'
             : 'لا توجد نتائج مطابقة لهذا الفلتر في الدفتر.'}
         </div>
       ) : (

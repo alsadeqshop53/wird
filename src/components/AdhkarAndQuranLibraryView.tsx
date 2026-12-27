@@ -387,9 +387,9 @@ export const AdhkarAndQuranLibraryView: React.FC<
         subtitle="أذكارك المأثورة، السبحة الحرة، الرقية الشرعية، وأسماء الله الحسنى."
         metaItems={[
           `${formatArabicNumber(completedPillarsCount)} / ٤ أركان اليوم`,
-          `${formatArabicNumber(allAdhkarItems.length)} ذكراً`,
+          `${formatArabicNumber(allAdhkarItems.length)} ذكرًا`,
           `${formatArabicNumber(favoriteDhikrIds.length)} مفضلة`,
-          `${formatArabicNumber(reflectedNameNumbers.length)} / ٩٩ اسماً`,
+          `${formatArabicNumber(reflectedNameNumbers.length)} / ٩٩ اسمًا`,
         ]}
         ring={{
           percentage: overallPillarsPct,
@@ -581,7 +581,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                   setAdhkarSearch(e.target.value);
                   setFocusIndex(0);
                 }}
-                placeholder="ابحث في ١٣٤ ذكراً (الاستخارة، الكرب، السفر، المطر...)"
+                placeholder="ابحث في ١٣٤ ذكرًا (الاستخارة، الكرب، السفر، المطر...)"
                 aria-label="ابحث في جميع أذكار حصن المسلم"
                 className="min-h-[44px] w-full rounded-2xl border border-[#E5DEC9] bg-white pr-10 pl-4 text-sm text-[#16221E] focus-visible:outline-2 focus-visible:outline-[#D4AF37] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
               />
@@ -835,7 +835,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
               {hideCompleted
                 ? 'أتممت جميع الأذكار في هذا العرض بحمد الله ✓ — يمكنك إغلاق خيار «المتبقي فقط» لاستعراضها.'
                 : favoritesOnly
-                  ? 'قائمة الأذكار المفضلة فارغة حالياً — اضغط على النجمة ★ بجانب أي ذكر لإضافته هنا.'
+                  ? 'قائمة الأذكار المفضلة فارغة حاليًا — اضغط على النجمة ★ بجانب أي ذكر لإضافته هنا.'
                   : 'لم يُعثر على ذكر مطابق لبحثك. جرّب كلمة مثل «الاستخارة» أو «الكرب» أو «السفر» أو «المطر».'}
             </div>
           ) : adhkarViewMode === 'focus' ? (

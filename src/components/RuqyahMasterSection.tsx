@@ -231,7 +231,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
             </span>
             <div>
               <h2 className="text-base font-bold text-[#15241F] sm:text-lg dark:text-[#F4EFE4]">
-                برامج الرقية الشرعية الموجّهة (٥ برامج + متابعة ٧ / ٢١ يوماً)
+                برامج الرقية الشرعية الموجّهة (٥ برامج + متابعة ٧ / ٢١ يومًا)
               </h2>
               <p className="mt-0.5 text-xs text-[#586A63] dark:text-[#98ACA5]">
                 اختر البرنامج المناسب لحالك وتابع التزامك اليومي بيقين وتوكل على الله الشافي
@@ -338,7 +338,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
               <div className="flex items-center justify-between text-xs tabular-nums">
                 <span className="font-bold text-[#15241F] dark:text-[#F4EFE4]">
                   أتممت {formatArabicNumber(programProgress.completedCount)} من{' '}
-                  {formatArabicNumber(programProgress.durationDays)} يوماً (
+                  {formatArabicNumber(programProgress.durationDays)} يومًا (
                   {formatArabicNumber(programProgress.pct)}٪)
                 </span>
                 {programProgress.streakDays > 0 && (
@@ -732,7 +732,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                     {engineState.phase === 'loading' && 'جاري تحميل الآية...'}
                     {engineState.phase === 'listening' && 'استمع للقارئ...'}
                     {engineState.phase === 'repeating' && 'دورك الآن — ردّد الآية'}
-                    {engineState.phase === 'paused' && 'التلاوة متوقفة مؤقتاً'}
+                    {engineState.phase === 'paused' && 'التلاوة متوقفة مؤقتًا'}
                   </span>
                   {engineState.phase === 'repeating' && (
                     <span className="text-xs font-semibold tabular-nums text-[#16221E] dark:text-[#F3EFE6]">
@@ -755,7 +755,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                         className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#14533D] px-3.5 py-1.5 text-xs font-semibold text-white dark:bg-[#D4AF37] dark:text-[#0A1412]"
                       >
                         <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>التالي فوراً</span>
+                        <span>التالي فورًا</span>
                       </button>
                       <button
                         type="button"
@@ -956,7 +956,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
               </h3>
             </div>
             <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-              التعويذات النبوية الثابتة لتحصين الصغار والأهل والمنزل صباحاً ومساءً
+              التعويذات النبوية الثابتة لتحصين الصغار والأهل والمنزل صباحًا ومساءً
             </p>
 
             <div className="mt-4 space-y-3">

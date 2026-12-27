@@ -81,7 +81,7 @@ test('blessed windows: fajr-ishraq, duha, Friday answer hour, quiet fallback', (
 
   const fridayHour = getLiveBlessedWindowStatus(SCHEDULE, 1000, true);
   assert.equal(fridayHour.windowKey, 'friday_asr_maghrib');
-  // نفس اللحظة بغير الجمعة ليست موعَد إجابة خاصاً
+  // نفس اللحظة بغير الجمعة ليست موعَد إجابة خاصًا
   const nonFriday = getLiveBlessedWindowStatus(SCHEDULE, 1000, false);
   assert.notEqual(nonFriday.windowKey, 'friday_asr_maghrib');
 

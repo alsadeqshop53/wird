@@ -37,7 +37,7 @@ export const HarvestReportCard: React.FC<HarvestReportCardProps> = ({
 
   const shareText = useMemo(() => {
     const label =
-      period === 'week' ? 'حصاد الأسبوع (٧ أيام)' : 'حصاد الشهر (٣٠ يوماً)';
+      period === 'week' ? 'حصاد الأسبوع (٧ أيام)' : 'حصاد الشهر (٣٠ يومًا)';
     const cleanName = displayName.trim();
     return [
       cleanName ? `🌿 ${label} — ${cleanName}` : `🌿 ${label}`,
@@ -59,7 +59,7 @@ export const HarvestReportCard: React.FC<HarvestReportCardProps> = ({
 
   const handleDownloadHarvestPng = () => {
     const title =
-      period === 'week' ? 'حصاد الأسبوع (٧ أيام)' : 'حصاد الشهر (٣٠ يوماً)';
+      period === 'week' ? 'حصاد الأسبوع (٧ أيام)' : 'حصاد الشهر (٣٠ يومًا)';
     const ok = renderHarvestReportToPng({
       title,
       displayName,
@@ -181,7 +181,7 @@ export const HarvestReportCard: React.FC<HarvestReportCardProps> = ({
             period === 'month' ? 'segmented-tab-active' : ''
           }`}
         >
-          هذا الشهر (٣٠ يوماً)
+          هذا الشهر (٣٠ يومًا)
         </button>
       </div>
 

@@ -88,10 +88,10 @@ export const MonthlyImsakiyahModal: React.FC<MonthlyImsakiyahModalProps> = ({
                 id="monthly-imsakiyah-title"
                 className="text-sm font-bold text-[#15241F] sm:text-base dark:text-[#F4EFE4]"
               >
-                إمساكية ومواقيت ٣٠ يوماً — {shortCity}
+                إمساكية ومواقيت ٣٠ يومًا — {shortCity}
               </h3>
               <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
-                محسوبة فلكياً بدقة بدون إنترنت · الإمساك قبل الفجر بـ ١٠ دقائق
+                محسوبة فلكيًا بدقة بدون إنترنت · الإمساك قبل الفجر بـ ١٠ دقائق
               </p>
             </div>
           </div>
@@ -99,7 +99,7 @@ export const MonthlyImsakiyahModal: React.FC<MonthlyImsakiyahModalProps> = ({
           <button
             type="button"
             data-testid="close-monthly-imsakiyah-btn"
-            aria-label="إغلاق إمساكية ٣٠ يوماً"
+            aria-label="إغلاق إمساكية ٣٠ يومًا"
             onClick={onClose}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E6DEC8] bg-[#FAF8F5] text-[#586A63] hover:text-[#15241F] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5] dark:hover:text-white"
           >
@@ -112,7 +112,7 @@ export const MonthlyImsakiyahModal: React.FC<MonthlyImsakiyahModalProps> = ({
           <div className="flex items-center gap-1">
             {(
               [
-                { key: 'all30', label: '٣٠ يوماً' },
+                { key: 'all30', label: '٣٠ يومًا' },
                 { key: 'week7', label: 'هذا الأسبوع' },
                 { key: 'special', label: 'الأيام البيض والجمعة' },
               ] as const

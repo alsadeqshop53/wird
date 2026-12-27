@@ -46,8 +46,8 @@ const JAMARAT_META: Array<{
   label: string;
   hint: string;
 }> = [
-  { key: 'sughra', label: 'الجمرة الصغرى', hint: 'يُدعى بعدها مستقبلاً القبلة' },
-  { key: 'wusta', label: 'الجمرة الوسطى', hint: 'يُدعى بعدها مستقبلاً القبلة' },
+  { key: 'sughra', label: 'الجمرة الصغرى', hint: 'يُدعو بعدها مستقبلًا القبلة' },
+  { key: 'wusta', label: 'الجمرة الوسطى', hint: 'يُدعو بعدها مستقبلًا القبلة' },
   { key: 'kubra', label: 'جمرة العقبة الكبرى', hint: 'ينصرف بعدها ولا يقف للدعاء' },
 ];
 
@@ -351,7 +351,7 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
                 {manasik.saiLap === 7
                   ? 'أتممت السعي عند المروة بحمد الله'
                   : manasik.saiLap === 0
-                    ? 'ابدأ من الصفا متجهاً للمروة'
+                    ? 'ابدأ من الصفا متجهًا للمروة'
                     : manasik.saiLap % 2 === 1
                       ? 'الاتجاه: الصفا ← المروة'
                       : 'الاتجاه: المروة ← الصفا'}
@@ -397,7 +397,7 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
                 عدّاد حصيات رمي الجمرات (٧ حصيات لكل جمرة مع التكبير)
               </p>
               <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
-                يكبّر الحاج مع كل حصاة: «الله أكبر» — ويُحفظ العد تلقائياً.
+                يكبّر الحاج مع كل حصاة: «الله أكبر» — ويُحفظ العد تلقائيًا.
               </p>
             </div>
             <button
@@ -636,7 +636,7 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
           className="mt-3 rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-4 dark:border-white/10 dark:bg-[#0A1412]/80"
         >
           <p className="text-xs font-bold text-[#14533D] dark:text-[#E9CE78]">
-            قائمة تجهيز حقيبة السفر والإحرام (تُحفظ تلقائياً)
+            قائمة تجهيز حقيبة السفر والإحرام (تُحفظ تلقائيًا)
           </p>
           <div className="mt-2.5 space-y-2">
             {MANASIK_PACKING_ITEMS.map((item) => {
@@ -679,7 +679,7 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
           <h3 className="text-sm font-bold text-[#15241F] dark:text-[#F4EFE4]">
             {mode === 'umrah'
               ? 'خطوات العمرة خطوة بخطوة'
-              : 'مراحل الحج يوماً بيوم'}
+              : 'مراحل الحج يومًا بيوم'}
           </h3>
           <div className="flex items-center gap-3">
             <span className="text-xs font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]">

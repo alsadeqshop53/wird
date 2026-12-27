@@ -47,7 +47,7 @@ test('day toggle: rejects invalid day numbers by reference, sorts valid ones', (
   state = toggleWeeklyChallengeDay(state, 'fajr_duha', 5);
   state = toggleWeeklyChallengeDay(state, 'fajr_duha', 4);
   assert.deepEqual(state.completedDaysByTrack.fajr_duha, [3, 4, 5]);
-  // المسارات الأخرى معزولة تماماً
+  // المسارات الأخرى معزولة تمامًا
   assert.deepEqual(state.completedDaysByTrack.mulk_witr, []);
   state = toggleWeeklyChallengeDay(state, 'salam_heart', 7);
   assert.deepEqual(state.completedDaysByTrack.salam_heart, [7]);

@@ -31,7 +31,7 @@ export const READING_FONT_OPTIONS: readonly ReadingFontOption[] = [
     nameAr: 'شهرزاد نَسخ',
     shortLabelAr: 'شهرزاد',
     styleTagAr: 'تشكيل فائق الوضوح',
-    descriptionAr: 'مصمّم خصيصاً للقرآن والحديث بحروف متّزنة وتشكيل واضح مريح للعين',
+    descriptionAr: 'مصمّم خصيصًا للقرآن والحديث بحروف متّزنة وتشكيل واضح مريح للعين',
     cssStack: "'Scheherazade New', 'Amiri', 'Traditional Arabic', serif",
     lineHeight: 2.48,
     sampleAyah: '﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',

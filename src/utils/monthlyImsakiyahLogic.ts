@@ -237,7 +237,7 @@ export function getLiveBlessedWindowStatus(
       isBlessedNow: true,
       windowKey: 'duha',
       titleAr: 'الآن: وقت صلاة الضحى (الأوّابين)',
-      detailAr: 'ركعتان تجزئان صدقة عن كل مفصل في جسدك (٣٦٠ مفصلاً).',
+      detailAr: 'ركعتان تجزئان صدقة عن كل مفصل في جسدك (٣٦٠ مفصلًا).',
       nextWindowLabelAr: `ينتهي قبل الظهر (${formatMinutesToArabic12(duhaEnd)})`,
     };
   }

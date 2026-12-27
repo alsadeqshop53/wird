@@ -4,7 +4,7 @@ export interface ArabicLetterGuide {
   letter: string;
   name: string;
   makhraj: string;
-  quality: 'مرقّق' | 'مفخّم' | 'أحياناً مفخّم';
+  quality: 'مرقّق' | 'مفخّم' | 'أحيانًا مفخّم';
   specialNote?: string;
   harakatSample: string;
   speechText: string;
@@ -159,29 +159,29 @@ export const BEGINNER_ACADEMY_STAGES: BeginnerStageMeta[] = [
 ];
 
 export const ARABIC_LETTERS_28: ArabicLetterGuide[] = [
-  { letter: 'ا', name: 'ألف / همزة', makhraj: 'أقصى الحلق / الجوف', quality: 'مرقّق', specialNote: 'الهمزة مرقّقة دائماً، أما الألف المدية فتتبع ما قبلها.', harakatSample: 'أَ · إِ · أُ · أَءْ', speechText: 'ألف، همزة: أَ، إِ، أُ', quranExampleWord: 'أَحَدٌ', quranSurahRef: 'الإخلاص: ١', exampleSurah: 112, exampleAyah: 1 },
+  { letter: 'ا', name: 'ألف / همزة', makhraj: 'أقصى الحلق / الجوف', quality: 'مرقّق', specialNote: 'الهمزة مرقّقة دائمًا، أما الألف المدية فتتبع ما قبلها.', harakatSample: 'أَ · إِ · أُ · أَءْ', speechText: 'ألف، همزة: أَ، إِ، أُ', quranExampleWord: 'أَحَدٌ', quranSurahRef: 'الإخلاص: ١', exampleSurah: 112, exampleAyah: 1 },
   { letter: 'ب', name: 'باء', makhraj: 'انطباق الشفتين', quality: 'مرقّق', specialNote: 'من حروف القلقلة عند السكون.', harakatSample: 'بَ · بِ · بُ · أَبْ', speechText: 'باء: بَ، بِ، بُ، أَبْ', quranExampleWord: 'بِسْمِ اللَّهِ', quranSurahRef: 'الفاتحة: ١', exampleSurah: 1, exampleAyah: 1 },
-  { letter: 'ت', name: 'تاء', makhraj: 'طرف اللسان مع أصول الثنايا العليا', quality: 'مرقّق', specialNote: 'انتبه ألا تقلبها طاءً إذا جاورت مفخماً.', harakatSample: 'تَ · تِ · تُ · أَتْ', speechText: 'تاء: تَ، تِ، تُ، أَتْ', quranExampleWord: 'تَبَّتْ يَدَا', quranSurahRef: 'المسد: ١', exampleSurah: 111, exampleAyah: 1 },
-  { letter: 'ث', name: 'ثاء', makhraj: 'طرف اللسان مع أطراف الثنايا العليا', quality: 'مرقّق', specialNote: 'حرف لثوي: أخرج طرف لسانك قليلاً ولا تنطقها سيناً.', harakatSample: 'ثَ · ثِ · ثُ · أَثْ', speechText: 'ثاء: ثَ، ثِ، ثُ، أَثْ', quranExampleWord: 'الْكَوْثَرَ', quranSurahRef: 'الكوثر: ١', exampleSurah: 108, exampleAyah: 1 },
+  { letter: 'ت', name: 'تاء', makhraj: 'طرف اللسان مع أصول الثنايا العليا', quality: 'مرقّق', specialNote: 'انتبه ألا تقلبها طاءً إذا جاورت مفخمًا.', harakatSample: 'تَ · تِ · تُ · أَتْ', speechText: 'تاء: تَ، تِ، تُ، أَتْ', quranExampleWord: 'تَبَّتْ يَدَا', quranSurahRef: 'المسد: ١', exampleSurah: 111, exampleAyah: 1 },
+  { letter: 'ث', name: 'ثاء', makhraj: 'طرف اللسان مع أطراف الثنايا العليا', quality: 'مرقّق', specialNote: 'حرف لثوي: أخرج طرف لسانك قليلًا ولا تنطقها سينًا.', harakatSample: 'ثَ · ثِ · ثُ · أَثْ', speechText: 'ثاء: ثَ، ثِ، ثُ، أَثْ', quranExampleWord: 'الْكَوْثَرَ', quranSurahRef: 'الكوثر: ١', exampleSurah: 108, exampleAyah: 1 },
   { letter: 'ج', name: 'جيم', makhraj: 'وسط اللسان مع الحنك الأعلى', quality: 'مرقّق', specialNote: 'جيم فصيحة غير معطشة بالعامية، ومن حروف القلقلة.', harakatSample: 'جَ · جِ · جُ · أَجْ', speechText: 'جيم: جَ، جِ، جُ، أَجْ', quranExampleWord: 'إِذَا جَاءَ نَصْرُ اللَّهِ', quranSurahRef: 'النصر: ١', exampleSurah: 110, exampleAyah: 1 },
   { letter: 'ح', name: 'حاء', makhraj: 'وسط الحلق', quality: 'مرقّق', specialNote: 'صوت صافٍ مهموس من وسط الحلق بلا خربشة.', harakatSample: 'حَ · حِ · حُ · أَحْ', speechText: 'حاء: حَ، حِ، حُ، أَحْ', quranExampleWord: 'الْحَمْدُ لِلَّهِ', quranSurahRef: 'الفاتحة: ٢', exampleSurah: 1, exampleAyah: 2 },
   { letter: 'خ', name: 'خاء', makhraj: 'أدنى الحلق', quality: 'مفخّم', specialNote: 'من حروف التفخيم السبعة (خص ضغط قظ).', harakatSample: 'خَ · خِ · خُ · أَخْ', speechText: 'خاء: خَ، خِ، خُ، أَخْ', quranExampleWord: 'خَلَقَ', quranSurahRef: 'العلق: ١', exampleSurah: 96, exampleAyah: 1 },
   { letter: 'د', name: 'دال', makhraj: 'طرف اللسان مع أصول الثنايا العليا', quality: 'مرقّق', specialNote: 'من حروف القلقلة عند السكون (أَحَدْ).', harakatSample: 'دَ · دِ · دُ · أَدْ', speechText: 'دال: دَ، دِ، دُ، أَدْ', quranExampleWord: 'اللَّهُ أَحَدٌ', quranSurahRef: 'الإخلاص: ١', exampleSurah: 112, exampleAyah: 1 },
-  { letter: 'ذ', name: 'ذال', makhraj: 'طرف اللسان مع أطراف الثنايا العليا', quality: 'مرقّق', specialNote: 'حرف لثوي: أخرج طرف لسانك قليلاً ولا تنطقها زاياً.', harakatSample: 'ذَ · ذِ · ذُ · أَذْ', speechText: 'ذال: ذَ، ذِ، ذُ، أَذْ', quranExampleWord: 'إِذَا جَاءَ', quranSurahRef: 'النصر: ١', exampleSurah: 110, exampleAyah: 1 },
-  { letter: 'ر', name: 'راء', makhraj: 'طرف اللسان مع اللثة العليا', quality: 'أحياناً مفخّم', specialNote: 'مفخّمة مع الفتح والضم، مرقّقة مع الكسر.', harakatSample: 'رَ · رِ · رُ · أَرْ', speechText: 'راء: رَ، رِ، رُ، أَرْ', quranExampleWord: 'الرَّحْمَٰنِ الرَّحِيمِ', quranSurahRef: 'الفاتحة: ٣', exampleSurah: 1, exampleAyah: 3 },
+  { letter: 'ذ', name: 'ذال', makhraj: 'طرف اللسان مع أطراف الثنايا العليا', quality: 'مرقّق', specialNote: 'حرف لثوي: أخرج طرف لسانك قليلًا ولا تنطقها زايًا.', harakatSample: 'ذَ · ذِ · ذُ · أَذْ', speechText: 'ذال: ذَ، ذِ، ذُ، أَذْ', quranExampleWord: 'إِذَا جَاءَ', quranSurahRef: 'النصر: ١', exampleSurah: 110, exampleAyah: 1 },
+  { letter: 'ر', name: 'راء', makhraj: 'طرف اللسان مع اللثة العليا', quality: 'أحيانًا مفخّم', specialNote: 'مفخّمة مع الفتح والضم، مرقّقة مع الكسر.', harakatSample: 'رَ · رِ · رُ · أَرْ', speechText: 'راء: رَ، رِ، رُ، أَرْ', quranExampleWord: 'الرَّحْمَٰنِ الرَّحِيمِ', quranSurahRef: 'الفاتحة: ٣', exampleSurah: 1, exampleAyah: 3 },
   { letter: 'ز', name: 'زاي', makhraj: 'طرف اللسان مع الثنايا السفلى', quality: 'مرقّق', specialNote: 'صوت صفير واضح بدون إخراج طرف اللسان.', harakatSample: 'زَ · زِ · زُ · أَزْ', speechText: 'زاي: زَ، زِ، زُ، أَزْ', quranExampleWord: 'إِذَا زُلْزِلَتِ', quranSurahRef: 'الزلزلة: ١', exampleSurah: 99, exampleAyah: 1 },
-  { letter: 'س', name: 'سين', makhraj: 'طرف اللسان مع الثنايا السفلى', quality: 'مرقّق', specialNote: 'مرقّقة دائماً؛ احذر تفخيمها مثل ﴿مُسْتَقِيمَ﴾.', harakatSample: 'سَ · سِ · سُ · أَسْ', speechText: 'سين: سَ، سِ، سُ، أَسْ', quranExampleWord: 'الْمُسْتَقِيمَ', quranSurahRef: 'الفاتحة: ٦', exampleSurah: 1, exampleAyah: 6 },
+  { letter: 'س', name: 'سين', makhraj: 'طرف اللسان مع الثنايا السفلى', quality: 'مرقّق', specialNote: 'مرقّقة دائمًا؛ احذر تفخيمها مثل ﴿مُسْتَقِيمَ﴾.', harakatSample: 'سَ · سِ · سُ · أَسْ', speechText: 'سين: سَ، سِ، سُ، أَسْ', quranExampleWord: 'الْمُسْتَقِيمَ', quranSurahRef: 'الفاتحة: ٦', exampleSurah: 1, exampleAyah: 6 },
   { letter: 'ش', name: 'شين', makhraj: 'وسط اللسان', quality: 'مرقّق', specialNote: 'فيها تفشّي (انتشار الهواء داخل الفم بلطف).', harakatSample: 'شَ · شِ · شُ · أَشْ', speechText: 'شين: شَ، شِ، شُ، أَشْ', quranExampleWord: 'مِنْ شَرِّ مَا خَلَقَ', quranSurahRef: 'الفلق: ٢', exampleSurah: 113, exampleAyah: 2 },
-  { letter: 'ص', name: 'صاد', makhraj: 'طرف اللسان مع الثنايا السفلى', quality: 'مفخّم', specialNote: 'مفخّمة مطبقة؛ لا تقلبها سيناً في ﴿الصِّرَاطَ﴾.', harakatSample: 'صَ · صِ · صُ · أَصْ', speechText: 'صاد: صَ، صِ، صُ، أَصْ', quranExampleWord: 'الصِّرَاطَ', quranSurahRef: 'الفاتحة: ٦', exampleSurah: 1, exampleAyah: 6 },
+  { letter: 'ص', name: 'صاد', makhraj: 'طرف اللسان مع الثنايا السفلى', quality: 'مفخّم', specialNote: 'مفخّمة مطبقة؛ لا تقلبها سينًا في ﴿الصِّرَاطَ﴾.', harakatSample: 'صَ · صِ · صُ · أَصْ', speechText: 'صاد: صَ، صِ، صُ، أَصْ', quranExampleWord: 'الصِّرَاطَ', quranSurahRef: 'الفاتحة: ٦', exampleSurah: 1, exampleAyah: 6 },
   { letter: 'ض', name: 'ضاد', makhraj: 'إحدى حافتي اللسان مع الأضراس العليا', quality: 'مفخّم', specialNote: 'أشرف حروف العربية؛ لا تخلطها بالظاء أو الدال.', harakatSample: 'ضَ · ضِ · ضُ · أَضْ', speechText: 'ضاد: ضَ، ضِ، ضُ، أَضْ', quranExampleWord: 'وَلَا الضَّالِّينَ', quranSurahRef: 'الفاتحة: ٧', exampleSurah: 1, exampleAyah: 7 },
-  { letter: 'ط', name: 'طاء', makhraj: 'طرف اللسان مع أصول الثنايا العليا', quality: 'مفخّم', specialNote: 'أقوى الحروف تفخيماً ومن حروف القلقلة.', harakatSample: 'طَ · طِ · طُ · أَطْ', speechText: 'طاء: طَ، طِ، طُ، أَطْ', quranExampleWord: 'الصِّرَاطَ', quranSurahRef: 'الفاتحة: ٦', exampleSurah: 1, exampleAyah: 6 },
+  { letter: 'ط', name: 'طاء', makhraj: 'طرف اللسان مع أصول الثنايا العليا', quality: 'مفخّم', specialNote: 'أقوى الحروف تفخيمًا ومن حروف القلقلة.', harakatSample: 'طَ · طِ · طُ · أَطْ', speechText: 'طاء: طَ، طِ، طُ، أَطْ', quranExampleWord: 'الصِّرَاطَ', quranSurahRef: 'الفاتحة: ٦', exampleSurah: 1, exampleAyah: 6 },
   { letter: 'ظ', name: 'ظاء', makhraj: 'طرف اللسان مع أطراف الثنايا العليا', quality: 'مفخّم', specialNote: 'حرف لثوي مفخّم: أخرج طرف اللسان مع تفخيم الصوت.', harakatSample: 'ظَ · ظِ · ظُ · أَظْ', speechText: 'ظاء: ظَ، ظِ، ظُ، أَظْ', quranExampleWord: 'أَنْقَضَ ظَهْرَكَ', quranSurahRef: 'الشرح: ٣', exampleSurah: 94, exampleAyah: 3 },
   { letter: 'ع', name: 'عين', makhraj: 'وسط الحلق', quality: 'مرقّق', specialNote: 'انطقها بوضوح من وسط الحلق خاصة عند السكون (نَعْبُدُ).', harakatSample: 'عَ · عِ · عُ · أَعْ', speechText: 'عين: عَ، عِ، عُ، أَعْ', quranExampleWord: 'نَعْبُدُ', quranSurahRef: 'الفاتحة: ٥', exampleSurah: 1, exampleAyah: 5 },
-  { letter: 'غ', name: 'غين', makhraj: 'أدنى الحلق', quality: 'مفخّم', specialNote: 'لا تقلبها قافاً؛ بل من أدنى الحلق مع تفخيم.', harakatSample: 'غَ · غِ · غُ · أَغْ', speechText: 'غين: غَ، غِ، غُ، أَغْ', quranExampleWord: 'غَاسِقٍ إِذَا وَقَبَ', quranSurahRef: 'الفلق: ٣', exampleSurah: 113, exampleAyah: 3 },
+  { letter: 'غ', name: 'غين', makhraj: 'أدنى الحلق', quality: 'مفخّم', specialNote: 'لا تقلبها قافًا؛ بل من أدنى الحلق مع تفخيم.', harakatSample: 'غَ · غِ · غُ · أَغْ', speechText: 'غين: غَ، غِ، غُ، أَغْ', quranExampleWord: 'غَاسِقٍ إِذَا وَقَبَ', quranSurahRef: 'الفلق: ٣', exampleSurah: 113, exampleAyah: 3 },
   { letter: 'ف', name: 'فاء', makhraj: 'أطراف الثنايا العليا مع باطن الشفة السفلى', quality: 'مرقّق', harakatSample: 'فَ · فِ · فُ · أَفْ', speechText: 'فاء: فَ، فِ، فُ، أَفْ', quranExampleWord: 'بِرَبِّ الْفَلَقِ', quranSurahRef: 'الفلق: ١', exampleSurah: 113, exampleAyah: 1 },
-  { letter: 'ق', name: 'قاف', makhraj: 'أقصى اللسان مع الحنك اللحمي', quality: 'مفخّم', specialNote: 'لا تنطقها همزة بالعامية؛ بل قافاً مفخمة ومن حروف القلقلة.', harakatSample: 'قَ · قِ · قُ · أَقْ', speechText: 'قاف: قَ، قِ، قُ، أَقْ', quranExampleWord: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ', quranSurahRef: 'الفلق: ١', exampleSurah: 113, exampleAyah: 1 },
+  { letter: 'ق', name: 'قاف', makhraj: 'أقصى اللسان مع الحنك اللحمي', quality: 'مفخّم', specialNote: 'لا تنطقها همزة بالعامية؛ بل قافًا مفخمة ومن حروف القلقلة.', harakatSample: 'قَ · قِ · قُ · أَقْ', speechText: 'قاف: قَ، قِ، قُ، أَقْ', quranExampleWord: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ', quranSurahRef: 'الفلق: ١', exampleSurah: 113, exampleAyah: 1 },
   { letter: 'ك', name: 'كاف', makhraj: 'أقصى اللسان أسفل مخرج القاف', quality: 'مرقّق', specialNote: 'فيها همس لطيف عند الوقف أو السكون.', harakatSample: 'كَ · كِ · كُ · أَكْ', speechText: 'كاف: كَ، كِ، كُ، أَكْ', quranExampleWord: 'مَالِكِ يَوْمِ الدِّينِ', quranSurahRef: 'الفاتحة: ٤', exampleSurah: 1, exampleAyah: 4 },
-  { letter: 'ل', name: 'لام', makhraj: 'أدنى حافتي اللسان مع اللثة العليا', quality: 'أحياناً مفخّم', specialNote: 'مرقّقة دائماً إلا في لفظ الجلالة (الله) بعد فتح أو ضم.', harakatSample: 'لَ · لِ · لُ · أَلْ', speechText: 'لام: لَ، لِ، لُ، أَلْ', quranExampleWord: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', quranSurahRef: 'الإخلاص: ٣', exampleSurah: 112, exampleAyah: 3 },
+  { letter: 'ل', name: 'لام', makhraj: 'أدنى حافتي اللسان مع اللثة العليا', quality: 'أحيانًا مفخّم', specialNote: 'مرقّقة دائمًا إلا في لفظ الجلالة (الله) بعد فتح أو ضم.', harakatSample: 'لَ · لِ · لُ · أَلْ', speechText: 'لام: لَ، لِ، لُ، أَلْ', quranExampleWord: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', quranSurahRef: 'الإخلاص: ٣', exampleSurah: 112, exampleAyah: 3 },
   { letter: 'م', name: 'ميم', makhraj: 'انطباق الشفتين مع غنة من الخيشوم', quality: 'مرقّق', specialNote: 'عند تشديدها (مّ) نُمسك الغنة بمقدار حركتين.', harakatSample: 'مَ · مِ · مُ · أَمْ', speechText: 'ميم: مَ، مِ، مُ، أَمْ', quranExampleWord: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', quranSurahRef: 'الفاتحة: ٢', exampleSurah: 1, exampleAyah: 2 },
   { letter: 'ن', name: 'نون', makhraj: 'طرف اللسان مع اللثة العليا وغنة خيشومية', quality: 'مرقّق', specialNote: 'عند تشديدها (نّ) نُمسك الغنة بمقدار حركتين.', harakatSample: 'نَ · نِ · نُ · أَنْ', speechText: 'نون: نَ، نِ، نُ، أَنْ', quranExampleWord: 'بِرَبِّ النَّاسِ', quranSurahRef: 'الناس: ١', exampleSurah: 114, exampleAyah: 1 },
   { letter: 'ه', name: 'هاء', makhraj: 'أقصى الحلق', quality: 'مرقّق', specialNote: 'أظهرها بوضوح في آخر الكلمات مثل ﴿عَلَيْهِمْ﴾ و﴿إِيَّاهُ﴾.', harakatSample: 'هَ · هِ · هُ · أَهْ', speechText: 'هاء: هَ، هِ، هُ، أَهْ', quranExampleWord: 'قُلْ هُوَ اللَّهُ أَحَدٌ', quranSurahRef: 'الإخلاص: ١', exampleSurah: 112, exampleAyah: 1 },
@@ -211,18 +211,18 @@ export const SUKUN_DRILLS: SukunDrillItem[] = [
 
 export const SHADDAH_TANWEEN_DRILLS: ShaddahTanweenDrillItem[] = [
   { word: 'رَبِّ', breakdown: 'رَبْ + بِ', type: 'شدّة مع كسرة', tip: 'الشدّة عبارة عن حرفين: باء ساكنة تلتصق بباء مكسورة.', speechText: 'رَبِّ', surahHint: 'الفاتحة: ٢', exampleSurah: 1, exampleAyah: 2 },
-  { word: 'إِيَّاكَ', breakdown: 'إِيْ + يَا + كَ', type: 'شدّة مع مدّ', tip: 'اضغط بلطف على الياء المشددة؛ تخفيفها يُغيّر المعنى تماماً.', speechText: 'إِيَّاكَ', surahHint: 'الفاتحة: ٥', exampleSurah: 1, exampleAyah: 5 },
-  { word: 'إِنَّ', breakdown: 'إِنْ + نَ (بغنة حركتين)', type: 'نون مشدّدة', tip: 'النون والميم المشددتان (نّ / مّ) فيهما غنّة جميلة بمقدار حركتين دائماً.', speechText: 'إِنَّ', surahHint: 'الكوثر: ١', exampleSurah: 108, exampleAyah: 1 },
-  { word: 'عَلِيمٌ', breakdown: 'عَلِيمُنْ (نطقاً)', type: 'تنوين ضم', tip: 'التنوين يُسمع نوناً ساكنة عند الوصل، وإذا وقفتَ عليه تحذفه وتقرأ (عَلِيمْ).', speechText: 'عَلِيمٌ', surahHint: 'البقرة: ١١٥', exampleSurah: 2, exampleAyah: 115 },
-  { word: 'غَفُوراً', breakdown: 'غَفُورَنْ (وصلاً) · غَفُورَا (وقفاً)', type: 'تنوين فتح', tip: 'عند الوقف على تنوين الفتح نقف بألف مد حركتين (مدّ عِوَض): غَفُورَا.', speechText: 'غَفُوراً', surahHint: 'الإسراء: ٤٤', exampleSurah: 17, exampleAyah: 44 },
+  { word: 'إِيَّاكَ', breakdown: 'إِيْ + يَا + كَ', type: 'شدّة مع مدّ', tip: 'اضغط بلطف على الياء المشددة؛ تخفيفها يُغيّر المعنى تمامًا.', speechText: 'إِيَّاكَ', surahHint: 'الفاتحة: ٥', exampleSurah: 1, exampleAyah: 5 },
+  { word: 'إِنَّ', breakdown: 'إِنْ + نَ (بغنة حركتين)', type: 'نون مشدّدة', tip: 'النون والميم المشددتان (نّ / مّ) فيهما غنّة جميلة بمقدار حركتين دائمًا.', speechText: 'إِنَّ', surahHint: 'الكوثر: ١', exampleSurah: 108, exampleAyah: 1 },
+  { word: 'عَلِيمٌ', breakdown: 'عَلِيمُنْ (نطقًا)', type: 'تنوين ضم', tip: 'التنوين يُسمع نونًا ساكنة عند الوصل، وإذا وقفتَ عليه تحذفه وتقرأ (عَلِيمْ).', speechText: 'عَلِيمٌ', surahHint: 'البقرة: ١١٥', exampleSurah: 2, exampleAyah: 115 },
+  { word: 'غَفُورًا', breakdown: 'غَفُورَنْ (وصلًا) · غَفُورَا (وقفًا)', type: 'تنوين فتح', tip: 'عند الوقف على تنوين الفتح نقف بألف مد حركتين (مدّ عِوَض): غَفُورَا.', speechText: 'غَفُورًا', surahHint: 'الإسراء: ٤٤', exampleSurah: 17, exampleAyah: 44 },
   { word: 'بِحَقٍّ', breakdown: 'بِحَقْقِنْ', type: 'شدّة + تنوين كسر', tip: 'الكسرتان تحت الشدّة تعنيان شدّة مع تنوين كسر.', speechText: 'بِحَقٍّ', surahHint: 'العصر: ٣', exampleSurah: 103, exampleAyah: 3 },
 ];
 
 export const MADD_DAGGER_DRILLS: MaddDaggerDrillItem[] = [
   { word: 'قَالَ · يَقُولُ · قِيلَ', rule: 'المد الطبيعي (حركتان)', tip: 'ألف بعد فتح، واو بعد ضم، ياء بعد كسر — نمدها بمقدار قبض إصبع وبسطه.', speechText: 'قَالَ، يَقُولُ، قِيلَ', surahHint: 'الإخلاص: ٣', exampleSurah: 112, exampleAyah: 3 },
-  { word: 'ذَٰلِكَ · هَٰذَا · الرَّحْمَٰنِ', rule: 'الألف الخنجرية (ٰ)', tip: 'هذه الألف الصغيرة فوق الحرف في المصحف تُقرأ كألف مد طبيعي تماماً: (ذَالِكَ، هَاذَا، الرَّحْمَانِ).', speechText: 'ذَالِكَ، هَاذَا، الرَّحْمَانِ', surahHint: 'الفاتحة: ٣', exampleSurah: 1, exampleAyah: 3 },
+  { word: 'ذَٰلِكَ · هَٰذَا · الرَّحْمَٰنِ', rule: 'الألف الخنجرية (ٰ)', tip: 'هذه الألف الصغيرة فوق الحرف في المصحف تُقرأ كألف مد طبيعي تمامًا: (ذَالِكَ، هَاذَا، الرَّحْمَانِ).', speechText: 'ذَالِكَ، هَاذَا، الرَّحْمَانِ', surahHint: 'الفاتحة: ٣', exampleSurah: 1, exampleAyah: 3 },
   { word: 'السَّمَاءُ · إِنَّا أَعْطَيْنَاكَ', rule: 'علامة المد الطويل (ٓ)', tip: 'كلما رأيتَ علامة الموجة (~) فوق حرف مد فأطِل صوتك ٤ إلى ٥ حركات.', speechText: 'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ', surahHint: 'الكوثر: ١', exampleSurah: 108, exampleAyah: 1 },
-  { word: 'وَلَا الضَّالِّينَ', rule: 'المد اللازم (٦ حركات)', tip: 'علامة (~) تبعها حرف مشدّد (لّ) — نمدّه طويلاً ٦ حركات ثم نضغط على اللام المشددة.', speechText: 'وَلَا الضَّالِّينَ', surahHint: 'الفاتحة: ٧', exampleSurah: 1, exampleAyah: 7 },
+  { word: 'وَلَا الضَّالِّينَ', rule: 'المد اللازم (٦ حركات)', tip: 'علامة (~) تبعها حرف مشدّد (لّ) — نمدّه طويلًا ٦ حركات ثم نضغط على اللام المشددة.', speechText: 'وَلَا الضَّالِّينَ', surahHint: 'الفاتحة: ٧', exampleSurah: 1, exampleAyah: 7 },
 ];
 
 export const LAM_HAMZAH_DRILLS: LamHamzahDrillItem[] = [
@@ -247,7 +247,7 @@ export const LAM_HAMZAH_DRILLS: LamHamzahDrillItem[] = [
   {
     title: 'همزة الوصل (ٱ) — كيف أبدأ بها؟',
     example: 'ٱلْحَمْدُ (بفتحة) · ٱهْدِنَا (بكسرة) · ٱدْعُ (بضمة)',
-    tip: 'في وسط الكلام تسقط ولا تُنطق. أما إذا بدأت بها: مع (ال) تُقرأ مفتوحة (أَلْ)، ومع الأفعال انظر للحرف الثالث في الكلمة: إن كان مضموماً ضماً أصلياً ابدأ بضمة (أُدْعُ)، وإن كان مفتوحاً أو مكسوراً ابدأ بكسرة (إِهْدِنَا، إِقْرَأْ).',
+    tip: 'في وسط الكلام تسقط ولا تُنطق. أما إذا بدأت بها: مع (ال) تُقرأ مفتوحة (أَلْ)، ومع الأفعال انظر للحرف الثالث في الكلمة: إن كان مضمومًا ضمًا أصليًا ابدأ بضمة (أُدْعُ)، وإن كان مفتوحًا أو مكسورًا ابدأ بكسرة (إِهْدِنَا، إِقْرَأْ).',
     speechText: 'الْحَمْدُ، اهْدِنَا، ادْعُ',
     surahHint: 'الفاتحة: ٦',
     exampleSurah: 1,
@@ -260,7 +260,7 @@ export const FATIHAH_CORRECTION_LAB: FatihahCorrectionAyah[] = [
     ayahNumber: 1,
     globalNumber: 1,
     text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-    commonMistake: 'تفخيم لام لفظ الجلالة في (بِسْمِ اللَّهِ) أو عدم كسر الميم والباء جيداً.',
+    commonMistake: 'تفخيم لام لفظ الجلالة في (بِسْمِ اللَّهِ) أو عدم كسر الميم والباء جيدًا.',
     correctWay: 'رقّق لام (اللَّهِ) لأن قبلها كسرة (بِسْمِ)، ومدّ الألف الخنجرية في (الرَّحْمَٰنِ) حركتين.',
     audioUrl: 'https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3',
   },
@@ -276,8 +276,8 @@ export const FATIHAH_CORRECTION_LAB: FatihahCorrectionAyah[] = [
     ayahNumber: 3,
     globalNumber: 3,
     text: 'الرَّحْمَٰنِ الرَّحِيمِ',
-    commonMistake: 'تكرير الراء كثيراً (ررر) أو إهمال كسر النون عند الوصل.',
-    correctWay: 'لام شمسية تسقط نطقاً، وراء مفخّمة بلمسة واحدة لطيفة لطرف اللسان بلا تكرير زائد.',
+    commonMistake: 'تكرير الراء كثيرًا (ررر) أو إهمال كسر النون عند الوصل.',
+    correctWay: 'لام شمسية تسقط نطقًا، وراء مفخّمة بلمسة واحدة لطيفة لطرف اللسان بلا تكرير زائد.',
     audioUrl: 'https://cdn.islamic.network/quran/audio/128/ar.husary/3.mp3',
   },
   {
@@ -300,15 +300,15 @@ export const FATIHAH_CORRECTION_LAB: FatihahCorrectionAyah[] = [
     ayahNumber: 6,
     globalNumber: 6,
     text: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
-    commonMistake: 'قلب الصاد سيناً (السراط)، أو تفخيم السين والتاء في (الْمُصْطَقِيم) لمجاورتهما القاف.',
-    correctWay: 'ابدأ بهمزة وصل مكسورة (إِهْدِنَا)، فخّم الصاد والطاء، ورقّق السين والتاء جيداً في (الْمُسْتَقِيمَ).',
+    commonMistake: 'قلب الصاد سينًا (السراط)، أو تفخيم السين والتاء في (الْمُصْطَقِيم) لمجاورتهما القاف.',
+    correctWay: 'ابدأ بهمزة وصل مكسورة (إِهْدِنَا)، فخّم الصاد والطاء، ورقّق السين والتاء جيدًا في (الْمُسْتَقِيمَ).',
     audioUrl: 'https://cdn.islamic.network/quran/audio/128/ar.husary/6.mp3',
   },
   {
     ayahNumber: 7,
     globalNumber: 7,
     text: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
-    commonMistake: 'ضمّ التاء في (أَنْعَمْتُ) بدل فتحها (أَنْعَمْتَ)، أو قلب الضاد دالاً/ظاءً، أو قصر مدّ (الضَّالِّينَ).',
+    commonMistake: 'ضمّ التاء في (أَنْعَمْتُ) بدل فتحها (أَنْعَمْتَ)، أو قلب الضاد دالًا/ظاءً، أو قصر مدّ (الضَّالِّينَ).',
     correctWay: 'افتح التاء (أَنْعَمْتَ) لأنه خطاب لله، أخرج طرف اللسان في (الَّذِينَ)، فخّم الضاد، ومدّ (الضَّالِّينَ) ٦ حركات كاملة.',
     audioUrl: 'https://cdn.islamic.network/quran/audio/128/ar.husary/7.mp3',
   },
@@ -335,7 +335,7 @@ export const BEGINNER_FIRST_15_SURAHS: BeginnerMemorizationStep[] = [
 export const BEGINNER_ACADEMY_QUIZ: BeginnerQuizItem[] = [
   {
     id: 'bq-1',
-    question: 'ما الحروف اللثوية الثلاثة التي يجب إخراج طرف اللسان فيها قليلاً؟',
+    question: 'ما الحروف اللثوية الثلاثة التي يجب إخراج طرف اللسان فيها قليلًا؟',
     options: ['س، ز، ص', 'ث، ذ، ظ', 'ت، د، ط', 'ق، ط، ب'],
     correctIndex: 1,
     explanation: 'الحروف اللثوية هي (ث، ذ، ظ)، وإخراج طرف اللسان بلطف يميّزها عن السين والزاي والصاد.',
@@ -346,11 +346,11 @@ export const BEGINNER_ACADEMY_QUIZ: BeginnerQuizItem[] = [
     options: [
       'نحذفها ولا ننطقها',
       'ننطقها كألف مد طبيعي بمقدار حركتين',
-      'نقف عندها وقفاً لازماً',
+      'نقف عندها وقفًا لازمًا',
       'ننطقها همزة مكسورة',
     ],
     correctIndex: 1,
-    explanation: 'الألف الخنجرية (ٰ) في رسم المصحف العثماني تُقرأ كألف مد طبيعي حركتين تماماً: ذَالِكَ، الرَّحْمَانِ.',
+    explanation: 'الألف الخنجرية (ٰ) في رسم المصحف العثماني تُقرأ كألف مد طبيعي حركتين تمامًا: ذَالِكَ، الرَّحْمَانِ.',
   },
   {
     id: 'bq-3',
@@ -358,11 +358,11 @@ export const BEGINNER_ACADEMY_QUIZ: BeginnerQuizItem[] = [
     options: [
       'أَنْعَمْتُ (بضم التاء)',
       'أَنْعَمْتِ (بكسر التاء)',
-      'أَنْعَمْتَ (بفتح التاء خطاباً لله تعالى)',
+      'أَنْعَمْتَ (بفتح التاء خطابًا لله تعالى)',
       'أَنْعَمْتْ (بسكون التاء)',
     ],
     correctIndex: 2,
-    explanation: 'نقرؤها بفتح التاء (أَنْعَمْتَ) لأن المنعِم هو الله سبحانه، أما ضم التاء فيغيّر المعنى تغييراً شديداً.',
+    explanation: 'نقرؤها بفتح التاء (أَنْعَمْتَ) لأن المنعِم هو الله سبحانه، أما ضم التاء فيغيّر المعنى تغييرًا شديدًا.',
   },
   {
     id: 'bq-4',
@@ -386,7 +386,7 @@ export const BEGINNER_ACADEMY_QUIZ: BeginnerQuizItem[] = [
       'تُقلقل عند الوصل',
     ],
     correctIndex: 1,
-    explanation: 'لام لفظ الجلالة تُرقّق دائماً إذا سُبقت بكسر مثل ﴿بِسْمِ اللَّهِ﴾، وتُفخّم إذا سُبقت بفتح أو ضم.',
+    explanation: 'لام لفظ الجلالة تُرقّق دائمًا إذا سُبقت بكسر مثل ﴿بِسْمِ اللَّهِ﴾، وتُفخّم إذا سُبقت بفتح أو ضم.',
   },
   {
     id: 'bq-6',
@@ -402,7 +402,7 @@ export const BEGINNER_ACADEMY_QUIZ: BeginnerQuizItem[] = [
       'فوق اللام سكون واضح',
       'اللام خالية من الحركات والحرف الذي بعدها مشدّد (مثل الرَّحْمَٰنِ)',
       'تأتي في نهاية الكلمة فقط',
-      'تُنطق دائماً بصوت مرتفع',
+      'تُنطق دائمًا بصوت مرتفع',
     ],
     correctIndex: 1,
     explanation: 'اللام الشمسية في المصحف تكون خالية من السكون ويأتي بعدها حرف مشدّد، فلا تُنطق بل ننتقل للحرف المشدد.',
@@ -412,8 +412,8 @@ export const BEGINNER_ACADEMY_QUIZ: BeginnerQuizItem[] = [
     question: 'كم حركة نمدّ كلمة ﴿وَلَا الضَّالِّينَ﴾ في خاتمة سورة الفاتحة؟',
     options: [
       'حركتان فقط',
-      'بلا مدّ إطلاقاً',
-      '٦ حركات لزوماً لأنه مد لازم كلمي مثقّل',
+      'بلا مدّ إطلاقًا',
+      '٦ حركات لزومًا لأنه مد لازم كلمي مثقّل',
       'حركة واحدة',
     ],
     correctIndex: 2,

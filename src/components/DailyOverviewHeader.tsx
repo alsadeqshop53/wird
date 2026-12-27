@@ -463,7 +463,7 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
                   maxLength={140}
                   value={todayLog.daily_dua_note ?? ''}
                   onChange={(e) => onUpdateDuaNote(e.target.value)}
-                  placeholder="اكتب دعاءً خاصاً بك لهذا اليوم..."
+                  placeholder="اكتب دعاءً خاصًا بك لهذا اليوم..."
                   className="min-h-[44px] flex-1 rounded-xl border border-[#E6DEC8] bg-[#FAF7F0] px-3.5 text-sm text-[#16221E] placeholder:text-[#586A63]/75 focus-visible:outline-2 focus-visible:outline-[#D4AF37] dark:border-white/10 dark:bg-[#0C1C18] dark:text-[#F3EFE6] dark:placeholder:text-[#98ACA5]/70"
                 />
                 <button

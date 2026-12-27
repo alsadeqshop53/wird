@@ -94,7 +94,7 @@ export const TahlilCounterCard: React.FC<TahlilCounterCardProps> = ({
             وِرد التهليل الأساسي
           </h2>
           <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
-            ١٠٠ صباحاً · ١٠٠ آخر النهار
+            ١٠٠ صباحًا · ١٠٠ آخر النهار
           </p>
         </div>
 
@@ -182,7 +182,7 @@ export const TahlilCounterCard: React.FC<TahlilCounterCardProps> = ({
             type="button"
             data-testid="tahlil-tap-button"
             onClick={handleTap}
-            aria-label={`تسبيح ${period === 'morning' ? 'وِرد الصبح' : 'وِرد آخر النهار'} — العدد الحالي ${count} من 100`}
+            aria-label={`تسبيح ${period === 'morning' ? 'وِرد الصبح' : 'وِرد آخر النهار'} — العدد الحالي ${count} من ١٠٠`}
             className={`touch-manipulation group flex w-full items-center gap-3.5 rounded-2xl border border-[#DFD5BC]/90 bg-[#FAF7F0] px-3.5 py-3 text-right transition-all duration-150 hover:border-[#C9A033]/55 hover:bg-[#F5F0E4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] active:scale-[0.985] dark:border-[#E5C66F]/18 dark:bg-[#0B1916] dark:hover:border-[#E5C66F]/35 dark:hover:bg-[#0F211D] ${
               pulseScale ? 'scale-[0.988]' : 'scale-100'
             }`}
@@ -288,7 +288,7 @@ export const TahlilCounterCard: React.FC<TahlilCounterCardProps> = ({
             type="button"
             disabled={count === 0}
             onClick={() => onDecrement(period)}
-            aria-label="تراجع بمقدار واحد عن عداد التهليل"
+            aria-label="تراجع بمقدار واحد عن عدّاد التهليل"
             className="inline-flex min-h-[36px] items-center gap-1 rounded-xl px-2.5 py-1 text-xs font-medium text-[#5B6B65] transition-colors hover:bg-[#F2EEE7] hover:text-[#16221E] disabled:opacity-40 dark:text-[#9EB0AA] dark:hover:bg-white/5 dark:hover:text-[#F3EFE6]"
           >
             <Minus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -325,10 +325,10 @@ export const TahlilCounterCard: React.FC<TahlilCounterCardProps> = ({
                 id="reset-tahlil-title"
                 className="text-base font-bold text-[#16221E] dark:text-[#F3EFE6]"
               >
-                تأكيد إعادة ضبط العداد
+                تأكيد إعادة ضبط العدّاد
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
-                هل تريد تصفير عداد{' '}
+                هل تريد تصفير عدّاد{' '}
                 {period === 'morning' ? 'وِرد الصبح' : 'وِرد آخر النهار'} (الحالي:{' '}
                 {formatArabicNumber(count)})؟
               </p>
@@ -348,7 +348,7 @@ export const TahlilCounterCard: React.FC<TahlilCounterCardProps> = ({
                   }}
                   className="min-h-[40px] rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700"
                 >
-                  نعم، صفّر العداد
+                  نعم، صفّر العدّاد
                 </button>
               </div>
             </div>

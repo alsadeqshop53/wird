@@ -154,7 +154,7 @@ const BOOKMARK_COLORS: BookmarkColor[] = ['gold', 'emerald', 'sky', 'rose'];
 const PAPER_THEMES: MushafPaperTheme[] = ['default', 'cream', 'night', 'amoled'];
 const SPEED_OPTIONS: PlaybackSpeedRate[] = [0.75, 0.85, 1, 1.25, 1.5];
 const SLEEP_TIMER_OPTIONS: Array<{ value: SleepTimerMode; label: string }> = [
-  { value: 'off', label: 'مؤقت النوم: إيقاف' },
+  { value: 'off', label: 'مؤقّت النوم: إيقاف' },
   { value: 10, label: 'إيقاف بعد ١٠ دقائق' },
   { value: 15, label: 'إيقاف بعد ١٥ دقيقة' },
   { value: 30, label: 'إيقاف بعد ٣٠ دقيقة' },
@@ -1313,7 +1313,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
               </button>
               {autoScrollActive && (
                 <span className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
-                  يتوقف فوراً عند لمس الشاشة
+                  يتوقف فورًا عند لمس الشاشة
                 </span>
               )}
             </div>
@@ -1560,7 +1560,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                     />
                     <select
                       data-testid="sleep-timer-select"
-                      aria-label="مؤقت إيقاف التلاوة قبل النوم"
+                      aria-label="مؤقّت إيقاف التلاوة قبل النوم"
                       value={String(engineState.sleepTimerMode)}
                       onChange={(e) => {
                         const raw = e.target.value;
@@ -1784,7 +1784,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                     {engineState.phase === 'listening' && '🎙️ استمع للقارئ...'}
                     {engineState.phase === 'repeating' &&
                       '🗣️ دورك الآن — ردّد الآية'}
-                    {engineState.phase === 'paused' && 'التلاوة متوقفة مؤقتاً'}
+                    {engineState.phase === 'paused' && 'التلاوة متوقفة مؤقتًا'}
                   </span>
                   <div className="flex items-center gap-2">
                     {activeRange && (
@@ -1820,7 +1820,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                         className="btn-primary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold"
                       >
                         <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>التالي فوراً</span>
+                        <span>التالي فورًا</span>
                       </button>
                       <button
                         type="button"
@@ -2281,7 +2281,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                         ) : (
                           <p className="mt-2 text-xs text-amber-700 dark:text-amber-300">
                             {tafsirError ??
-                              'تعذّر عرض التفسير حالياً؛ تأكد من الاتصال بالإنترنت للتحميل لأول مرة.'}
+                              'تعذّر عرض التفسير حاليًا؛ تأكد من الاتصال بالإنترنت للتحميل لأول مرة.'}
                           </p>
                         )}
                       </div>
@@ -2404,7 +2404,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                             >
                               {isMasked
                                 ? 'اضغط لكشف الآية والتحقق من حفظك'
-                                : 'الآية مكشوفة — اضغط لإخفائها مجدداً'}
+                                : 'الآية مكشوفة — اضغط لإخفائها مجددًا'}
                             </span>
                           )}
                         </button>
@@ -2677,7 +2677,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                           ) : (
                             <p className="mt-2 text-xs text-amber-700 dark:text-amber-300">
                               {tafsirError ??
-                                'تعذّر عرض التفسير حالياً؛ تأكد من الاتصال بالإنترنت للتحميل لأول مرة.'}
+                                'تعذّر عرض التفسير حاليًا؛ تأكد من الاتصال بالإنترنت للتحميل لأول مرة.'}
                             </p>
                           )}
                         </div>

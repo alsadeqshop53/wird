@@ -279,7 +279,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
       isUnlocked={isPrivacyUnlocked}
       onUnlock={onUnlockPrivacy}
       sectionTitle="وصية المسلم ودفتر الأمانات"
-      description="الوصية والديون والأمانات محفوظة محلياً فقط ومحمية برمزك السري."
+      description="الوصية والديون والأمانات محفوظة محليًا فقط ومحمية برمزك السري."
     >
       <section
         aria-labelledby="wasiyyah-heading"
@@ -435,7 +435,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
               إضافة دَين أو أمانة أو وصية
             </h3>
             <span className="text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
-              قائمة حالياً: {formatArabicNumber(unsettledCount)}
+              قائمة حاليًا: {formatArabicNumber(unsettledCount)}
             </span>
           </div>
 

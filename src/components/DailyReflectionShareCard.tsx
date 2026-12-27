@@ -176,7 +176,7 @@ export const DailyReflectionShareCard: React.FC<
               بطاقة {formatArabicNumber(dayInCycle)} من{' '}
               {formatArabicNumber(cycleTotal)}
               <span aria-hidden="true"> · </span>
-              ذاكرة {formatArabicNumber(DAILY_1000_CARDS_POOL.length)} يوماً بلا تكرار
+              ذاكرة {formatArabicNumber(DAILY_1000_CARDS_POOL.length)} يومًا بلا تكرار
               <span aria-hidden="true"> · </span>
               اطّلعت على {formatArabicNumber(memory.seenIds.length)}
             </p>

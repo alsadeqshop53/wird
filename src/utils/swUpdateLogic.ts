@@ -39,7 +39,7 @@ export function getServiceWorkerUpdatePromptCopy(): ServiceWorkerUpdatePromptCop
   return {
     titleAr: 'تحديث جديد يُزيّن وِرد',
     detailAr:
-      'تُثبَّت الآن نسخة أحدث بأداءٍ أعلى وإصلاحات طيبة. وِردك وسجلّك وإعداداتك كما هي تماماً — اضغط للبدء بها.',
+      'تُثبَّت الآن نسخة أحدث بأداءٍ أعلى وإصلاحات طيبة. وِردك وسجلّك وإعدّاداتك كما هي تمامًا — اضغط للبدء بها.',
     actionLabelAr: 'ابدأ النسخة الجديدة',
     dismissLabelAr: 'إغلاق',
   };

@@ -102,7 +102,7 @@ const QUICK_GROUPS: Array<{ title: string; items: QuickShortcut[] }> = [
       {
         id: 'qa-names',
         label: 'أسماء الله الحسنى',
-        subtitle: '٩٩ اسماً مع المعاني',
+        subtitle: '٩٩ اسمًا مع المعاني',
         icon: Sparkles,
         destination: { tab: 'library', section: 'names' },
       },
@@ -236,7 +236,7 @@ const QUICK_GROUPS: Array<{ title: string; items: QuickShortcut[] }> = [
       {
         id: 'qa-worship-adv',
         label: 'دليل الصيام والمسافر والزكاة',
-        subtitle: '١٦ دليلاً فقهياً عملياً مصوّباً',
+        subtitle: '١٦ دليلًا فقهيًا عمليًا موثَّقًا',
         icon: BookOpen,
         destination: { tab: 'knowledge', section: 'worship', guideId: 'fasting_advanced' },
       },

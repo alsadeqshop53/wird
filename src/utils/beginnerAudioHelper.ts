@@ -6,7 +6,7 @@ export const BEGINNER_AUDIO_SPEEDS: Array<{
   rate: BeginnerAudioSpeed;
   label: string;
 }> = [
-  { rate: 0.75, label: 'بطيء جداً 0.75x' },
+  { rate: 0.75, label: 'بطيء جدًا 0.75x' },
   { rate: 0.85, label: 'معلّم 0.85x' },
   { rate: 1, label: 'طبيعي 1x' },
 ];

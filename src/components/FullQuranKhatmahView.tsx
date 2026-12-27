@@ -566,7 +566,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
         subtitle="مصحف كامل بالرسم العثماني مع التفسير، ٦ قراء، مسار تعلّم من الصفر، وخطة ختمة ذكية."
         metaItems={[
           '١١٤ سورة',
-          '٣٠ جزءاً',
+          '٣٠ جزءًا',
           `ص ${formatArabicNumber(khatmah.currentPage)} / ${formatArabicNumber(TOTAL_MUSHAF_PAGES)}`,
           `${formatArabicNumber(hifzSummary.memorizedSurahs)} محفوظة`,
         ]}
@@ -926,7 +926,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
               <h2 className="text-lg font-bold text-[#15241F] dark:text-[#F4EFE4]">
                 {juzOrHizbView === 'juz'
                   ? 'فهرس الأجزاء الثلاثين للقرآن الكريم'
-                  : 'فهرس الأحزاب الستين (٦٠ حزباً)'}
+                  : 'فهرس الأحزاب الستين (٦٠ حزبًا)'}
               </h2>
               <p className="mt-0.5 text-xs text-[#586A63] dark:text-[#98ACA5]">
                 {juzOrHizbView === 'juz'
@@ -1350,7 +1350,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                   aria-hidden="true"
                 />
                 <p className="mt-2 text-sm font-bold text-[#15241F] dark:text-[#F4EFE4]">
-                  دفتر التدبّر والعلامات فارغ حالياً
+                  دفتر التدبّر والعلامات فارغ حاليًا
                 </p>
                 <p className="mt-1 text-xs text-[#586A63] dark:text-[#98ACA5]">
                   افتح أي سورة واضغط على أي آية لإضافة علامة ملوّنة أو تدوين خاطرة تدبّر

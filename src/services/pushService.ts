@@ -94,7 +94,7 @@ export async function sendTestLocalNotification(): Promise<{
   if (typeof window === 'undefined' || !('Notification' in window)) {
     return {
       ok: false,
-      message: 'المتصفح لا يدعم إشعارات النظام، لكن التذكيرات داخل التطبيق تعمل دائماً.',
+      message: 'المتصفح لا يدعم إشعارات النظام، لكن التذكيرات داخل التطبيق تعمل دائمًا.',
     };
   }
 
@@ -106,7 +106,7 @@ export async function sendTestLocalNotification(): Promise<{
   if (permission !== 'granted') {
     return {
       ok: false,
-      message: 'يرجى السماح بإذن الإشعارات من إعدادات المتصفح أولاً.',
+      message: 'يرجى السماح بإذن الإشعارات من إعدّادات المتصفح أولًا.',
     };
   }
 

@@ -8,7 +8,7 @@ import {
 import { buildAppGiftShareMessage } from './shareUtils';
 import { createEmptyDailyLog } from './wirdLogic';
 
-// الأحد ٢٠ ديسمبر ٢٠٢٦ — يوم ثابت يجعل دوران الافتتاحيات محدداً في الاختبارات
+// الأحد ٢٠ ديسمبر ٢٠٢٦ — يوم ثابت يجعل دوران الافتتاحيات محددًا في الاختبارات
 const SUNDAY = new Date(2026, 11, 20);
 
 test('getTimeOfDaySanctuaryContext maps all 6 Islamic periods cleanly with optional display name', () => {

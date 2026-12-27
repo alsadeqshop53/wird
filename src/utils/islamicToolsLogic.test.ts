@@ -246,7 +246,7 @@ test('WhatsApp share URL builder encodes Arabic text cleanly for wa.me', () => {
     surahTitle: 'سورة الفاتحة',
     ayahNumber: 1,
     verseText: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-    tafsir: 'أبتدئ قراءة القرآن باسم الله مستعيناً به.',
+    tafsir: 'أبتدئ قراءة القرآن باسم الله مستعينًا به.',
   });
   const url = buildWhatsAppShareUrl(ayahMsg);
   assert.ok(url.startsWith('https://wa.me/?text='));

@@ -13,10 +13,10 @@ import { getCairoFormattedDates } from './wirdLogic';
 export const TOTAL_QURAN_AYAHS = 6236;
 
 export const KHATMAH_DURATION_PRESETS = [
-  { days: 15, label: '١٥ يوماً' },
-  { days: 30, label: '٣٠ يوماً (شهر)' },
-  { days: 45, label: '٤٥ يوماً' },
-  { days: 60, label: '٦٠ يوماً (شهران)' },
+  { days: 15, label: '١٥ يومًا' },
+  { days: 30, label: '٣٠ يومًا (شهر)' },
+  { days: 45, label: '٤٥ يومًا' },
+  { days: 60, label: '٦٠ يومًا (شهران)' },
 ];
 
 export const KHATMAH_PRAYER_SLOTS: Array<{ key: FardPrayerKey; label: string }> = [

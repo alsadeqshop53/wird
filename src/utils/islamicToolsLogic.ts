@@ -188,7 +188,7 @@ export function getHijriFastingContext(date: Date = new Date()): HijriFastingCon
       'اليوم من الأيام البيض المباركة — صيامها يعدل صيام الدهر كله بإذن الله.';
   } else if (isMondayOrThursday) {
     recommendationAr =
-      'اليوم تُعرض فيه الأعمال على الله — يُستحب صيامه تطوعاً لمن استطاع.';
+      'اليوم تُعرض فيه الأعمال على الله — يُستحب صيامه تطوعًا لمن استطاع.';
   } else if (isFriday) {
     recommendationAr =
       'يوم الجمعة المبارك — أكثر من الصلاة على النبي ﷺ واقرأ سورة الكهف وتحرّ ساعة الاستجابة قبل المغرب.';

@@ -145,7 +145,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                     تثبيت «وِرد» على هاتفك
                   </h3>
                   <p className="mt-0.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
-                    يعمل بأيقونته المستقلة ودون إنترنت مع حفظ بياناتك محلياً
+                    يعمل بأيقونته المستقلة ودون إنترنت مع حفظ بياناتك محليًا
                   </p>
                 </div>
               </div>
@@ -276,7 +276,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               onClick={() => setShowGuide(false)}
               className="mt-4 min-h-[44px] w-full rounded-xl bg-[#14533D] py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 dark:bg-[#D4AF37] dark:text-[#0A1412]"
             >
-              فهمت، جزاك الله خيراً
+              فهمت، جزاك الله خيرًا
             </button>
           </div>
         </div>,

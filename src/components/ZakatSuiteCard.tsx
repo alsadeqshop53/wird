@@ -551,7 +551,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
           className="animate-panel-enter mt-4 space-y-4"
         >
           <p className="text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
-            زكاة الفطر فرضٌ على كل مسلمٍ صغيرٍ أو كبير، تُخرج طعاماً من قوت البلد (صاعاً ≈ ٢٫٥ – ٣ كجم) أو قيمته عند من يُجيزه قبل صلاة عيد الفطر.
+            زكاة الفطر فرضٌ على كل مسلمٍ صغيرٍ أو كبير، تُخرج طعامًا من قوت البلد (صاعًا ≈ ٢٫٥ – ٣ كجم) أو قيمته عند من يُجيزه قبل صلاة عيد الفطر.
           </p>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -596,7 +596,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
           <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#FAF8F5] p-5 dark:bg-[#0A1412]">
             <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
               إجمالي زكاة الفطر عن {formatArabicNumber(fitrResult.members)} أفراد (ما يعادل نحو{' '}
-              {formatArabicNumber(Math.round(fitrResult.members * 2.75))} كجم طعاماً):
+              {formatArabicNumber(Math.round(fitrResult.members * 2.75))} كجم طعامًا):
             </p>
             <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
               <p

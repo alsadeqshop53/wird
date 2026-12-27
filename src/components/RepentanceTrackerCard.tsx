@@ -47,7 +47,7 @@ const SUGGESTED_HABIT_PRESETS = [
   {
     title: 'تضييع الوقت في التصفح غير النافع',
     alternative: 'استبداله بصفحة قرآن أو ذكر ١٠ دقائق',
-    triggers: 'الملل ليلاً أو حمل الهاتف في السرير',
+    triggers: 'الملل ليلًا أو حمل الهاتف في السرير',
   },
   {
     title: 'الغضب السريع أو الغيبة',
@@ -62,9 +62,9 @@ const SUGGESTED_HABIT_PRESETS = [
 ];
 
 const RESCUE_ACTIONS = [
-  'انهض فوراً وغيّر جلستك ومكانك الآن.',
+  'انهض فورًا وغيّر جلستك ومكانك الآن.',
   'توضأ بماء بارد وقل: «أعوذ بالله من الشيطان الرجيم».',
-  'اترك الهاتف بعيداً لمدة ٥ دقائق وتنفس ببطء وهدوء.',
+  'اترك الهاتف بعيدًا لمدة ٥ دقائق وتنفس ببطء وهدوء.',
 ];
 
 export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
@@ -215,7 +215,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
       isUnlocked={isPrivacyUnlocked}
       onUnlock={onUnlockPrivacy}
       sectionTitle="متابع التوبة وترك العادات السيئة"
-      description="هذا الركن خاص وسرّي تماماً بينك وبين الله؛ محفوظ على جهازك فقط ومحمي برمزك السري."
+      description="هذا الركن خاص وسرّي تمامًا بينك وبين الله؛ محفوظ على جهازك فقط ومحمي برمزك السري."
     >
       <section
         aria-labelledby="repentance-heading"
@@ -334,7 +334,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                 maxLength={120}
                 value={triggersDraft}
                 onChange={(e) => setTriggersDraft(e.target.value)}
-                placeholder="مثال: الخلوة بالهاتف ليلاً أو الفراغ"
+                placeholder="مثال: الخلوة بالهاتف ليلًا أو الفراغ"
                 className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]"
               />
             </div>
@@ -523,7 +523,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                           <span className="text-[#586A63] tabular-nums dark:text-[#98ACA5]">
                             المحطة التالية:{' '}
                             {formatArabicNumber(milestone.nextTargetDays)}{' '}
-                            {milestone.nextTargetDays <= 10 ? 'أيام' : 'يوماً'} (
+                            {milestone.nextTargetDays <= 10 ? 'أيام' : 'يومًا'} (
                             {formatArabicNumber(milestone.progressPct)}٪)
                           </span>
                         </div>
@@ -541,7 +541,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                       {/* 14-Day Visual Mini Calendar Strip */}
                       <div className="mt-3">
                         <p className="text-[10px] font-semibold text-[#586A63] dark:text-[#98ACA5]">
-                          سجل آخر ١٤ يوماً:
+                          سجل آخر ١٤ يومًا:
                         </p>
                         <div className="mt-1.5 grid grid-cols-14 gap-1">
                           {strip14.map((cell) => (
@@ -588,7 +588,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                           <span>
                             {cleanedToday
                               ? 'سُجّل ثباتك اليوم بحمد الله ✓'
-                              : 'سجّل انتصاراً وثباتاً اليوم'}
+                              : 'سجّل انتصارًا وثباتًا اليوم'}
                           </span>
                         </button>
 

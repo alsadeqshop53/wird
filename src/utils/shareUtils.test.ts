@@ -29,7 +29,7 @@ test('sanitizeShareText: bidi spoofing, control chars, newline injection all neu
   assert.equal(sanitizeShareText('نص نظيف'), 'نص نظيف');
   // رموز التحكم والأسطر تتحول لمسافة واحدة
   assert.equal(sanitizeShareText('أ\u0000ب\n\nج\tد'), 'أ ب ج د');
-  // انتحال الاتجاه RTL/LR يُزال جذرياً
+  // انتحال الاتجاه RTL/LR يُزال جذريًا
   assert.equal(sanitizeShareText('س\u202Eلام'), 'سلام');
   assert.equal(sanitizeShareText('س\u2066لام\u2069'), 'سلام');
   // سقف الطول يُحترم
@@ -106,7 +106,7 @@ test('daily card share: ayah uses Quran brackets, others use quotes', () => {
     kind: 'ayah',
     text: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
     source: 'الشرح ٦',
-    reflection: 'بعد العسر فتحاً.',
+    reflection: 'بعد العسر فتحًا.',
   });
   assert.ok(ayah.includes('﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾'));
   assert.ok(ayah.includes('— الشرح ٦'));
@@ -136,7 +136,7 @@ test('ayah share: tafsir optional, structure stable', () => {
     surahTitle: 'سورة الشرح',
     ayahNumber: 6,
     verseText: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
-    tafsir: 'مع العسر يسراً آخر.',
+    tafsir: 'مع العسر يسرًا آخر.',
   });
   assert.ok(withTafsir.includes('📖 سورة الشرح — الآية (6)'));
   assert.ok(withTafsir.includes('✨ التفسير الميسّر:'));

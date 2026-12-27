@@ -18,21 +18,21 @@ export const POST_PRAYER_TASBIH_STEPS: PostPrayerTasbihStep[] = [
     shortLabel: 'سبحان الله',
     text: 'سُبْحَانَ اللَّهِ',
     target: 33,
-    virtue: 'ثلاثاً وثلاثين دُبر كل صلاة مكتوبة — صحيح مسلم',
+    virtue: 'ثلاثًا وثلاثين دُبر كل صلاة مكتوبة — صحيح مسلم',
   },
   {
     id: 'pp-alhamdulillah',
     shortLabel: 'الحمد لله',
     text: 'الْحَمْدُ لِلَّهِ',
     target: 33,
-    virtue: 'ثلاثاً وثلاثين دُبر كل صلاة مكتوبة — صحيح مسلم',
+    virtue: 'ثلاثًا وثلاثين دُبر كل صلاة مكتوبة — صحيح مسلم',
   },
   {
     id: 'pp-allahuakbar',
     shortLabel: 'الله أكبر',
     text: 'اللَّهُ أَكْبَرُ',
     target: 33,
-    virtue: 'ثلاثاً وثلاثين دُبر كل صلاة مكتوبة — صحيح مسلم',
+    virtue: 'ثلاثًا وثلاثين دُبر كل صلاة مكتوبة — صحيح مسلم',
   },
   {
     id: 'pp-tahlil-100',
@@ -255,7 +255,7 @@ export function getAdhkarTimeWindowGuidance(
     activeCategory: 'sleep',
     headline: 'وقت السكينة وأذكار النوم والوتر',
     subline:
-      'إن فاتتك أذكار المساء فما زال وقتها ممتداً، وتُسن أذكار النوم وسورة الملك قبل المنام.',
+      'إن فاتتك أذكار المساء فما زال وقتها ممتدًا، وتُسن أذكار النوم وسورة الملك قبل المنام.',
     morningWindow,
     eveningWindow,
   };

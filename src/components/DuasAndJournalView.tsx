@@ -562,10 +562,10 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
               {wirdDuas.length === 0 ? (
                 <div className="sanctuary-card rounded-3xl p-8 text-center">
                   <p className="text-sm font-bold text-[#15241F] dark:text-[#F4EFE4]">
-                    وِردك الدعائي اليومي فارغ حالياً
+                    وِردك الدعائي اليومي فارغ حاليًا
                   </p>
                   <p className="mt-1 text-xs text-[#586A63] dark:text-[#98ACA5]">
-                    اضغط زر «+ لوِردي» على أي دعاء في الموسوعة لإضافته هنا ومواظبتك عليه يومياً.
+                    اضغط زر «+ لوِردي» على أي دعاء في الموسوعة لإضافته هنا ومواظبتك عليه يوميًا.
                   </p>
                   <button
                     type="button"
@@ -866,7 +866,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
 
               {filteredDuas.length === 0 ? (
                 <div className="rounded-3xl border border-[#E5DEC9] bg-white p-8 text-center text-sm text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]">
-                  لا توجد أدعية مطابقة حالياً.
+                  لا توجد أدعية مطابقة حاليًا.
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

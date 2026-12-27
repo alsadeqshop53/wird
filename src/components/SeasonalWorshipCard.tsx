@@ -13,7 +13,7 @@ const RAMADAN_CHECK_ITEMS: Array<{
   key: keyof RamadanDayEntry;
   label: string;
 }> = [
-  { key: 'fasting', label: 'صيام اليوم إيماناً واحتساباً' },
+  { key: 'fasting', label: 'صيام اليوم إيمانًا واحتسابًا' },
   { key: 'taraweeh', label: 'صلاة التراويح أو القيام والوتر' },
   { key: 'juz', label: 'ورد القرآن اليومي (جزء أو خطتك)' },
   { key: 'sadaqah', label: 'صدقة اليوم أو تفطير صائم' },
@@ -99,7 +99,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
               مخطط رمضان ومواسم الطاعات
             </h2>
             <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-              برنامج عملي متكامل لثلاثين يوماً في رمضان والعشر الأوائل من ذي الحجة
+              برنامج عملي متكامل لثلاثين يومًا في رمضان والعشر الأوائل من ذي الحجة
             </p>
           </div>
         </div>
@@ -121,7 +121,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
             seasonTab === 'ramadan' ? 'segmented-tab-active' : ''
           }`}
         >
-          مخطط رمضان (٣٠ يوماً)
+          مخطط رمضان (٣٠ يومًا)
         </button>
         <button
           type="button"

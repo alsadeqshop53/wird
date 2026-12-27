@@ -139,7 +139,7 @@ export const QuranRadioModal: React.FC<QuranRadioModalProps> = ({
             <div className="flex items-center gap-2.5 rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200">
               <WifiOff className="h-4 w-4 shrink-0" />
               <span>
-                البث المباشر يحتاج اتصالاً بالإنترنت — باقي أقسام المصحف والأذكار تعمل بدون إنترنت كالمعتاد.
+                البث المباشر يحتاج اتصالًا بالإنترنت — باقي أقسام المصحف والأذكار تعمل بدون إنترنت كالمعتاد.
               </span>
             </div>
           )}
@@ -170,7 +170,7 @@ export const QuranRadioModal: React.FC<QuranRadioModalProps> = ({
                         ? 'جارٍ الاتصال بالبث...'
                         : isPlaying
                           ? 'يُبث الآن مباشرة'
-                          : 'متوقف مؤقتاً'}
+                          : 'متوقف مؤقتًا'}
                     </span>
                     {sleepRemainingSec !== null && sleepRemainingSec > 0 && (
                       <span className="text-[11px] font-semibold text-[#9A7418] dark:text-[#E9CE78]">
@@ -201,7 +201,7 @@ export const QuranRadioModal: React.FC<QuranRadioModalProps> = ({
                   <button
                     type="button"
                     onClick={onStop}
-                    aria-label="إيقاف الإذاعة نهائياً"
+                    aria-label="إيقاف الإذاعة نهائيًا"
                     className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6DEC8] bg-white text-[#586A63] transition hover:text-rose-600 dark:border-white/10 dark:bg-[#0F1F1C] dark:text-[#98ACA5]"
                   >
                     <Square className="h-3.5 w-3.5" />
@@ -361,7 +361,7 @@ export const QuranRadioMiniBar: React.FC<QuranRadioMiniBarProps> = ({
                   ? sleepRemainingSec && sleepRemainingSec > 0
                     ? `مباشر · متبقي ${formatCountdownAr(sleepRemainingSec)}`
                     : 'بث مباشر للقرآن الكريم'
-                  : 'متوقف مؤقتاً'}
+                  : 'متوقف مؤقتًا'}
             </p>
           </div>
         </button>

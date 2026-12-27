@@ -353,7 +353,7 @@ export const NightFocusOverlay: React.FC<NightFocusOverlayProps> = ({
                       className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#D4AF37] px-3.5 text-xs font-bold text-[#0A1412]"
                     >
                       <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>التالي فوراً</span>
+                      <span>التالي فورًا</span>
                     </button>
                     <button
                       type="button"

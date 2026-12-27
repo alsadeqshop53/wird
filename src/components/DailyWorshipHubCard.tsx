@@ -262,7 +262,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
             <span>أذكار حصن المسلم</span>
           </span>
           <p className="mt-1.5 text-sm font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
-            {formatArabicNumber(holistic.adhkarCompletedItems)} ذكراً اليوم
+            {formatArabicNumber(holistic.adhkarCompletedItems)} ذكرًا اليوم
           </p>
           <span className="mt-0.5 text-[11px] text-[#14533D] dark:text-[#E9CE78]">
             فتح الأذكار والرقية ←
@@ -377,7 +377,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
               maxLength={80}
               value={newHabitTitle}
               onChange={(e) => setNewHabitTitle(e.target.value)}
-              placeholder="مثال: حفظ ٥ آيات يومياً، أو الدعاء لوالديّ، أو ترك الغيبة..."
+              placeholder="مثال: حفظ ٥ آيات يوميًا، أو الدعاء لوالديّ، أو ترك الغيبة..."
               aria-label="عنوان العادة الإيمانية الجديدة"
               className="min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs font-semibold text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
             />

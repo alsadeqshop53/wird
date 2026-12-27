@@ -326,7 +326,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                     تسبيح دُبر الصلوات التلقائي
                   </h2>
                   <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-                    ينتقل تلقائياً بين التسبيح والتحميد والتكبير وختام المائة
+                    ينتقل تلقائيًا بين التسبيح والتحميد والتكبير وختام المائة
                   </p>
                 </div>
                 <button
@@ -1012,7 +1012,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
             </button>
 
             <div className="text-center text-[11px] text-[#9EB0AA]/70">
-              وضع التركيز الليلي المريح للعين — محفوظ تلقائياً على جهازك
+              وضع التركيز الليلي المريح للعين — محفوظ تلقائيًا على جهازك
             </div>
           </div>,
           document.body

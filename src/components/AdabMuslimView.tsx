@@ -72,7 +72,7 @@ export const AdabMuslimView: React.FC<AdabMuslimViewProps> = ({
           <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#98ACA5]">
             آداب الطعام والنوم والمسجد والوالدين والجار واللسان والسفر والهاتف — أتممت{' '}
             {formatArabicNumber(totalRead)} من{' '}
-            {formatArabicNumber(ADAB_MUSLIM_ITEMS.length)} باباً عملياً.
+            {formatArabicNumber(ADAB_MUSLIM_ITEMS.length)} بابًا عمليًا.
           </p>
         </div>
 
@@ -114,7 +114,7 @@ export const AdabMuslimView: React.FC<AdabMuslimViewProps> = ({
 
       {items.length === 0 ? (
         <p className="mt-6 rounded-2xl bg-[#FAF8F5] p-6 text-center text-xs text-[#586A63] dark:bg-[#0A1412] dark:text-[#98ACA5]">
-          لا يوجد باب مطابق للبحث حالياً.
+          لا يوجد باب مطابق للبحث حاليًا.
         </p>
       ) : (
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">

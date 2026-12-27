@@ -126,8 +126,8 @@ const TOOLS_SUBTABS: Array<{
 const MUHASABAH_ITEMS: Array<{ key: MuhasabahKey; label: string }> = [
   { key: 'prayers_on_time', label: 'أدّيت الصلوات الخمس في أوقاتها بحضور قلب' },
   { key: 'tongue_gaze', label: 'حفظت لساني عن الغيبة واللغو وغضضت بصري' },
-  { key: 'parents_kin', label: 'بررت والديّ أو سألت عن أهلي وأرحامي' },
-  { key: 'secret_deed', label: 'جعلت لي اليوم عملاً صالحاً خفياً لا يعلمه إلا الله' },
+  { key: 'parents_kin', label: 'برّرت والديّ أو سألت عن أهلي وأرحامي' },
+  { key: 'secret_deed', label: 'جعلت لي اليوم عملًا صالحًا خفيًا لا يعلمه إلا الله' },
   { key: 'repentance', label: 'جدّدت التوبة والاستغفار من أي تقصير أو ذنب' },
   { key: 'forgive_heart', label: 'أبيت بقلب سليم وعفوت عمّن أخطأ في حقي ابتغاء وجه الله' },
 ];
@@ -498,7 +498,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                     type="text"
                     value={noteDraft}
                     onChange={(e) => setNoteDraft(e.target.value)}
-                    placeholder="ما الذي أحمَد الله عليه اليوم؟ وما الذي سأحسّنه غداً؟"
+                    placeholder="ما الذي أحمَد الله عليه اليوم؟ وما الذي سأحسّنه غدًا؟"
                     className="min-h-[44px] flex-1 rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3.5 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
                   />
                   <button
@@ -617,7 +617,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                       <strong>
                         {formatArabicNumber(fastingInfo.daysUntilWhiteDays)}
                       </strong>{' '}
-                      أيام تقريباً
+                      أيام تقريبًا
                     </p>
                   )}
                 </div>
@@ -754,7 +754,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                             ? 'يوم الجمعة المبارك — سورة الكهف والإكثار من الصلاة على النبي ﷺ وساعة الاستجابة.'
                             : selectedHijriDay.isMondayOrThursday
                               ? 'يوم إثنين أو خميس — تُعرض فيه الأعمال ويُسن صيامه.'
-                              : 'يوم مبارك — اجعل فيه نصيباً من الذكر والقرآن والصدقة.'}
+                              : 'يوم مبارك — اجعل فيه نصيبًا من الذكر والقرآن والصدقة.'}
                       </p>
                     </div>
                   )}
@@ -939,7 +939,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
 
                 {alignedNow && (
                   <p className="mt-2.5 text-xs font-bold text-[#2E9E6B]">
-                    أنت الآن على اتجاه القبلة تماماً ✓
+                    أنت الآن على اتجاه القبلة تمامًا ✓
                   </p>
                 )}
 
@@ -1016,7 +1016,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                 {showCalibrationTip && (
                   <ul className="mt-2 space-y-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#C5D1CC]">
                     <li>
-                      • أمسك الهاتف أفقياً بشكل مستوٍ وأبعده عن المغناطيس أو
+                      • أمسك الهاتف أفقيًا بشكل مستوٍ وأبعده عن المغناطيس أو
                       الحافظات المعدنية.
                     </li>
                     <li>
@@ -1024,7 +1024,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                       ثلاث مرات بهدوء.
                     </li>
                     <li>
-                      • للتحقق السريع: الشروق دائماً جهة الشرق والغروب جهة الغرب؛
+                      • للتحقق السريع: الشروق دائمًا جهة الشرق والغروب جهة الغرب؛
                       ومن مصر تكون القبلة نحو الجنوب الشرقي (~١٣٦°).
                     </li>
                   </ul>

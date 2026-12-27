@@ -85,7 +85,7 @@ export const BlindTapTasbihModal: React.FC<BlindTapTasbihModalProps> = ({
           <button
             type="button"
             onClick={() => setCount(0)}
-            aria-label="تصفير العداد"
+            aria-label="تصفير العدّاد"
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#C8D8D2] hover:bg-white/10"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />

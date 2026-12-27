@@ -191,7 +191,7 @@ export const KhushuAmbientModal: React.FC<KhushuAmbientModalProps> = ({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#15241F] dark:text-[#F4EFE4]">
                 <Timer className="h-3.5 w-3.5 text-[#14533D] dark:text-[#E9CE78]" aria-hidden="true" />
-                مؤقت الإيقاف التلقائي (عند النوم أو الخلوة)
+                مؤقّت الإيقاف التلقائي (عند النوم أو الخلوة)
               </span>
               {formattedRemaining && (
                 <span className="text-xs font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]">
@@ -214,7 +214,7 @@ export const KhushuAmbientModal: React.FC<KhushuAmbientModalProps> = ({
                     }`}
                   >
                     {mins === 0
-                      ? 'بلا مؤقت'
+                      ? 'بلا مؤقّت'
                       : `${formatArabicNumber(mins)} دقيقة`}
                   </button>
                 );

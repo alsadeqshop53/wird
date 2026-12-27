@@ -389,7 +389,7 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
                           {engineState.phase === 'listening' && '🎙️ استمع للقارئ...'}
                           {engineState.phase === 'repeating' &&
                             '🗣️ دورك الآن — ردّد الآية'}
-                          {engineState.phase === 'paused' && 'التلاوة متوقفة مؤقتاً'}
+                          {engineState.phase === 'paused' && 'التلاوة متوقفة مؤقتًا'}
                         </span>
 
                         {engineState.phase === 'repeating' && (
@@ -415,7 +415,7 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
                               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#14533D] px-3.5 py-1.5 text-xs font-semibold text-white dark:bg-[#D4AF37] dark:text-[#0A1412]"
                             >
                               <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>التالي فوراً</span>
+                              <span>التالي فورًا</span>
                             </button>
 
                             <button

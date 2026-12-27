@@ -61,7 +61,7 @@ export const CardsStudioView: React.FC<CardsStudioViewProps> = ({
   );
   const [customSource, setCustomSource] = useState('سورة الرعد — الآية ٢٨');
   const [customReflection, setCustomReflection] = useState(
-    'كلما ضاق صدرك فافزع إلى ذكر الله، تجد السكينة والفرج قريباً بإذن الله.'
+    'كلما ضاق صدرك فافزع إلى ذكر الله، تجد السكينة والفرج قريبًا بإذن الله.'
   );
   const [customSignature, setCustomSignature] = useState(
     `وِرد ${displayName} — الحفظ والتيسير`
@@ -939,7 +939,7 @@ export const CardsStudioView: React.FC<CardsStudioViewProps> = ({
                               fileName: `saved-card-${card.id}.png`,
                             })
                           }
-                          aria-label="تحميل البطاقة صورة"
+                          aria-label="تحميل البطاقة كصورة"
                           className="btn-primary inline-flex h-8 w-8 items-center justify-center rounded-lg"
                         >
                           <Download className="h-3.5 w-3.5" />

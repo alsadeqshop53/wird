@@ -70,7 +70,7 @@ export const NawawiHadithsView: React.FC<NawawiHadithsViewProps> = ({
               <ScrollText className="h-4.5 w-4.5" aria-hidden="true" />
             </span>
             <h2 className="text-lg font-bold text-[#16221E] sm:text-xl dark:text-[#F3EFE6]">
-              الأربعون النووية الكاملة ({formatArabicNumber(totalCount)} حديثاً)
+              الأربعون النووية الكاملة ({formatArabicNumber(totalCount)} حديثًا)
             </h2>
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-[#5B6B65] sm:text-sm dark:text-[#9EB0AA]">
@@ -148,7 +148,7 @@ export const NawawiHadithsView: React.FC<NawawiHadithsViewProps> = ({
       {/* List */}
       {filtered.length === 0 ? (
         <div className="rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
-          لا يوجد حديث مطابق لبحثك أو الفلتر المختار حالياً.
+          لا يوجد حديث مطابق لبحثك أو الفلتر المختار حاليًا.
         </div>
       ) : (
         <div className="space-y-2.5">

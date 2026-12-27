@@ -343,10 +343,10 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
       <SectionSanctuaryHero
         testId="knowledge-sanctuary-hero"
         eyebrow="زاد العلم الشرعي · مدرسة المسلم"
-        title="وقل ربّ زدني علماً"
+        title="وقل ربّ زدني علمًا"
         subtitle="موسوعة شرعية موثّقة تعمل دون اتصال لتفقه دينك وتُحسن عبادتك ومعاملاتك."
         metaItems={[
-          `${formatArabicNumber(totalLessons)} درساً`,
+          `${formatArabicNumber(totalLessons)} درسًا`,
           `${formatArabicNumber(ISLAMIC_QA_BANK.length)} مسألة`,
           `${formatArabicNumber(KNOWLEDGE_QUIZ_QUESTIONS.length)} سؤال اختبار`,
           `أعلى درجة ${formatArabicNumber(progress.bestQuizScorePct)}٪`,
@@ -510,7 +510,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                 وِرد العلم اليومي المقترح (٥ دقائق)
               </h2>
               <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-                درس واحد + حديث نووي + سُنّة مهجورة + تصحيح خطأ شائع يتجدد يومياً
+                درس واحد + حديث نووي + سُنّة مهجورة + تصحيح خطأ شائع يتجدد يوميًا
               </p>
             </div>
           </div>
@@ -1154,7 +1154,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
 
           {filteredQaItems.length === 0 ? (
             <div className="mt-6 rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
-              لا توجد مسألة مطابقة لبحثك حالياً. جرّب كلمة أخرى مثل «الصلاة» أو «الزكاة» أو «التوبة».
+              لا توجد مسألة مطابقة لبحثك حاليًا. جرّب كلمة أخرى مثل «الصلاة» أو «الزكاة» أو «التوبة».
             </div>
           ) : (
             <div className="mt-5 space-y-3">

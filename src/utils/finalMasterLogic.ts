@@ -55,7 +55,7 @@ export function calculateKaffarahEstimate(
       stapleFoodKg: Number((peopleCount * 1.5).toFixed(1)),
       fastingAlternativeDays: null,
       rulingSummaryAr:
-        'إطعام مسكين واحد عن كل يوم أفطره الشيخ الكبير أو المريض مرضاً لا يُرجى برؤه (نصف صاع ≈ ١.٥ كجم أو وجبة مشبعة).',
+        'إطعام مسكين واحد عن كل يوم أفطره الشيخ الكبير أو المريض مرضًا لا يُرجى برؤه (نصف صاع ≈ ١.٥ كجم أو وجبة مشبعة).',
     };
   }
 
@@ -67,7 +67,7 @@ export function calculateKaffarahEstimate(
     stapleFoodKg: Number((peopleCount * 1.5).toFixed(1)),
     fastingAlternativeDays: safeCount * 60,
     rulingSummaryAr:
-      'صيام شهرين متتابعين (٦٠ يوماً) عن كل يوم؛ فمن عجز لعذر شرعي فإطعام ستين مسكيناً.',
+      'صيام شهرين متتابعين (٦٠ يومًا) عن كل يوم؛ فمن عجز لعذر شرعي فإطعام ستين مسكينًا.',
   };
 }
 

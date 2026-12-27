@@ -66,7 +66,7 @@ const OUTCOME_META: Record<
     badgeClass: 'text-[#1E7A52] dark:text-[#6EE7A8]',
   },
   turned_away: {
-    label: 'صرفه الله عني وعوّضني خيراً',
+    label: 'صرفه الله عني وعوّضني خيرًا',
     badgeClass: 'text-[#586A63] dark:text-[#98ACA5]',
   },
 };
@@ -288,7 +288,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                 معالج صلاة الاستخارة وسجل استخاراتي
               </h3>
               <p className="mt-0.5 text-xs text-[#586A63] dark:text-[#98ACA5]">
-                اكتب الأمر الذي تستخير الله فيه ليُدرج تلقائياً داخل نص دعاء الاستخارة الصحيح وتُتابع نتيجته
+                اكتب الأمر الذي تستخير الله فيه ليُدرج تلقائيًا داخل نص دعاء الاستخارة الصحيح وتُتابع نتيجته
               </p>
             </div>
           </div>
@@ -487,7 +487,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                         [
                           { key: 'pending', label: 'قيد التيسير' },
                           { key: 'ease', label: 'تيسّر بفضل الله' },
-                          { key: 'turned_away', label: 'صرفه الله خيراً لي' },
+                          { key: 'turned_away', label: 'صرفه الله خيرًا لي' },
                         ] as const
                       ).map((opt) => (
                         <button

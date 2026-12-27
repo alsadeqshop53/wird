@@ -426,23 +426,23 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
       {/* Compact Muslim Tools, Record & Settings Sanctuary Hero */}
       <SectionSanctuaryHero
         testId="record-sanctuary-hero"
-        eyebrow="زاد المسلم · الأدوات والسجل والإعدادات"
+        eyebrow="زاد المسلم · الأدوات والسجل والإعدّادات"
         title="سجلّ الثبات وزاد الطريق"
         subtitle="القبلة والزكاة والصيام والمناسك وركن الجمعة والبطاقات، إلى جانب سجلّك وتخصيص الخطوط."
         metaItems={[
           `السلسلة ${formatArabicNumber(streakDays)} يوم`,
-          `${formatArabicNumber(lifetimeTotals.completed_days)} يوماً تاماً`,
-          `${formatArabicNumber(lifetimeTotals.total_adhkar)} ذكراً`,
+          `${formatArabicNumber(lifetimeTotals.completed_days)} يومًا تامًا`,
+          `${formatArabicNumber(lifetimeTotals.total_adhkar)} ذكرًا`,
           `الخط: ${activeReadingFont.shortLabelAr}`,
         ]}
         ring={{
           percentage: recent30AvgPct,
           valueLabel: `${formatArabicNumber(recent30AvgPct)}٪`,
-          caption: 'آخر ٣٠ يوماً',
+          caption: 'آخر ٣٠ يومًا',
           subcaption: `أطول سلسلة ${formatArabicNumber(lifetimeTotals.longest_streak)} يوم`,
         }}
         primaryAction={{
-          label: subTab === 'tools' ? 'الإعدادات والخطوط' : 'الأدوات والمحاسبة',
+          label: subTab === 'tools' ? 'الإعدّادات والخطوط' : 'الأدوات والمحاسبة',
           icon:
             subTab === 'tools' ? (
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -451,7 +451,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
             ),
           onClick: () => setSubTab((cur) => (cur === 'tools' ? 'record' : 'tools')),
         }}
-        tabsAriaLabel="زاد المسلم والسجل والإعدادات"
+        tabsAriaLabel="زاد المسلم والسجل والإعدّادات"
         tabGridClassName="grid-cols-2"
         activeTabId={subTab}
         onSelectTab={(id) => setSubTab(id as 'tools' | 'record')}
@@ -465,8 +465,8 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
           },
           {
             id: 'record',
-            label: 'السجل والإعدادات والخطوط',
-            shortLabel: 'السجل والإعدادات',
+            label: 'السجل والإعدّادات والخطوط',
+            shortLabel: 'السجل والإعدّادات',
             testId: 'more-tab-record',
             icon: <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />,
           },
@@ -538,8 +538,8 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                 </p>
                 <p className="mt-0.5 text-xs text-[#586A63] dark:text-[#B4C4BE]">
                   {backupReminder.daysSinceBackup !== null
-                    ? `مرّ ${formatArabicNumber(backupReminder.daysSinceBackup)} يوماً على آخر نسخة احتياطية — احفظ نسخة جديدة على جهازك.`
-                    : 'سجّلت أياماً مباركة — ننصحك بتصدير نسخة احتياطية JSON لتطمئن على بياناتك.'}
+                    ? `مرّ ${formatArabicNumber(backupReminder.daysSinceBackup)} يومًا على آخر نسخة احتياطية — احفظ نسخة جديدة على جهازك.`
+                    : 'سجّلت أيامًا مباركة — ننصحك بتصدير نسخة احتياطية JSON لتطمئن على بياناتك.'}
                 </p>
               </div>
             </div>
@@ -578,7 +578,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                   سجل الالتزام والإنجاز
                 </h2>
                 <p className="text-xs text-[#586A63] dark:text-[#98ACA5]">
-                  إحصاءاتك الحقيقية المحفوظة على جهازك يوماً بيوم
+                  إحصاءاتك الحقيقية المحفوظة على جهازك يومًا بيوم
                 </p>
               </div>
             </div>
@@ -735,7 +735,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                 id="heatmap-heading"
                 className="text-lg font-bold text-[#16221E] dark:text-[#F3EFE6]"
               >
-                خريطة الالتزام (آخر {formatArabicNumber(heatmapRange)} يوماً)
+                خريطة الالتزام (آخر {formatArabicNumber(heatmapRange)} يومًا)
               </h2>
               <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
                 اضغط على أي يوم لمعاينة تفاصيل عباداتك فيه
@@ -752,7 +752,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     heatmapRange === 30 ? 'segmented-tab-active' : ''
                   }`}
                 >
-                  ٣٠ يوماً
+                  ٣٠ يومًا
                 </button>
                 <button
                   type="button"
@@ -762,7 +762,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     heatmapRange === 90 ? 'segmented-tab-active' : ''
                   }`}
                 >
-                  ٩٠ يوماً
+                  ٩٠ يومًا
                 </button>
               </div>
             </div>
@@ -771,7 +771,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
           <div className="mt-3 flex items-center gap-3 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-xs bg-[#2E9E6B]" aria-hidden="true" />
-              <span>تـام</span>
+              <span>تمام</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-xs bg-[#D4AF37]" aria-hidden="true" />
@@ -894,12 +894,12 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                 حزمة التلاوات دون اتصال
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#98ACA5]">
-                احفظ تلاوات التحصين القرآني والرقية الشرعية وسورة الملك للقارئ المختار على جهازك لتعمل دائماً حتى بلا إنترنت.
+                احفظ تلاوات التحصين القرآني والرقية الشرعية وسورة الملك للقارئ المختار على جهازك لتعمل دائمًا حتى بلا إنترنت.
               </p>
             </div>
             {cachedAudioCount > 0 && (
               <span className="text-xs font-semibold text-[#124E39] tabular-nums dark:text-[#4AD295]">
-                محفوظ {formatArabicNumber(cachedAudioCount)} مقطعاً صوتياً
+                محفوظ {formatArabicNumber(cachedAudioCount)} مقطعًا صوتيًا
               </span>
             )}
           </div>
@@ -967,7 +967,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
             )}
           </div>
           <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#98ACA5]">
-            جميع بياناتك وسجلاتك وأدعيتك محفوظة فوراً على جهازك دون حسابات أو خوادم خارجية. صدّر نسخة احتياطية بملف JSON بين فترة وأخرى للحفاظ على سجلّك مدى الحياة.
+            جميع بياناتك وسجلاتك وأدعيتك محفوظة فورًا على جهازك دون حسابات أو خوادم خارجية. صدّر نسخة احتياطية بملف JSON بين فترة وأخرى للحفاظ على سجلّك مدى الحياة.
           </p>
 
           {/* Local Storage & Backup Health Summary */}
@@ -1114,7 +1114,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
             id="settings-heading"
             className="text-lg font-bold text-[#15241F] dark:text-[#F4EFE4]"
           >
-            الإعدادات الشخصية
+            الإعدّادات الشخصية
           </h2>
 
           <div className="mt-5 space-y-5">
@@ -1629,7 +1629,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     <span>إبقاء الشاشة مضاءة أثناء القراءة</span>
                   </p>
                   <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-                    تمنع انطفاء الشاشة تلقائياً داخل المصحف والأذكار ووضع التركيز
+                    تمنع انطفاء الشاشة تلقائيًا داخل المصحف والأذكار ووضع التركيز
                   </p>
                 </div>
                 <button
@@ -1940,7 +1940,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     التذكيرات المحلية الذكية
                   </p>
                   <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-                    تعمل محلياً بتوقيت القاهرة وتتخطى ما أتممته تلقائياً
+                    تعمل محليًا بتوقيت القاهرة وتتخطى ما أتممته تلقائيًا
                   </p>
                 </div>
                 <button
@@ -2025,7 +2025,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                       تذكيرك الخاص
                     </p>
                     <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-                      وقت واسم تختارهما أنت — إشعار محلي هادئ يومياً
+                      وقت واسم تختارهما أنت — إشعار محلي هادئ يوميًا
                     </p>
                   </div>
                   <button
@@ -2096,7 +2096,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     تذكير الاستغفار اللطيف
                   </p>
                   <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-                    الساعة ١١:٠٠ صباحاً و ٨:٠٠ مساءً بتوقيت القاهرة
+                    الساعة ١١:٠٠ صباحًا و ٨:٠٠ مساءً بتوقيت القاهرة
                   </p>
                 </div>
                 <button
@@ -2196,7 +2196,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               تأكيد تصفير السجل والبدء من جديد
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#586A63] dark:text-[#98ACA5]">
-              سيتم تصفير سجل الأيام والعدادات وتقدّم الختمة وزاد العلم إلى الصفر لبداية نظيفة تماماً، مع الاحتفاظ بإعداداتك وأدعيتك الخاصة كما هي.
+              سيتم تصفير سجل الأيام والعدّادات وتقدّم الختمة وزاد العلم إلى الصفر لبداية نظيفة تمامًا، مع الاحتفاظ بإعدّاداتك وأدعيتك الخاصة كما هي.
             </p>
             <div className="mt-6 flex items-center justify-end gap-2">
               <button

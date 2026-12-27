@@ -715,7 +715,7 @@ export function parseAndValidateBackupPayload(
   try {
     parsed = JSON.parse(rawText);
   } catch {
-    return { ok: false, error: 'الملف غير صالح (ليس ملف JSON صحيحاً).' };
+    return { ok: false, error: 'الملف غير صالح (ليس ملف JSON صحيحًا).' };
   }
 
   if (!parsed || typeof parsed !== 'object') {

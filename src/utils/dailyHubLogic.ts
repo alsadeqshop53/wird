@@ -182,7 +182,7 @@ export function getCurrentSpiritualWindow(
       title: 'وقت الفجر والإشراق المبارك',
       subtitle: 'بداية اليوم في ذمة الله — أعظم أوقات البركة والتحصين والسكينة',
       recommendedDeed: 'صلاة الفجر + أذكار الصباح + تهليل الصبح (١٠٠ مرة) والتحصين القرآني',
-      recommendedDhikr: 'اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً',
+      recommendedDhikr: 'اللهم إني أسألك علمًا نافعًا ورزقًا طيبًا وعملًا متقبلًا',
       actionLabel: 'افتح أذكار الصباح',
       actionTarget: 'adhkar',
     };
@@ -192,7 +192,7 @@ export function getCurrentSpiritualWindow(
     return {
       id: 'duha',
       title: 'وقت الضحى والسعي المبارك',
-      subtitle: 'صلاة الأوّابين — صدقة عن كل مفصل في جسدك (٣٦٠ مفصلاً)',
+      subtitle: 'صلاة الأوّابين — صدقة عن كل مفصل في جسدك (٣٦٠ مفصلًا)',
       recommendedDeed: 'صلاة الضحى (ركعتان أو أكثر) + ورد الختمة القرآني + تجديد نية العمل',
       recommendedDhikr: 'رب اغفر لي وتب عليّ إنك أنت التواب الرحيم',
       actionLabel: 'اقرأ وردك من المصحف',
@@ -207,7 +207,7 @@ export function getCurrentSpiritualWindow(
       subtitle: 'أبواب السماء تُفتح عند الزوال — جدّد قلبك بالصلاة والسنن الرواتب',
       recommendedDeed: 'صلاة الظهر + ٤ ركعات قبلها وركعتان بعدها + درس من زاد العلم',
       recommendedDhikr: 'لا حول ولا قوة إلا بالله العلي العظيم',
-      actionLabel: 'تعلّم درساً في زاد العلم',
+      actionLabel: 'تعلّم درسًا في زاد العلم',
       actionTarget: 'knowledge',
     };
   }

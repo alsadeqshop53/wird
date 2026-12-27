@@ -123,7 +123,7 @@ export function calculateBasicInheritance(
       unallocatedRemainder: 0,
       hadAwl: false,
       notes: [
-        'استغرقت الديون ومؤنة التجهيز كامل التركة؛ فلا تُنفّذ وصية ولا ميراث حتى تُقضى الديون أولاً.',
+        'استغرقت الديون ومؤنة التجهيز كامل التركة؛ فلا تُنفّذ وصية ولا ميراث حتى تُقضى الديون أولًا.',
       ],
     };
   }
@@ -139,7 +139,7 @@ export function calculateBasicInheritance(
 
   if (wasiyyahCapped) {
     notes.push(
-      'تم تقييد الوصية تلقائياً عند الحد الشرعي الأقصى (ثلث ما بعد الديون)؛ وما زاد عن الثلث موقوف على إجازة الورثة.'
+      'تم تقييد الوصية تلقائيًا عند الحد الشرعي الأقصى (ثلث ما بعد الديون)؛ وما زاد عن الثلث موقوف على إجازة الورثة.'
     );
   }
 
@@ -216,10 +216,10 @@ export function calculateBasicInheritance(
     fixedEntries.push({
       key: 'father',
       heirLabel: 'الأب',
-      fractionLabel: hasSons ? 'السدس (⅙)' : 'السدس (⅙) + الباقي تعصيباً',
+      fractionLabel: hasSons ? 'السدس (⅙)' : 'السدس (⅙) + الباقي تعصيبًا',
       reason: hasSons
         ? 'لوجود فرع وارث مذكر'
-        : 'لوجود فرع وارث مؤنث فقط فيأخذ السدس فرضاً والباقي تعصيباً',
+        : 'لوجود فرع وارث مؤنث فقط فيأخذ السدس فرضًا والباقي تعصيبًا',
       fraction: 1 / 6,
     });
   }
@@ -253,7 +253,7 @@ export function calculateBasicInheritance(
       const amount = distributable * ratio;
       shares.push({
         heirLabel: entry.heirLabel,
-        fractionLabel: `${entry.fractionLabel} (عَولاً)`,
+        fractionLabel: `${entry.fractionLabel} (عَولًا)`,
         reason: entry.reason,
         amount,
         percentage: ratio * 100,
@@ -306,7 +306,7 @@ export function calculateBasicInheritance(
     shares.push({
       heirLabel: sonsCount === 1 ? 'الابن' : `الأبناء الذكور (${sonsCount})`,
       fractionLabel:
-        daughtersCount > 0 ? 'الباقي تعصيباً (للذكر مثل حظ الأنثيين)' : 'الباقي تعصيباً',
+        daughtersCount > 0 ? 'الباقي تعصيبًا (للذكر مثل حظ الأنثيين)' : 'الباقي تعصيبًا',
       reason: 'عصبة بالنفس يأخذون ما بقي بعد أصحاب الفروض',
       amount: sonsAmount,
       percentage: sonsRatio * 100,
@@ -319,7 +319,7 @@ export function calculateBasicInheritance(
       const daughtersAmount = distributable * daughtersRatio;
       shares.push({
         heirLabel: daughtersCount === 1 ? 'البنت' : `البنات (${daughtersCount})`,
-        fractionLabel: 'الباقي تعصيباً مع الإخوة (نصف حظ الذكر)',
+        fractionLabel: 'الباقي تعصيبًا مع الإخوة (نصف حظ الذكر)',
         reason: 'عصبة بالغير مع الأبناء الذكور ﴿للذكر مثل حظ الأنثيين﴾',
         amount: daughtersAmount,
         percentage: daughtersRatio * 100,
@@ -339,7 +339,7 @@ export function calculateBasicInheritance(
       const amount = distributable * remainderRatio;
       shares.push({
         heirLabel: 'الأب',
-        fractionLabel: 'الباقي تعصيباً',
+        fractionLabel: 'الباقي تعصيبًا',
         reason: 'لعدم وجود فرع وارث فيأخذ ما بقي بعد الفروض',
         amount,
         percentage: remainderRatio * 100,
@@ -353,12 +353,12 @@ export function calculateBasicInheritance(
 
   if (unallocatedRemainder > 0.01) {
     notes.push(
-      'بقي فائض لم يُستغرق لأن الورثة المباشرين المحددين لا يشملون عاصباً (كالإخوة أو الأعمام) أو مسألة «الردّ»؛ يُرجع في هذا الباقي لأهل العلم أو المحكمة الشرعية.'
+      'بقي فائض لم يُستغرق لأن الورثة المباشرين المحددين لا يشملون عاصبًا (كالإخوة أو الأعمام) أو مسألة «الردّ»؛ يُرجع في هذا الباقي لأهل العلم أو المحكمة الشرعية.'
     );
   }
   if (shares.length === 0) {
     notes.push(
-      'اختر وارثاً واحداً على الأقل من الأسرة المباشرة لعرض تقسيم الأنصبة التوضيحية.'
+      'اختر وارثًا واحدًا على الأقل من الأسرة المباشرة لعرض تقسيم الأنصبة التوضيحية.'
     );
   }
 

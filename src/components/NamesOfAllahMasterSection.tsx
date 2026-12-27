@@ -278,10 +278,10 @@ export const NamesOfAllahMasterSection: React.FC<
               data-testid="names-progress-count"
               className="text-sm font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]"
             >
-              تأمّلت وتدبّرت {formatArabicNumber(reflectedNameNumbers.length)} من ٩٩ اسماً ({formatArabicNumber(reflectedPct)}٪)
+              تأمّلت وتدبّرت {formatArabicNumber(reflectedNameNumbers.length)} من ٩٩ اسمًا ({formatArabicNumber(reflectedPct)}٪)
             </p>
             <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-              «إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْماً مِائَةً إِلَّا وَاحِداً، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ» — متفق عليه
+              «إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ» — متفق عليه
             </p>
           </div>
           <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
@@ -696,7 +696,7 @@ export const NamesOfAllahMasterSection: React.FC<
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-[#16221E] dark:text-[#F3EFE6]">
-              أسماء الله الحسنى (٩٩ اسماً)
+              أسماء الله الحسنى (٩٩ اسمًا)
             </h2>
             <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
               صفّ الأسماء حسب حاجة قلبك الآن، أو تدرّب على حفظها ببطاقات الحفظ التفاعلية
@@ -788,7 +788,7 @@ export const NamesOfAllahMasterSection: React.FC<
                 },
                 {
                   key: 'remaining',
-                  label: `لم تُتدبّر (${formatArabicNumber(NAMES_OF_ALLAH.length - reflectedNameNumbers.length)})`,
+                  label: `لم تتدبّر (${formatArabicNumber(NAMES_OF_ALLAH.length - reflectedNameNumbers.length)})`,
                 },
               ] as const
             ).map((chip) => (
@@ -954,7 +954,7 @@ export const NamesOfAllahMasterSection: React.FC<
           </div>
         ) : filteredNames.length === 0 ? (
           <p className="mt-6 text-center text-sm text-[#5B6B65] dark:text-[#9EB0AA]">
-            لا توجد أسماء مطابقة لهذا التصفية حالياً.
+            لا توجد أسماء مطابقة لهذا التصفية حاليًا.
           </p>
         ) : (
           <div

@@ -365,7 +365,7 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
                 className="btn-secondary inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-[#14533D] whitespace-nowrap dark:text-[#E9CE78]"
               >
                 <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>إمساكية ٣٠ يوماً</span>
+                <span>إمساكية ٣٠ يومًا</span>
               </button>
             </div>
 

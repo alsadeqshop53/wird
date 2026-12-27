@@ -58,7 +58,7 @@ export const InstantMomentDhikrCard: React.FC = () => {
             ماذا تقول الآن؟ — ذِكرُ اللحظة بضغطة واحدة
           </h2>
           <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
-            اختر الموقف الذي تعيشه الآن ليظهر لك الذكر الصحيح من حصن المسلم فوراً
+            اختر الموقف الذي تعيشه الآن ليظهر لك الذكر الصحيح من حصن المسلم فورًا
           </p>
         </div>
       </div>
@@ -130,7 +130,7 @@ export const InstantMomentDhikrCard: React.FC = () => {
             {tapCount > 0 && (
               <button
                 type="button"
-                aria-label="تصفير عداد الذكر"
+                aria-label="تصفير عدّاد الذكر"
                 onClick={() => setTapCount(0)}
                 className="btn-secondary flex h-9 w-9 items-center justify-center rounded-xl"
               >

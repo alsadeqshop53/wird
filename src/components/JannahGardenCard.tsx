@@ -102,7 +102,7 @@ export const JannahGardenCard: React.FC<JannahGardenCardProps> = ({
           ariaLabel="مشاركة فضل غرس الجنة على واتساب"
           text={formatDuaOrDhikrForShare({
             title: 'غَرس الجنة — شاركني الأجر اليوم',
-            text: `غرستُ بفضل الله اليوم ${formatArabicNumber(todayTotal)} ذكراً من غراس الجنة:\n• سبحان الله العظيم وبحمده (نخلة في الجنة)\n• سبحان الله والحمد لله ولا إله إلا الله والله أكبر\n• لا حول ولا قوة إلا بالله (كنز من كنوز الجنة)`,
+            text: `غرستُ بفضل الله اليوم ${formatArabicNumber(todayTotal)} ذكرًا من غراس الجنة:\n• سبحان الله العظيم وبحمده (نخلة في الجنة)\n• سبحان الله والحمد لله ولا إله إلا الله والله أكبر\n• لا حول ولا قوة إلا بالله (كنز من كنوز الجنة)`,
             sourceOrVirtue: 'السنن الصحيحة',
           })}
         />
@@ -114,7 +114,7 @@ export const JannahGardenCard: React.FC<JannahGardenCardProps> = ({
           viewBox="0 0 400 112"
           className="h-24 w-full sm:h-28"
           role="img"
-          aria-label={`بستان ذكرك يضم ${formatArabicNumber(garden.todayCounts.palm)} نخلة و${formatArabicNumber(garden.todayCounts.tree)} شجرة و${formatArabicNumber(garden.todayCounts.treasure)} كنزاً اليوم`}
+          aria-label={`بستان ذكرك يضم ${formatArabicNumber(garden.todayCounts.palm)} نخلة و${formatArabicNumber(garden.todayCounts.tree)} شجرة و${formatArabicNumber(garden.todayCounts.treasure)} كنزًا اليوم`}
         >
           <defs>
             <radialGradient id="jannahMoonGlow" cx="50%" cy="50%" r="50%">
