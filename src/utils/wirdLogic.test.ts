@@ -21,10 +21,10 @@ import {
 import type { DailyWirdLog } from '../types/wird';
 
 test('getDefaultTahlilPeriod switches morning (03:00-14:59) and evening (15:00-02:59) in Cairo time', () => {
-  assert.equal(getDefaultTahlilPeriod(new Date('2026-12-18T01:30:00Z')), 'morning');
-  assert.equal(getDefaultTahlilPeriod(new Date('2026-12-18T12:59:00Z')), 'morning');
-  assert.equal(getDefaultTahlilPeriod(new Date('2026-12-18T13:00:00Z')), 'evening');
-  assert.equal(getDefaultTahlilPeriod(new Date('2026-12-18T00:30:00Z')), 'evening');
+  assert.equal(getDefaultTahlilPeriod(new Date('2026-12-18T01:30:00Z'), 'Africa/Cairo'), 'morning');
+  assert.equal(getDefaultTahlilPeriod(new Date('2026-12-18T12:59:00Z'), 'Africa/Cairo'), 'morning');
+  assert.equal(getDefaultTahlilPeriod(new Date('2026-12-18T13:00:00Z'), 'Africa/Cairo'), 'evening');
+  assert.equal(getDefaultTahlilPeriod(new Date('2026-12-18T00:30:00Z'), 'Africa/Cairo'), 'evening');
 });
 
 test('isCairoFriday detects Friday accurately in Africa/Cairo timezone', () => {
@@ -225,8 +225,8 @@ test('calculateLongestStreak and getDefaultAdhkarCategory compute accurately', (
   assert.equal(calculateLongestStreak(logs), 3);
 
   // Cairo is UTC+2 in December
-  assert.equal(getDefaultAdhkarCategory(new Date('2026-12-18T06:00:00Z')), 'morning'); // 08:00 Cairo
-  assert.equal(getDefaultAdhkarCategory(new Date('2026-12-18T14:00:00Z')), 'evening'); // 16:00 Cairo
-  assert.equal(getDefaultAdhkarCategory(new Date('2026-12-18T20:00:00Z')), 'sleep'); // 22:00 Cairo
+  assert.equal(getDefaultAdhkarCategory(new Date('2026-12-18T06:00:00Z'), 'Africa/Cairo'), 'morning'); // 08:00 Cairo
+  assert.equal(getDefaultAdhkarCategory(new Date('2026-12-18T14:00:00Z'), 'Africa/Cairo'), 'evening'); // 16:00 Cairo
+  assert.equal(getDefaultAdhkarCategory(new Date('2026-12-18T20:00:00Z'), 'Africa/Cairo'), 'sleep'); // 22:00 Cairo
 });
 

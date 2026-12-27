@@ -13,15 +13,15 @@ const DETAILS = ['a', 'b', 'c'];
 
 test('Cairo day key crosses midnight correctly (UTC 22:30 is tomorrow in Cairo)', () => {
   assert.equal(
-    getDayKeyCairo(new Date('2026-12-27T22:30:00Z')),
+    getDayKeyCairo(new Date('2026-12-27T22:30:00Z'), 'Africa/Cairo'),
     '2026-12-28'
   );
   assert.equal(
-    getDayKeyCairo(new Date('2026-12-27T00:30:00Z')),
+    getDayKeyCairo(new Date('2026-12-27T00:30:00Z'), 'Africa/Cairo'),
     '2026-12-27'
   );
   assert.equal(
-    getDayKeyCairo(new Date('2026-12-27T21:30:00Z')),
+    getDayKeyCairo(new Date('2026-12-27T21:30:00Z'), 'Africa/Cairo'),
     '2026-12-27'
   );
 });

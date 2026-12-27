@@ -30,7 +30,7 @@ test('getNextCairoPrayer returns upcoming prayer and valid countdown', () => {
   // 10:00 UTC => 12:00 Cairo (around Dhuhr, before Asr)
   const now = new Date('2026-12-18T10:30:00Z'); // 12:30 Cairo
   const schedule = calculateCairoPrayerTimes(now);
-  const next = getNextCairoPrayer(schedule, now);
+  const next = getNextCairoPrayer(schedule, now, 'Africa/Cairo');
 
   assert.equal(next.nextPrayer.key, 'asr');
   assert.ok(next.remainingSeconds > 0);
@@ -41,7 +41,7 @@ test('getNextCairoPrayer wraps to Fajr after Isha', () => {
   // 21:00 UTC => 23:00 Cairo (well past Isha)
   const lateNight = new Date('2026-12-18T21:00:00Z');
   const schedule = calculateCairoPrayerTimes(lateNight);
-  const next = getNextCairoPrayer(schedule, lateNight);
+  const next = getNextCairoPrayer(schedule, lateNight, 'Africa/Cairo');
 
   assert.equal(next.nextPrayer.key, 'fajr');
   assert.ok(next.remainingSeconds > 4 * 3600);

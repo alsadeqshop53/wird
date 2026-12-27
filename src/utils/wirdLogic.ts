@@ -160,13 +160,17 @@ export function isCairoFriday(date: Date = new Date()): boolean {
 /**
  * Returns Cairo hour (0-23) and minute (0-59).
  */
-export function getCairoTimeParts(date: Date = new Date()): {
+export function getCairoTimeParts(
+  date: Date = new Date(),
+  /** المنطقة الزمنية الحقيقية للجهاز افتراضيًا؛ الاختبارات تثبّت القاهرة صراحة */
+  timeZone: string = CAIRO_TIMEZONE
+): {
   hour: number;
   minute: number;
   hhmm: string;
 } {
   const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: CAIRO_TIMEZONE,
+    timeZone,
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',
@@ -189,8 +193,11 @@ export function getCairoTimeParts(date: Date = new Date()): {
  * Morning: 03:00 to 14:59
  * Evening (آخر النهار): 15:00 to 02:59
  */
-export function getDefaultTahlilPeriod(date: Date = new Date()): TahlilPeriod {
-  const { hour } = getCairoTimeParts(date);
+export function getDefaultTahlilPeriod(
+  date: Date = new Date(),
+  timeZone: string = CAIRO_TIMEZONE
+): TahlilPeriod {
+  const { hour } = getCairoTimeParts(date, timeZone);
   return hour >= 3 && hour < 15 ? 'morning' : 'evening';
 }
 
@@ -198,8 +205,11 @@ export function getDefaultTahlilPeriod(date: Date = new Date()): TahlilPeriod {
  * Smart Cairo-time default for Adhkar category:
  * 03:00-14:59 -> morning, 15:00-20:59 -> evening, 21:00-02:59 -> sleep
  */
-export function getDefaultAdhkarCategory(date: Date = new Date()): AdhkarCategoryKey {
-  const { hour } = getCairoTimeParts(date);
+export function getDefaultAdhkarCategory(
+  date: Date = new Date(),
+  timeZone: string = CAIRO_TIMEZONE
+): AdhkarCategoryKey {
+  const { hour } = getCairoTimeParts(date, timeZone);
   if (hour >= 3 && hour < 15) return 'morning';
   if (hour >= 15 && hour < 21) return 'evening';
   return 'sleep';

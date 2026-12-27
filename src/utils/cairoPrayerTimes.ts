@@ -338,9 +338,11 @@ export function getNextPrayerForLocation(
  */
 export function getNextCairoPrayer(
   schedule: CairoPrayerSchedule,
-  now: Date = new Date()
+  now: Date = new Date(),
+  /** منطقة الجدول الزمنية — توقيت الجهاز افتراضيًا، والاختبارات تثبّت القاهرة صراحة */
+  timeZone: string = CAIRO_TIMEZONE
 ): NextPrayerCountdown {
-  return getNextPrayerForLocation(schedule, CAIRO_TIMEZONE, now);
+  return getNextPrayerForLocation(schedule, timeZone, now);
 }
 
 export interface SpiritualTimeWindows {

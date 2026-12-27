@@ -10,10 +10,14 @@ const DAY_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 import { DEVICE_TIMEZONE } from './deviceTimezone';
 
-export function getDayKeyCairo(now: Date = new Date()): string {
+export function getDayKeyCairo(
+  now: Date = new Date(),
+  /** المنطقة الزمنية الحقيقية للجهاز افتراضيًا؛ الاختبارات تثبّت القاهرة صراحة */
+  timeZone: string = DEVICE_TIMEZONE
+): string {
   try {
     return new Intl.DateTimeFormat('en-CA', {
-      timeZone: DEVICE_TIMEZONE,
+      timeZone,
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
