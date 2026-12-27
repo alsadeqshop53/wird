@@ -476,7 +476,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
             exit={{ opacity: 0, scale: 0.6 }}
             transition={spring}
             whileTap={{ scale: 0.9 }}
-            className="fixed bottom-[74px] left-4 z-[44] inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#124E39] text-white shadow-2xl lg:hidden dark:bg-[#D4AF37] dark:text-[#15241F]"
+            className="fixed bottom-6 left-4 z-[44] inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#124E39] text-white shadow-2xl lg:hidden dark:bg-[#D4AF37] dark:text-[#15241F]"
           >
             <motion.span
               aria-hidden="true"

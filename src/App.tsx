@@ -4224,35 +4224,8 @@ export default function App() {
         />
       )}
 
-      {/* Mobile Bottom 6-Tab Navigation Bar (< 7% viewport height) */}
-      <nav
-        aria-label="شريط التنقل السفلي"
-        className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-[#E6DEC8]/90 bg-[#FAF7F0]/95 backdrop-blur-md lg:hidden dark:border-[#E2C675]/15 dark:bg-[#081311]/95"
-      >
-        <div className="mx-auto grid h-[58px] max-w-lg grid-cols-6 items-center px-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                data-testid={`mobile-nav-tab-${item.id}`}
-                aria-current={active ? 'page' : undefined}
-                onClick={() => setActiveTab(item.id)}
-                className={`relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold active:scale-95 ${
-                  active
-                    ? 'bg-[#124E39]/10 text-[#124E39] dark:bg-[#E5C66F]/12 dark:text-[#E9CE78]'
-                    : 'text-[#586A63] dark:text-[#98ACA5]'
-                }`}
-              >
-                <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-                <span className="whitespace-nowrap">{item.shortLabel}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
+      {/* شريط التنقل السفلي حُذف (المرحلة 4): القائمة الجانبية الخارقة أصبحت
+          الملاحة الموحدة — زر عائم + همبرغر + سحب الحافة، ودائمة على الديسكتوب */}
     </div>
   );
 }
