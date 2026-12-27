@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useDragControls, useReducedMotion } from 'framer-motion';
 import {
   Archive,
   BookMarked,
@@ -9,6 +9,7 @@ import {
   GraduationCap,
   HeartHandshake,
   LayoutGrid,
+  Moon,
   Pin,
   PinOff,
   Radio,
@@ -20,19 +21,23 @@ import {
   SIDEBAR_CHAPTERS,
   allSidebarPages,
   formatHijriTodayAr,
+  SIDEBAR_TAB_TARGETS,
   type SidebarChapterNode,
   type SidebarIconId,
   type SidebarPageNode,
+  type SidebarTarget,
 } from '../data/sidebarRegistry';
 import {
   SIDEBAR_STATE_KEY,
   parseSidebarPersistedState,
   rankSidebarChapters,
   recordSidebarUsage,
+  setPinnedPageOrder,
   toggleSidebarPin,
   type SidebarPersistedState,
 } from '../utils/sidebarStateLogic';
 import { resolveSeasonIdentity } from '../utils/seasonalIdentity';
+import { pulseHaptic } from '../utils/haptics';
 
 const CHAPTER_ICON_MAP: Record<
   SidebarIconId,
@@ -46,6 +51,7 @@ const CHAPTER_ICON_MAP: Record<
   compass: Compass,
   archive: Archive,
   gift: Gift,
+  moon: Moon,
 };
 
 interface SidebarShellProps {
@@ -54,6 +60,7 @@ interface SidebarShellProps {
   onClose: () => void;
   onNavigate: (pageId: string) => void;
   onNavigateDetail: (detailId: string) => void;
+  onNavigateDetailTarget?: (target: SidebarTarget) => void;
   activeTab: AppTab;
 }
 
@@ -69,6 +76,33 @@ function loadPersistedSidebarState(): SidebarPersistedState {
   } catch {
     return { pinnedPageIds: [], usageCounts: {} };
   }
+}
+
+/** مفتاح حفظ الفصل المنفتح — السلم يتذكر أين كنت آخر مرة */
+const EXPANDED_CHAPTER_KEY = 'wird_sidebar_expanded_chapter_v1';
+
+/** يحول أي هدف سلم إلى تبويبه الأم — لفتح الفصل المناسب تلقائيًا */
+function targetParentTab(target: SidebarTarget): AppTab | null {
+  if ((SIDEBAR_TAB_TARGETS as readonly string[]).includes(target)) {
+    return target as AppTab;
+  }
+  if (target.startsWith('today')) return 'today';
+  if (target.startsWith('tools') || target.startsWith('record')) return 'record';
+  if (target.startsWith('knowledge')) return 'knowledge';
+  if (target.startsWith('library')) return 'library';
+  if (target.startsWith('duas')) return 'duas';
+  if (target.startsWith('ramadan')) return 'ramadan';
+  return null;
+}
+
+function loadPersistedExpandedChapter(): string | null {
+  try {
+    const raw = window.localStorage.getItem(EXPANDED_CHAPTER_KEY);
+    if (typeof raw === 'string' && raw.length > 0) return raw;
+  } catch {
+    // التخزين غير متاح — يُفتح الفصل الأول افتراضيًا
+  }
+  return null;
 }
 
 const NAVIGATION_CONTAINER_VARIANTS = {
@@ -89,8 +123,113 @@ interface NavigationContentProps {
   onToggleChapter: (chapterId: string) => void;
   onNavigatePage: (page: SidebarPageNode) => void;
   onNavigateDetail: (detailId: string) => void;
+  onNavigateDetailTarget?: (target: SidebarTarget) => void;
   onTogglePin: (pageId: string) => void;
+  onReorderPins: (orderedIds: string[]) => void;
 }
+
+/** شريط المثبّتات — ترتيب بالسحب والإفلات، خفيف بلا مكتبات ثقيلة */
+const PinnedStrip: React.FC<{
+  pinnedPages: SidebarPageNode[];
+  activeTab: AppTab;
+  onNavigatePage: (page: SidebarPageNode) => void;
+  onTogglePin: (pageId: string) => void;
+  onReorderPins: (orderedIds: string[]) => void;
+}> = ({ pinnedPages, activeTab, onNavigatePage, onTogglePin, onReorderPins }) => {
+  const [order, setOrder] = useState<SidebarPageNode[]>(pinnedPages);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const chipRefs = useRef<Map<string, HTMLElement>>(new Map());
+
+  useEffect(() => setOrder(pinnedPages), [pinnedPages]);
+
+  if (pinnedPages.length === 0) return null;
+
+  const beginDrag = (pageId: string, event: React.PointerEvent) => {
+    event.preventDefault();
+    (event.target as HTMLElement).setPointerCapture?.(event.pointerId);
+    setDraggingId(pageId);
+  };
+
+  const handleDragMove = (event: React.PointerEvent) => {
+    if (!draggingId) return;
+    const overEl = document.elementFromPoint(event.clientX, event.clientY);
+    if (!overEl) return;
+    const chipEl = overEl.closest('[data-pin-chip-id]');
+    const overId = chipEl?.getAttribute('data-pin-chip-id');
+    if (!overId || overId === draggingId) return;
+    setOrder((prev) => {
+      const from = prev.findIndex((p) => p.id === draggingId);
+      const to = prev.findIndex((p) => p.id === overId);
+      if (from < 0 || to < 0) return prev;
+      const next = [...prev];
+      next.splice(to, 0, next.splice(from, 1)[0]);
+      return next;
+    });
+  };
+
+  const endDrag = () => {
+    if (!draggingId) return;
+    setDraggingId(null);
+    onReorderPins(order.map((p) => p.id));
+  };
+
+  return (
+    <motion.div
+      variants={NAVIGATION_ITEM_VARIANTS}
+      className="mx-3 mb-2 rounded-2xl border border-[#C9A033]/25 bg-[#D4AF37]/[0.07] p-2.5 dark:border-[#D4AF37]/25 dark:bg-[#D4AF37]/[0.08]"
+      data-testid="sidebar-pinned-strip"
+    >
+      <p className="mb-1.5 flex items-center gap-1.5 px-1 text-[10px] font-bold text-[#9A7418] dark:text-[#E5C66F]">
+        <Pin className="h-3 w-3" aria-hidden="true" />
+        المثبّتة عندك — اسحب لترتيبها
+      </p>
+      <div className="flex flex-wrap gap-1.5">
+        {order.map((page) => {
+          const pageActive =
+            (SIDEBAR_TAB_TARGETS as readonly string[]).includes(page.target) &&
+            page.target === activeTab;
+          return (
+            <div
+              key={page.id}
+              ref={(el) => {
+                if (el) chipRefs.current.set(page.id, el);
+                else chipRefs.current.delete(page.id);
+              }}
+              data-pin-chip-id={page.id}
+              onPointerDown={(e) => beginDrag(page.id, e)}
+              onPointerMove={handleDragMove}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-[10.5px] font-semibold select-none ${
+                draggingId === page.id
+                  ? 'border-[#C9A033] bg-[#D4AF37]/20 shadow-md'
+                  : 'border-[#C9A033]/30 bg-white/70 dark:bg-[#15241F]/70'
+              } ${pageActive ? 'text-[#124E39] dark:text-[#E9CE78]' : 'text-[#586A63] dark:text-[#98ACA5]'}`}
+              style={{ touchAction: 'none' }}
+            >
+              <button
+                type="button"
+                onClick={() => onNavigatePage(page)}
+                aria-label={`انتقل إلى ${page.titleAr}`}
+                className="max-w-[140px] truncate"
+              >
+                {page.titleAr}
+              </button>
+              <button
+                type="button"
+                onClick={() => onTogglePin(page.id)}
+                aria-label={`إلغاء تثبيت ${page.titleAr}`}
+                className="text-[#9A7418]/70 transition hover:text-[#9A7418] dark:text-[#E5C66F]/70 dark:hover:text-[#E5C66F]"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </motion.div>
+  );
+};
 
 const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
   activeTab,
@@ -100,7 +239,9 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
   onToggleChapter,
   onNavigatePage,
   onNavigateDetail,
+  onNavigateDetailTarget,
   onTogglePin,
+  onReorderPins,
 }) => {
   const season = useMemo(() => resolveSeasonIdentity(), []);
   const hijriDate = useMemo(() => formatHijriTodayAr(), []);
@@ -110,6 +251,13 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
     for (const chapter of SIDEBAR_CHAPTERS) map.set(chapter.id, chapter);
     return map;
   }, []);
+
+  const pinnedPages = useMemo(() => {
+    const all = allSidebarPages();
+    return state.pinnedPageIds
+      .map((id) => all.find((p) => p.id === id))
+      .filter((p): p is SidebarPageNode => Boolean(p));
+  }, [state.pinnedPageIds]);
 
   return (
     <motion.nav
@@ -147,16 +295,28 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
         </p>
       </motion.div>
 
-      {/* Chapters → Pages → Details */}
+      {/* شريط المثبّتات بالسحب والإفلات */}
+      {pinnedPages.length > 0 && (
+        <PinnedStrip
+          pinnedPages={pinnedPages}
+          activeTab={activeTab}
+          onNavigatePage={onNavigatePage}
+          onTogglePin={onTogglePin}
+          onReorderPins={onReorderPins}
+        />
+      )}
+
+      {/* السلّم: الفصل ← المنسدل ← كل صنف صفحة مستقلة */}
       <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
         {rankedChapterIds.map((chapterId) => {
           const chapter = chaptersById.get(chapterId);
           if (!chapter) return null;
           const Icon = CHAPTER_ICON_MAP[chapter.icon];
           const expanded = expandedChapterId === chapter.id;
-          const chapterActive = chapter.pages.some(
-            (page) => page.target === activeTab
-          );
+          const chapterActive = chapter.pages.some((page) => {
+            const parentTab = targetParentTab(page.target);
+            return parentTab === activeTab;
+          });
           return (
             <motion.div
               key={chapter.id}
@@ -213,8 +373,8 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
                         const pinned =
                           state.pinnedPageIds.includes(page.id) ?? false;
                         const pageActive =
-                          page.target === activeTab &&
-                          ['today', 'quran', 'library', 'duas', 'knowledge', 'record'].includes(
+                          targetParentTab(page.target) === activeTab &&
+                          (SIDEBAR_TAB_TARGETS as readonly string[]).includes(
                             page.target
                           );
                         return (
@@ -276,7 +436,13 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
                                     <button
                                       type="button"
                                       data-testid={`sidebar-detail-${detail.id}`}
-                                      onClick={() => onNavigateDetail(detail.id)}
+                                      onClick={() => {
+                                        if (detail.target && onNavigateDetailTarget) {
+                                          onNavigateDetailTarget(detail.target);
+                                        } else {
+                                          onNavigateDetail(detail.id);
+                                        }
+                                      }}
                                       aria-label={`فتح صفحة ${detail.titleAr}`}
                                       className="flex w-full items-start gap-1.5 rounded-md px-1.5 py-1 text-right transition hover:bg-[#124E39]/8 dark:hover:bg-[#E5C66F]/10"
                                     >
@@ -322,15 +488,21 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
   onClose,
   onNavigate,
   onNavigateDetail,
+  onNavigateDetailTarget,
   activeTab,
 }) => {
   const [state, setState] = useState<SidebarPersistedState>(
     loadPersistedSidebarState
   );
   const [expandedChapterId, setExpandedChapterId] = useState<string | null>(
-    SIDEBAR_CHAPTERS[0]?.id ?? null
+    () => {
+      const saved = loadPersistedExpandedChapter();
+      if (saved && SIDEBAR_CHAPTERS.some((c) => c.id === saved)) return saved;
+      return SIDEBAR_CHAPTERS[0]?.id ?? null;
+    }
   );
   const reducedMotion = useReducedMotion();
+  const dragControls = useDragControls();
 
   useEffect(() => {
     try {
@@ -342,6 +514,42 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
       // التخزين غير متاح — القائمة تعمل دون حفظ التفضيلات
     }
   }, [state]);
+
+  // السلّم يفتح تلقائيًا على الفصل الذي فيه موضعك الحالي (٦أ)
+  useEffect(() => {
+    const match = SIDEBAR_CHAPTERS.find((chapter) =>
+      chapter.pages.some((page) => targetParentTab(page.target) === activeTab)
+    );
+    if (match && match.id !== expandedChapterId) {
+      setExpandedChapterId(match.id);
+      try {
+        window.localStorage.setItem(EXPANDED_CHAPTER_KEY, match.id);
+      } catch {
+        // تجاهل آمن
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab]);
+
+  const handleToggleChapter = useCallback((chapterId: string) => {
+    pulseHaptic(true);
+    setExpandedChapterId((prev) => {
+      // أكورديون: فتح فصل يطوي غيره — إلا إغلاق الفصل المفتوح بالضغط عليه
+      const next = prev === chapterId ? null : chapterId;
+      if (next) {
+        try {
+          window.localStorage.setItem(EXPANDED_CHAPTER_KEY, next);
+        } catch {
+          // تجاهل آمن
+        }
+      }
+      return next;
+    });
+  }, []);
+
+  const handleReorderPins = useCallback((orderedIds: string[]) => {
+    setState((prev) => setPinnedPageOrder(prev, orderedIds, VALID_PAGE_IDS));
+  }, []);
 
   // Escape يغلق القائمة المفتوحة
   useEffect(() => {
@@ -403,12 +611,9 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
     [state]
   );
 
-  const handleToggleChapter = useCallback((chapterId: string) => {
-    setExpandedChapterId((prev) => (prev === chapterId ? null : chapterId));
-  }, []);
-
   const handleNavigatePage = useCallback(
     (page: SidebarPageNode) => {
+      pulseHaptic(true);
       setState((prev) => recordSidebarUsage(prev, page.id, VALID_PAGE_IDS));
       onNavigate(page.id);
       onClose();
@@ -424,13 +629,23 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
     [onNavigateDetail, onClose]
   );
 
+  const handleNavigateDetailTarget = useCallback(
+    (target: SidebarTarget) => {
+      onNavigateDetailTarget?.(target);
+      onClose();
+    },
+    [onNavigateDetailTarget, onClose]
+  );
+
   const handleTogglePin = useCallback((pageId: string) => {
+    pulseHaptic(true, 12);
     setState((prev) => toggleSidebarPin(prev, pageId, VALID_PAGE_IDS));
   }, []);
 
+  // زنبرك خفيف سريع — الإغلاق بلمحة لا بثقل
   const spring = reducedMotion
     ? { duration: 0 }
-    : { type: 'spring' as const, stiffness: 420, damping: 40 };
+    : { type: 'spring' as const, stiffness: 480, damping: 42 };
 
   return (
     <>
@@ -460,7 +675,9 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
           onToggleChapter={handleToggleChapter}
           onNavigatePage={handleNavigatePage}
           onNavigateDetail={handleNavigateDetail}
+          onNavigateDetailTarget={handleNavigateDetailTarget}
           onTogglePin={handleTogglePin}
+          onReorderPins={handleReorderPins}
         />
       </aside>
 
@@ -495,16 +712,18 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
       <AnimatePresence>
         {open && (
           <>
+            {/* خلفية صلبة بلا ضبابية: الضبابية تُعاد تركيبها كل إطار أثناء السحب
+                وكانت السبب الأول لثقل السحب على الهاتف */}
             <motion.div
               key="sidebar-backdrop"
               data-testid="sidebar-backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
+              transition={{ duration: 0.18 }}
               onClick={onClose}
               aria-hidden="true"
-              className="fixed inset-0 z-[54] bg-black/45 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[54] bg-black/55 lg:hidden"
             />
             <motion.aside
               key="sidebar-drawer"
@@ -514,17 +733,36 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
               exit={{ x: '100%' }}
               transition={spring}
               drag={reducedMotion ? false : 'x'}
+              dragListener={false}
+              dragControls={dragControls}
+              dragDirectionLock
+              dragMomentum={false}
               dragConstraints={{ left: 0, right: 380 }}
-              dragElastic={{ left: 0, right: 0.2 }}
+              dragElastic={{ left: 0, right: 0.06 }}
               onDragEnd={(_event, info) => {
-                if (info.offset.x > 90) onClose();
+                // إغلاق بمسافة قصيرة أو بسرعة يد واضحة — إحساس فوري لا متثاقل
+                if (info.offset.x > 72 || info.velocity.x > 480) onClose();
               }}
+              style={{ willChange: 'transform' }}
               role="dialog"
               aria-modal="true"
               aria-label="القائمة الجانبية الشاملة لوِرد"
               className="sanctuary-bg fixed inset-y-0 right-0 z-[55] flex w-[86vw] max-w-[380px] flex-col border-l border-[#E6DEC8]/90 shadow-2xl lg:hidden dark:border-[#E2C675]/15"
             >
-              <div className="flex items-center justify-between px-4 pb-1 pt-4">
+              {/* مقبض السحب — من هنا يسحب الدرج بإحساس خفيف بلا تنافس مع تمرير القائمة */}
+              <div
+                data-testid="sidebar-drag-handle"
+                aria-hidden="true"
+                onPointerDown={(event) => {
+                  if (!reducedMotion) dragControls.start(event);
+                }}
+                className="flex shrink-0 items-center justify-center pt-2.5"
+                style={{ touchAction: 'none' }}
+              >
+                <span className="h-1.5 w-14 rounded-full bg-[#124E39]/20 dark:bg-[#E5C66F]/25" />
+              </div>
+
+              <div className="flex items-center justify-between px-4 pb-1 pt-2">
                 <div>
                   <p className="text-[15px] font-bold text-[#124E39] dark:text-[#E9CE78]">
                     فصول وِرد
@@ -550,7 +788,9 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
                 onToggleChapter={handleToggleChapter}
                 onNavigatePage={handleNavigatePage}
                 onNavigateDetail={handleNavigateDetail}
+                onNavigateDetailTarget={handleNavigateDetailTarget}
                 onTogglePin={handleTogglePin}
+                onReorderPins={handleReorderPins}
               />
             </motion.aside>
           </>

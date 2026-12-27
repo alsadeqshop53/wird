@@ -89,6 +89,7 @@ import {
 import { PWAInstallButton } from './PWAInstallButton';
 import { ShareAppButton } from './ShareAppButton';
 import { SectionSanctuaryHero } from './SectionSanctuaryHero';
+import { SalawatNotifySettingsCard } from './SalawatNotifySettingsCard';
 
 interface RecordAndSettingsViewProps {
   todayCairo: string;
@@ -148,6 +149,8 @@ interface RecordAndSettingsViewProps {
   onExportReadableJournal?: () => void;
   onTriggerAutoDhikrNow?: () => void;
   onOpenQuranRadio?: () => void;
+  /** سلم الصفحات المستقلة: 'tools' صفحة الأذكار والمحاسبة، 'record' صفحة السجل والإعدادات */
+  forcedPane?: 'tools' | 'record';
 }
 
 const MULTIPLIER_OPTIONS = [1.0, 1.2, 1.5];
@@ -218,8 +221,11 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
   onExportReadableJournal,
   onTriggerAutoDhikrNow,
   onOpenQuranRadio,
+  /** سلم الصفحات المستقلة: عندما يُمرَّر يصبح العرض صفحة واحدة بلا تبويب */
+  forcedPane,
 }) => {
   const [subTab, setSubTab] = useState<'tools' | 'record'>('tools');
+  const effectivePane = forcedPane ?? subTab;
   const [heatmapRange, setHeatmapRange] = useState<30 | 90>(30);
   const [selectedDay, setSelectedDay] = useState<HeatmapDay | null>(
     heatmapDays[heatmapDays.length - 1] ?? null
@@ -258,20 +264,20 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
 
   useEffect(() => {
     if (heartJump && heartJump.nonce > 0) {
-      setSubTab('tools');
+      if (!forcedPane) setSubTab('tools');
       window.setTimeout(() => {
         document
           .getElementById('heart-pharmacy-section')
           ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
     }
-  }, [heartJump]);
+  }, [heartJump, forcedPane]);
 
   useEffect(() => {
     if (toolsJump && toolsJump.nonce > 0) {
-      setSubTab('tools');
+      if (!forcedPane) setSubTab('tools');
     }
-  }, [toolsJump]);
+  }, [toolsJump, forcedPane]);
 
   const activeLoggedDays = useMemo(
     () =>
@@ -424,6 +430,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
   return (
     <div className="animate-view-enter space-y-3.5 sm:space-y-4">
       {/* Compact Muslim Tools, Record & Settings Sanctuary Hero */}
+      {/* في الصفحات المستقلة (forcedPane) يختفي التبويب وزر التبديل — صفحة واحدة بلا دور */}
       <SectionSanctuaryHero
         testId="record-sanctuary-hero"
         eyebrow="زاد المسلم · الأدوات والسجل والإعدّادات"
@@ -441,39 +448,44 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
           caption: 'آخر ٣٠ يومًا',
           subcaption: `أطول سلسلة ${formatArabicNumber(lifetimeTotals.longest_streak)} يوم`,
         }}
-        primaryAction={{
-          label: subTab === 'tools' ? 'الإعدّادات والخطوط' : 'الأدوات والمحاسبة',
-          icon:
-            subTab === 'tools' ? (
-              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Compass className="h-4 w-4" aria-hidden="true" />
-            ),
-          onClick: () => setSubTab((cur) => (cur === 'tools' ? 'record' : 'tools')),
-        }}
-        tabsAriaLabel="زاد المسلم والسجل والإعدّادات"
-        tabGridClassName="grid-cols-2"
-        activeTabId={subTab}
-        onSelectTab={(id) => setSubTab(id as 'tools' | 'record')}
-        tabs={[
-          {
-            id: 'tools',
-            label: 'الأدوات والمحاسبة والبطاقات',
-            shortLabel: 'الأدوات والمحاسبة',
-            testId: 'more-tab-tools',
-            icon: <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />,
-          },
-          {
-            id: 'record',
-            label: 'السجل والإعدّادات والخطوط',
-            shortLabel: 'السجل والإعدّادات',
-            testId: 'more-tab-record',
-            icon: <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />,
-          },
-        ]}
+        {...(forcedPane
+          ? {}
+          : {
+              primaryAction: {
+                label: subTab === 'tools' ? 'الإعدّادات والخطوط' : 'الأدوات والمحاسبة',
+                icon:
+                  subTab === 'tools' ? (
+                    <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Compass className="h-4 w-4" aria-hidden="true" />
+                  ),
+                onClick: () =>
+                  setSubTab((cur) => (cur === 'tools' ? 'record' : 'tools')),
+              },
+              tabsAriaLabel: 'زاد المسلم والسجل والإعدّادات',
+              tabGridClassName: 'grid-cols-2',
+              activeTabId: subTab,
+              onSelectTab: (id: string) => setSubTab(id as 'tools' | 'record'),
+              tabs: [
+                {
+                  id: 'tools',
+                  label: 'الأدوات والمحاسبة والبطاقات',
+                  shortLabel: 'الأدوات والمحاسبة',
+                  testId: 'more-tab-tools',
+                  icon: <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />,
+                },
+                {
+                  id: 'record',
+                  label: 'السجل والإعدّادات والخطوط',
+                  shortLabel: 'السجل والإعدّادات',
+                  testId: 'more-tab-record',
+                  icon: <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />,
+                },
+              ],
+            })}
       />
 
-      {subTab === 'tools' && (
+      {effectivePane === 'tools' && (
         <MuslimToolsView
           todayCairo={todayCairo}
           fridaySunnahDone={fridaySunnahDone}
@@ -517,7 +529,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
         />
       )}
 
-      {subTab === 'record' && (
+      {effectivePane === 'record' && (
     <div className="animate-panel-enter grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
       {/* Right Column (RTL first): Harvest Report, Record, Heatmap, Offline Pack, Backup & Aqeedah */}
       <div className="space-y-4 sm:space-y-5 lg:col-span-7">
@@ -2158,6 +2170,9 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                 </p>
               )}
             </div>
+
+            {/* رسائل الصلاة على النبي ﷺ — إعدادات مستقلة تعمل حتى بعد إغلاق البرنامج */}
+            <SalawatNotifySettingsCard />
 
             {/* PWA Install & Share Footer */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5DEC9]/70 pt-4 dark:border-white/10">

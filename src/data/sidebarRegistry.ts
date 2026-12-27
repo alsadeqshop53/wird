@@ -1,9 +1,10 @@
 /**
- * خريطة المعلومات لمشروع القائمة الجانبية الخارقة (المرحلة 1).
- * الفصول ← الصفحات ← التفاصيل: كل صفحة هدف حقيقي موجود بالفعل في التطبيق
- * (لا روابط وهمية إطلاقًا)، وكل «تفصيل» يجري تفكيكه إلى صفحة مستقلة في
- * المرحلة 3 وفق خطة التفكيت التدريجي.
+ * خريطة المعلومات لمشروع القائمة الجانبية الخارقة — نموذج «السلم» الكامل.
+ * الفصل ← قائمة منسدلة ← كل صنف فيها صفحة مستقلة بذاتها (صفحة = شيء واحد).
+ * كل هدف حقيقي موجود فعلاً في التطبيق — لا روابط وهمية إطلاقًا.
  */
+
+import { DEVICE_TIMEZONE } from '../utils/deviceTimezone';
 
 export type SidebarTarget =
   | 'today'
@@ -12,19 +13,65 @@ export type SidebarTarget =
   | 'duas'
   | 'knowledge'
   | 'record'
+  | 'ramadan'
   | 'radio'
   | 'khushu'
   | 'search'
   | 'quick-access'
+  // صفحات وِرد اليوم المستقلة
   | 'today-essentials'
   | 'today-worship'
+  | 'today-flow'
+  // صفحات زاد المسلم المستقلة
+  | 'record-tools'
+  | 'record-log'
+  // أقسام زاد العلم كصفحات مستقلة
+  | 'knowledge-lessons'
+  | 'knowledge-encyclopedia'
+  | 'knowledge-encyclopedia-mistakes'
+  | 'knowledge-encyclopedia-distinctions'
+  | 'knowledge-encyclopedia-virtues'
+  | 'knowledge-encyclopedia-major-sins'
+  | 'knowledge-encyclopedia-mirath'
+  | 'knowledge-seerah'
+  | 'knowledge-seerah-timeline'
+  | 'knowledge-seerah-sunnahs'
+  | 'knowledge-seerah-cards'
+  | 'knowledge-nawawi'
+  | 'knowledge-gems'
+  | 'knowledge-adab'
+  | 'knowledge-stories'
+  | 'knowledge-worship'
+  | 'knowledge-qa'
+  | 'knowledge-quiz'
+  // أقسام المكتبة كصفحات مستقلة
+  | 'library-adhkar'
+  | 'library-situations'
+  | 'library-tasbih'
+  | 'library-ruqyah'
+  | 'library-names'
+  // أقسام الأدعية والمفكرة كصفحات مستقلة
+  | 'duas-istighfar'
+  | 'duas-tasbih'
+  | 'duas-duas'
+  | 'duas-times'
+  | 'duas-beloved'
+  | 'duas-journal'
+  // صفحات قسم رمضان المستقلة
+  | 'ramadan-day'
+  | 'ramadan-khatmah'
+  | 'ramadan-tarawih'
+  | 'ramadan-duas'
+  | 'ramadan-qadr'
+  | 'ramadan-fitr'
+  | 'ramadan-mizan'
+  // وثبات عميقة داخل صفحة الأذكار والمحاسبة (روابط تفصيلية)
   | 'tools-heart-daily'
   | 'tools-friday'
   | 'tools-manasik'
   | 'tools-repentance'
   | 'tools-finance-qibla'
-  | 'tools-cards-studio'
-  | 'tools-log-settings';
+  | 'tools-cards-studio';
 
 export const SIDEBAR_TAB_TARGETS: readonly SidebarTarget[] = [
   'today',
@@ -33,6 +80,7 @@ export const SIDEBAR_TAB_TARGETS: readonly SidebarTarget[] = [
   'duas',
   'knowledge',
   'record',
+  'ramadan',
 ];
 
 export const SIDEBAR_OVERLAY_TARGETS: readonly SidebarTarget[] = [
@@ -42,17 +90,55 @@ export const SIDEBAR_OVERLAY_TARGETS: readonly SidebarTarget[] = [
   'quick-access',
 ];
 
-/** أهداف إجراء حي: تفتح وضعًا أو قسمًا محددًا داخل العرض */
+/** أهداف صفحات مستقلة داخل التبويبات (سلّم الصفحات) */
 export const SIDEBAR_ACTION_TARGETS: readonly SidebarTarget[] = [
   'today-essentials',
   'today-worship',
+  'today-flow',
+  'record-tools',
+  'record-log',
+  'knowledge-lessons',
+  'knowledge-encyclopedia',
+  'knowledge-encyclopedia-mistakes',
+  'knowledge-encyclopedia-distinctions',
+  'knowledge-encyclopedia-virtues',
+  'knowledge-encyclopedia-major-sins',
+  'knowledge-encyclopedia-mirath',
+  'knowledge-seerah',
+  'knowledge-seerah-timeline',
+  'knowledge-seerah-sunnahs',
+  'knowledge-seerah-cards',
+  'knowledge-nawawi',
+  'knowledge-gems',
+  'knowledge-adab',
+  'knowledge-stories',
+  'knowledge-worship',
+  'knowledge-qa',
+  'knowledge-quiz',
+  'library-adhkar',
+  'library-situations',
+  'library-tasbih',
+  'library-ruqyah',
+  'library-names',
+  'duas-istighfar',
+  'duas-tasbih',
+  'duas-duas',
+  'duas-times',
+  'duas-beloved',
+  'duas-journal',
+  'ramadan-day',
+  'ramadan-khatmah',
+  'ramadan-tarawih',
+  'ramadan-duas',
+  'ramadan-qadr',
+  'ramadan-fitr',
+  'ramadan-mizan',
   'tools-heart-daily',
   'tools-friday',
   'tools-manasik',
   'tools-repentance',
   'tools-finance-qibla',
   'tools-cards-studio',
-  'tools-log-settings',
 ];
 
 const ALL_SIDEBAR_TARGETS = new Set<string>([
@@ -73,12 +159,15 @@ export type SidebarIconId =
   | 'graduation'
   | 'compass'
   | 'archive'
-  | 'gift';
+  | 'gift'
+  | 'moon';
 
 export interface SidebarDetailNode {
   id: string;
   titleAr: string;
   subtitleAr: string;
+  /** إن وُجد: الرابط التفصيلي يفتح صفحة مستقلة بذاتها مباشرة */
+  target?: SidebarTarget;
 }
 
 export interface SidebarPageNode {
@@ -86,9 +175,9 @@ export interface SidebarPageNode {
   titleAr: string;
   subtitleAr: string;
   target: SidebarTarget;
-  /** شارة حية صغيرة (يومي / بث حي / بلا إنترنت) */
+  /** شارة حية صغيرة (يومي / بث حي / بلا إنترنت / موسم) */
   badgeAr?: string;
-  /** المستوى الثالث — يجري تفكيكه إلى صفحات مستقلة في المرحلة 3 */
+  /** روابط عميقة اختيارية داخل الصفحة المستقلة نفسها */
   details: readonly SidebarDetailNode[];
 }
 
@@ -109,8 +198,8 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
     pages: [
       {
         id: 'daily-wird',
-        titleAr: 'وِرد اليوم',
-        subtitleAr: 'طقسك اليوم كاملًا في شاشة واحدة تتجدد كل فجر',
+        titleAr: 'وِرد اليوم — البوابة',
+        subtitleAr: 'خريطة يومك وتقدمك في شاشة واحدة',
         target: 'today',
         badgeAr: 'يومي',
         details: [
@@ -129,23 +218,35 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
             titleAr: 'الذكر التلقائي المُهمَس',
             subtitleAr: 'يظهر في وقته دون أن تطلبه',
           },
-          {
-            id: 'today-essentials-mode',
-            titleAr: 'الأساسيات الهادئة',
-            subtitleAr: 'وضع تركيز مختصر: صلواتك وتهليلك وتحصينك',
-          },
-          {
-            id: 'today-worship-mode',
-            titleAr: 'العادات والخلوة',
-            subtitleAr: 'مساحة النية والعادات الخاصة والصلاة على النبي',
-          },
         ],
+      },
+      {
+        id: 'today-essentials-page',
+        titleAr: 'الأساسيات الهادئة',
+        subtitleAr: 'صلواتك وتهليلك وتحصينك — صفحة تركيز صافية',
+        target: 'today-essentials',
+        badgeAr: 'يومي',
+        details: [],
+      },
+      {
+        id: 'today-worship-page',
+        titleAr: 'العادات والخلوة',
+        subtitleAr: 'النية والعادات الخاصة والصلاة على النبي',
+        target: 'today-worship',
+        details: [],
+      },
+      {
+        id: 'today-flow-page',
+        titleAr: 'سير اليوم الكامل',
+        subtitleAr: 'إيقاع اليوم من الفجر إلى إغلاق النوم',
+        target: 'today-flow',
+        details: [],
       },
       {
         id: 'prayer-companion',
         titleAr: 'مواقيت الصلاة والتسبيح',
         subtitleAr: 'سجّل صلواتك وسبّح بعد كل صلاة',
-        target: 'record',
+        target: 'record-tools',
         badgeAr: 'يومي',
         details: [
           {
@@ -234,14 +335,22 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
   {
     id: 'adhkar-duas',
     titleAr: 'الأذكار والأدعية',
-    subtitleAr: 'جُمل مختارة موثقة لكل وقت وحاجة',
+    subtitleAr: 'جُمل مختارة موثقة لكل وقت وحاجة — كل قسم صفحته',
     icon: 'heart',
     pages: [
       {
-        id: 'adhkar-library',
+        id: 'adhkar-library-portal',
+        titleAr: 'بوابة الأذكار والمكتبة',
+        subtitleAr: 'مدخل المكتبة كاملة بأرقامها الحية',
+        target: 'library',
+        details: [],
+      },
+      {
+        id: 'library-adhkar-page',
         titleAr: 'الأذكار الموسمية',
         subtitleAr: 'الصباح، المساء، النوم، والمنتظرات',
-        target: 'library',
+        target: 'library-adhkar',
+        badgeAr: 'يومي',
         details: [
           {
             id: 'adhkar-morning',
@@ -261,10 +370,45 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
         ],
       },
       {
-        id: 'duas-collection',
+        id: 'library-situations-page',
+        titleAr: 'أذكار المواقف والحالات',
+        subtitleAr: 'ذكر لكل موقف يمر بك في يومك',
+        target: 'library-situations',
+        details: [],
+      },
+      {
+        id: 'library-tasbih-page',
+        titleAr: 'السبحة الحرة',
+        subtitleAr: 'تسبيح بلا حدود بأصوات وأهداف لطيفة',
+        target: 'library-tasbih',
+        details: [],
+      },
+      {
+        id: 'library-ruqyah-page',
+        titleAr: 'الرقية الشرعية',
+        subtitleAr: 'أبواب الرقية كاملة مع التلاوة والتكرار',
+        target: 'library-ruqyah',
+        details: [],
+      },
+      {
+        id: 'library-names-page',
+        titleAr: 'أسماء الله الحسنى',
+        subtitleAr: 'التسعة والتسعون بمعانيها الميسّرة',
+        target: 'library-names',
+        details: [],
+      },
+      {
+        id: 'duas-collection-portal',
+        titleAr: 'بوابة الأدعية والمفكرة',
+        subtitleAr: 'جوامع الدعاء ومفكرتك الخاصة',
+        target: 'duas',
+        details: [],
+      },
+      {
+        id: 'duas-duas-page',
         titleAr: 'جوامع الدعاء',
         subtitleAr: 'دعاء لكل حاجة قلبك، بمصادر موثقة',
-        target: 'duas',
+        target: 'duas-duas',
         details: [
           {
             id: 'duas-share',
@@ -273,18 +417,46 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
           },
         ],
       },
+      {
+        id: 'duas-istighfar-page',
+        titleAr: 'الاستغفار المُقسّم',
+        subtitleAr: 'أوراق الاستغفار مقسومة على اليوم',
+        target: 'duas-istighfar',
+        details: [],
+      },
+      {
+        id: 'duas-times-page',
+        titleAr: 'أدعية الأوقات',
+        subtitleAr: 'دعاء كل وقت من نهارك وليلك',
+        target: 'duas-times',
+        details: [],
+      },
+      {
+        id: 'duas-beloved-page',
+        titleAr: 'أدعية الأحباب',
+        subtitleAr: 'دعاء لأهلك وأصحابك وذويك',
+        target: 'duas-beloved',
+        details: [],
+      },
+      {
+        id: 'duas-journal-page',
+        titleAr: 'مفكرة الدعاء',
+        subtitleAr: 'اكتب ما سألته ربك وتابعه',
+        target: 'duas-journal',
+        details: [],
+      },
     ],
   },
   {
     id: 'knowledge-zad',
     titleAr: 'زاد العلم',
-    subtitleAr: 'افهم ما تقول، وتعبد بعلمٍ وبيان',
+    subtitleAr: 'افهم ما تقول، وتعبد بعلمٍ وبيان — كل قسم صفحته',
     icon: 'graduation',
     pages: [
       {
         id: 'knowledge-hub',
-        titleAr: 'معارف الأذكار والقرآن',
-        subtitleAr: 'معاني وفضائل وأحكام مختصرة ميسّرة',
+        titleAr: 'بوابة زاد العلم',
+        subtitleAr: 'مدخل الأقسام العشرة بأرقامها الحية',
         target: 'knowledge',
         details: [
           {
@@ -294,19 +466,212 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
           },
         ],
       },
+      {
+        id: 'knowledge-lessons-page',
+        titleAr: 'الدروس المتدرجة',
+        subtitleAr: 'مسارات علمية من العقيدة إلى المعاملات',
+        target: 'knowledge-lessons',
+        details: [],
+      },
+      {
+        id: 'knowledge-encyclopedia-page',
+        titleAr: 'الموسوعة الشرعية',
+        subtitleAr: 'أخطاء وفروق وفضائل وكبائر ومواريث',
+        target: 'knowledge-encyclopedia',
+        details: [
+          {
+            id: 'knowledge-ency-mistakes',
+            titleAr: 'الأخطاء الشائعة',
+            subtitleAr: 'تصحيح ما يغلط فيه الناس',
+            target: 'knowledge-encyclopedia-mistakes',
+          },
+          {
+            id: 'knowledge-ency-distinctions',
+            titleAr: 'الفروق والميزان',
+            subtitleAr: 'تمييز المسائل المتشابهة',
+            target: 'knowledge-encyclopedia-distinctions',
+          },
+          {
+            id: 'knowledge-ency-virtues',
+            titleAr: 'الفضائل',
+            subtitleAr: 'أعمال تفوق وأجر أعظم',
+            target: 'knowledge-encyclopedia-virtues',
+          },
+          {
+            id: 'knowledge-ency-major-sins',
+            titleAr: 'الكبائر',
+            subtitleAr: 'تحذير موثق بأدلتها',
+            target: 'knowledge-encyclopedia-major-sins',
+          },
+          {
+            id: 'knowledge-ency-mirath',
+            titleAr: 'المواريث والنوازل',
+            subtitleAr: 'مُبسِّط الأنصبة والحاسبة',
+            target: 'knowledge-encyclopedia-mirath',
+          },
+        ],
+      },
+      {
+        id: 'knowledge-seerah-page',
+        titleAr: 'السيرة والسنة',
+        subtitleAr: 'خط زمني وسنن مهجورة وبطاقات مراجعة',
+        target: 'knowledge-seerah',
+        details: [
+          {
+            id: 'knowledge-seerah-timeline',
+            titleAr: 'الخط الزمني النبوي',
+            subtitleAr: 'رحلة السيرة من البعثة إلى الوداع',
+            target: 'knowledge-seerah-timeline',
+          },
+          {
+            id: 'knowledge-seerah-sunnahs',
+            titleAr: 'السنن المهجورة',
+            subtitleAr: '٣٠ سنة تُحيي سنتَ النبي ﷺ',
+            target: 'knowledge-seerah-sunnahs',
+          },
+          {
+            id: 'knowledge-seerah-cards',
+            titleAr: 'بطاقات المراجعة',
+            subtitleAr: '٢٨ بطاقة تثبيت للسيرة والسنة',
+            target: 'knowledge-seerah-cards',
+          },
+        ],
+      },
+      {
+        id: 'knowledge-nawawi-page',
+        titleAr: 'الأربعون النووية',
+        subtitleAr: '٤٢ حديثًا بشرح ميسّر وتتبع للحفظ',
+        target: 'knowledge-nawawi',
+        details: [],
+      },
+      {
+        id: 'knowledge-gems-page',
+        titleAr: 'الجواهر والقدسية',
+        subtitleAr: 'رياض الصالحين والقدسية والشمائل',
+        target: 'knowledge-gems',
+        details: [],
+      },
+      {
+        id: 'knowledge-adab-page',
+        titleAr: 'آداب المسلم',
+        subtitleAr: 'الطعام والنوم والجار والهاتف وغيرها',
+        target: 'knowledge-adab',
+        details: [],
+      },
+      {
+        id: 'knowledge-stories-page',
+        titleAr: 'قصص الأنبياء والصحابة',
+        subtitleAr: 'عبرة وهدى من حياة المرسلين والسابقين',
+        target: 'knowledge-stories',
+        details: [],
+      },
+      {
+        id: 'knowledge-worship-page',
+        titleAr: 'أدلة العبادات',
+        subtitleAr: '١٦ دليلًا فقهيًا عمليًا موثَّقًا',
+        target: 'knowledge-worship',
+        details: [],
+      },
+      {
+        id: 'knowledge-qa-page',
+        titleAr: 'سؤال وجواب',
+        subtitleAr: 'أسئلتك الحقيقية بإجابات موثقة',
+        target: 'knowledge-qa',
+        details: [],
+      },
+      {
+        id: 'knowledge-quiz-page',
+        titleAr: 'اختبار العلم',
+        subtitleAr: 'اختبر ما تعلمت وثبّت أثره',
+        target: 'knowledge-quiz',
+        details: [],
+      },
+    ],
+  },
+  {
+    id: 'ramadan-section',
+    titleAr: 'رمضان',
+    subtitleAr: 'كل ما يحتاجه يومك الرمضاني — بإتقان ولا نسيان',
+    icon: 'moon',
+    pages: [
+      {
+        id: 'ramadan-portal',
+        titleAr: 'بوابة رمضان',
+        subtitleAr: 'العدّاد وخريطة الشهر ووقت الإفطار',
+        target: 'ramadan',
+        badgeAr: 'موسم',
+        details: [],
+      },
+      {
+        id: 'ramadan-day-page',
+        titleAr: 'عُدّة اليوم الرمضاني',
+        subtitleAr: 'أعمال يومك من السحور إلى القيام بشِب حي',
+        target: 'ramadan-day',
+        badgeAr: 'يومي',
+        details: [],
+      },
+      {
+        id: 'ramadan-khatmah-page',
+        titleAr: 'الختمة الرمضانية',
+        subtitleAr: '٣٠ جزءًا بخطة مرنة وشهادة إتمام',
+        target: 'ramadan-khatmah',
+        details: [],
+      },
+      {
+        id: 'ramadan-tarawih-page',
+        titleAr: 'التراويح والقيام',
+        subtitleAr: 'عدّاد مرن للركعات والوتر والتسبيح',
+        target: 'ramadan-tarawih',
+        details: [],
+      },
+      {
+        id: 'ramadan-duas-page',
+        titleAr: 'أدعية ومستحبات رمضان',
+        subtitleAr: 'نصوص موثقة للمصادر بنسخ ومشاركة',
+        target: 'ramadan-duas',
+        details: [],
+      },
+      {
+        id: 'ramadan-qadr-page',
+        titleAr: 'ليلة القدر والعشر الأواخر',
+        subtitleAr: 'خطة الليالي الفردية ودعاء العفو',
+        target: 'ramadan-qadr',
+        details: [],
+      },
+      {
+        id: 'ramadan-fitr-page',
+        titleAr: 'زكاة الفطر والصدقات',
+        subtitleAr: 'حاسبة الصاع والقيمة بمذكرة الوقت',
+        target: 'ramadan-fitr',
+        details: [],
+      },
+      {
+        id: 'ramadan-mizan-page',
+        titleAr: 'ميزان الشهر',
+        subtitleAr: 'محاسبة أسبوعية هادئة بإحصاءات حية',
+        target: 'ramadan-mizan',
+        details: [],
+      },
     ],
   },
   {
     id: 'muslim-zad',
     titleAr: 'زاد المسلم',
-    subtitleAr: 'قلبك وموسمك ورحلتك ومالك وسجلّك — مفصولة بمكانها',
+    subtitleAr: 'أدواتك وسجلّك — كل نصف صفحته المستقلة',
     icon: 'gift',
     pages: [
       {
+        id: 'muslim-zad-portal',
+        titleAr: 'بوابة زاد المسلم',
+        subtitleAr: 'مدخل الأدوات والسجل بأرقامهما الحية',
+        target: 'record',
+        details: [],
+      },
+      {
         id: 'muslim-tools',
         titleAr: 'الأذكار والمحاسبة',
-        subtitleAr: 'أقسام الزاد: القلب والمواسم والمناسك والتوبة والزكاة',
-        target: 'tools-heart-daily',
+        subtitleAr: 'القلب والمواسم والمناسك والتوبة والزكاة',
+        target: 'record-tools',
         details: [
           {
             id: 'muslim-heart-daily',
@@ -349,7 +714,7 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
         id: 'muslim-log',
         titleAr: 'السجل والإعدّادات',
         subtitleAr: 'سجل الثبات وكل تفضيلاتك في مكان هادئ',
-        target: 'tools-log-settings',
+        target: 'record-log',
         details: [
           {
             id: 'muslim-record-log',
@@ -373,8 +738,8 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
     pages: [
       {
         id: 'quick-access',
-        titleAr: 'لوحة الوصول السريع',
-        subtitleAr: 'كل شيء في وِرد بضغطة واحدة',
+        titleAr: 'ديوان الوصول',
+        subtitleAr: 'خريطة السلم كلها بضغطة واحدة',
         target: 'quick-access',
         details: [],
       },
@@ -397,7 +762,7 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
         id: 'archive-backup',
         titleAr: 'السجل والنسخ الاحتياطي',
         subtitleAr: 'صدّر أوراقك واحملها إلى أي هاتف جديد',
-        target: 'record',
+        target: 'record-log',
         details: [
           {
             id: 'archive-export',
@@ -428,14 +793,14 @@ export function findSidebarPage(pageId: string): SidebarPageNode | null {
   return allSidebarPages().find((page) => page.id === pageId) ?? null;
 }
 
-/** التاريخ الهجري لليوم بتوقيت القاهرة — لرأس القائمة الحي */
+/** التاريخ الهجري لليوم بالمنطقة الزمنية الحقيقية للجهاز — لرأس القائمة الحي */
 export function formatHijriTodayAr(now: Date = new Date()): string {
   try {
     return new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
-      timeZone: 'Africa/Cairo',
+      timeZone: DEVICE_TIMEZONE,
     }).format(now);
   } catch {
     return '';

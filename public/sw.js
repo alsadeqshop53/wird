@@ -176,3 +176,39 @@ self.addEventListener('notificationclick', (event) => {
       })
   );
 });
+
+/* ── رسائل الصلاة على النبي ﷺ بعد الإغلاق (أفضل جهد) ──
+   periodicSync يوقظ الدرج عند دعم المتصفح وتثبيت التطبيق؛
+   نصوص احتياطية ثابتة هنا لأن الدرج لا يصل إلى localStorage الصفحة. */
+const SALAWAT_FALLBACK = [
+  'اللهم صلِّ وسلم على نبينا محمد.',
+  'اللهم صلِّ على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد.',
+  'سبحان الله وبحمده، سبحان الله العظيم.',
+  'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',
+  'أستغفر الله العظيم وأتوب إليه.',
+  'اللهم صلِّ وسلم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين.',
+  'لا حول ولا قوة إلا بالله.',
+  'اللهم أعنّي على ذكرك وشكرك وحسن عبادتك.',
+];
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag !== 'wird-salawat-sync') return;
+  event.waitUntil(
+    (async () => {
+      try {
+        const message =
+          SALAWAT_FALLBACK[Math.floor(Math.random() * SALAWAT_FALLBACK.length)];
+        await self.registration.showNotification('وِرد — صلاة على النبي ﷺ', {
+          body: message,
+          icon: './pwa-192x192.png',
+          badge: './pwa-192x192.png',
+          dir: 'rtl',
+          lang: 'ar',
+          tag: 'wird-salawat-periodic',
+        });
+      } catch {
+        // لا إذن إشعارات أو فشل عرض — نتجاهل بهدوء
+      }
+    })()
+  );
+});

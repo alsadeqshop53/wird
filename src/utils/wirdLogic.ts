@@ -50,8 +50,15 @@ import type {
   ZakatRecord,
   ZakatState,
 } from '../types/wird';
+import { DEVICE_TIMEZONE } from './deviceTimezone';
 
-export const CAIRO_TIMEZONE = 'Africa/Cairo';
+/**
+ * المنطقة الزمنية المرجعية لكل حسابات الأوقات والتواريخ.
+ * كانت ثابتة على القاهرة؛ أصبحت المنطقة الزمنية الحقيقية للجهاز —
+ * فاليوم الهجري والفجر والإذان يتبعان ساعات المستخدم أينما كان.
+ * (الاسم التاريخي CAIRO_TIMEZONE بقي للتوافق مع كل مواضع الاستدعاء.)
+ */
+export const CAIRO_TIMEZONE = DEVICE_TIMEZONE;
 
 export const DEFAULT_SETTINGS: UserSettings = {
   preferred_reciter: 'ar.husary',

@@ -50,6 +50,7 @@ import {
   toggleDetailDoneToday,
   type DetailProgressState,
 } from '../utils/detailPageState';
+import { ReadingProgressBar } from './ReadingProgressBar';
 
 const DETAIL_ICON_MAP: Record<
   DetailIconId,
@@ -180,6 +181,8 @@ export const DetailPageShell: React.FC<DetailPageShellProps> = ({
     <AnimatePresence mode="wait">
       {content && context && DetailIcon && (
         <>
+          {/* شريط تقدم القراءة الرفيع أعلى صفحة التفصيل */}
+          <ReadingProgressBar />
           <motion.div
             key={`detail-backdrop-${content.id}`}
             initial={{ opacity: 0 }}

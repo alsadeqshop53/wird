@@ -62,6 +62,24 @@ export function toggleSidebarPin(
   return { ...state, pinnedPageIds };
 }
 
+/**
+ * حفظ ترتيب جديد للمثبّتات بعد السحب والإفلات — يفلتر المعرفات غير الصالحة
+ * ويحافظ على الحد الأقصى، فلا يتجاوز السحب حدود الأمان أبدًا.
+ */
+export function setPinnedPageOrder(
+  state: SidebarPersistedState,
+  orderedIds: readonly string[],
+  validPageIds: readonly string[]
+): SidebarPersistedState {
+  const valid = new Set(validPageIds);
+  const deduped = [...new Set(orderedIds.filter((id) => valid.has(id)))];
+  // المثبّتات التي لم تمر عبر السحب تحتفظ بمكانها في نهاية الترتيب
+  const rest = state.pinnedPageIds.filter((id) => !deduped.includes(id));
+  return { ...state, pinnedPageIds: [...deduped, ...rest].slice(0, MAX_PINS) };
+}
+
+export const SIDEBAR_MAX_PINS = MAX_PINS;
+
 export function recordSidebarUsage(
   state: SidebarPersistedState,
   pageId: string,

@@ -465,7 +465,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'صدّر نسختك بعد كل تجهيز كبير للإعدّادات',
     ],
     actionLabelAr: 'افتح الإعدّادات والخطوط',
-    actionTarget: 'tools-log-settings',
+    actionTarget: 'record-log',
     relatedDetailIds: ['mushaf-typography', 'muslim-record-log'],
   },
 ];

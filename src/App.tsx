@@ -115,6 +115,11 @@ const QuickAccessHubModal = lazy(() =>
     default: m.QuickAccessHubModal,
   })),
 );
+const RamadanSection = lazy(() =>
+  import('./components/ramadan/RamadanSection').then((m) => ({
+    default: m.RamadanSection,
+  })),
+);
 import { QuranProtectionSection } from './components/QuranProtectionSection';
 import {
   QuranRadioMiniBar,
@@ -241,6 +246,7 @@ import type {
   DhikrItem,
   DuaItem,
   DuaJournalCategory,
+  KnowledgeSectionKey,
   DuaJournalEntry,
   ExtendedPassageKey,
   FardPrayerKey,
@@ -298,14 +304,33 @@ import { SidebarShell } from './components/SidebarShell';
 import { DetailPageShell } from './components/DetailPageShell';
 import { Menu } from 'lucide-react';
 import { findSidebarPage } from './data/sidebarRegistry';
-import type { SidebarTarget } from './data/sidebarRegistry';
 import { findDetailContentById } from './data/detailPageContent';
 import {
   buildSidebarHash,
   parseSidebarPageHash,
 } from './utils/sidebarHashLogic';
 import { playTasbihSound } from './utils/tasbihAudio';
-import type { SmartWirdTargetType, TodayViewMode } from './utils/todayMasterLogic';
+import type { SmartWirdTargetType } from './utils/todayMasterLogic';
+import { DEVICE_TIMEZONE } from './utils/deviceTimezone';
+import {
+  armClosedStateSalawat,
+  loadSalawatNotifyPrefs,
+  startSalawatNotifier,
+} from './utils/salawatNotifier';
+import {
+  loadResumePosition,
+  saveResumePosition,
+  type ResumePosition,
+} from './utils/resumePosition';
+import { isValidSidebarTarget, type SidebarTarget } from './data/sidebarRegistry';
+import type { RamadanPageKey } from './components/ramadan/RamadanSection';
+import {
+  DuasPortalSection,
+  KnowledgePortalSection,
+  LibraryPortalSection,
+  RecordPortalSection,
+  TodayPortalSection,
+} from './components/SectionPortals';
 import {
   buildLast30DaysHeatmap,
   calculateCurrentStreak,
@@ -601,8 +626,26 @@ export default function App() {
   const [lastBackupAt, setLastBackupAt] = useState<string | null>(() =>
     loadLastBackupAt()
   );
-  const [todayViewMode, setTodayViewMode] = useState<TodayViewMode>(() =>
-    loadLocalSettings().today_compact_mode ? 'essentials' : 'all'
+  // سلّم الصفحات المستقلة: لكل تبويب بوّابته، وكل صنف في القائمة صفحة مستقلة
+  const [todayPage, setTodayPage] = useState<
+    'portal' | 'essentials' | 'worship' | 'flow'
+  >('portal');
+  const [recordPage, setRecordPage] = useState<'portal' | 'tools' | 'log'>(
+    'portal'
+  );
+  const [knowledgePage, setKnowledgePage] = useState<
+    'portal' | KnowledgeSectionKey
+  >('portal');
+  const [libraryPage, setLibraryPage] = useState<'portal' | LibrarySection>(
+    'portal'
+  );
+  const [duasPage, setDuasPage] = useState<'portal' | DuasTabSection>(
+    'portal'
+  );
+  const [ramadanPage, setRamadanPage] = useState<RamadanPageKey>('portal');
+  // «عودًا بحير» — آخر موضع للاستئناف في الديوان وبوابة اليوم
+  const [resumePosition, setResumePosition] = useState<ResumePosition | null>(
+    () => loadResumePosition()
   );
 
   const [passages, setPassages] = useState<Record<QuranPassageKey, QuranPassage>>(
@@ -852,6 +895,7 @@ export default function App() {
   // (موضعة بعد handleUpdateSettings لأن أهداف الأوضاع والأقسام تستخدمه)
   const navigateToSidebarTarget = useCallback(
     (target: SidebarTarget) => {
+      // سلّم الصفحات: كل هدف يفتح صفحته المستقلة، والاسم الأصلي يفتح البوّابة
       switch (target) {
         case 'radio':
           setActiveTab('today');
@@ -867,54 +911,252 @@ export default function App() {
         case 'quick-access':
           setQuickAccessOpen(true);
           break;
+        case 'today':
+          setActiveTab('today');
+          setTodayPage('portal');
+          break;
         case 'today-essentials':
           setActiveTab('today');
-          setTodayViewMode('essentials');
-          handleUpdateSettings({ today_compact_mode: true });
+          setTodayPage('essentials');
           break;
         case 'today-worship':
           setActiveTab('today');
-          setTodayViewMode('worship');
-          handleUpdateSettings({ today_compact_mode: false });
+          setTodayPage('worship');
+          break;
+        case 'today-flow':
+          setActiveTab('today');
+          setTodayPage('flow');
+          break;
+        case 'record':
+          setActiveTab('record');
+          setRecordPage('portal');
+          break;
+        case 'record-tools':
+          setActiveTab('record');
+          setRecordPage('tools');
+          break;
+        case 'record-log':
+          setActiveTab('record');
+          setRecordPage('log');
           break;
         case 'tools-heart-daily':
-          setToolsJump({ section: 'heart_daily', nonce: Date.now() });
-          setActiveTab('record');
-          break;
         case 'tools-friday':
-          setToolsJump({ section: 'friday_seasons', nonce: Date.now() });
-          setActiveTab('record');
-          break;
         case 'tools-manasik':
-          setToolsJump({ section: 'manasik', nonce: Date.now() });
-          setActiveTab('record');
-          break;
         case 'tools-repentance':
-          setToolsJump({ section: 'repentance_privacy', nonce: Date.now() });
-          setActiveTab('record');
-          break;
         case 'tools-finance-qibla':
-          setToolsJump({ section: 'finance_qibla', nonce: Date.now() });
+        case 'tools-cards-studio': {
+          const toolsMap = {
+            'tools-heart-daily': 'heart_daily',
+            'tools-friday': 'friday_seasons',
+            'tools-manasik': 'manasik',
+            'tools-repentance': 'repentance_privacy',
+            'tools-finance-qibla': 'finance_qibla',
+            'tools-cards-studio': 'cards_studio',
+          } as const;
           setActiveTab('record');
+          setRecordPage('tools');
+          setToolsJump({
+            section: toolsMap[target],
+            nonce: Date.now(),
+          });
           break;
-        case 'tools-cards-studio':
-          setToolsJump({ section: 'cards_studio', nonce: Date.now() });
-          setActiveTab('record');
+        }
+        case 'knowledge':
+          setActiveTab('knowledge');
+          setKnowledgePage('portal');
           break;
-        case 'tools-log-settings':
-          setActiveTab('record');
+        case 'knowledge-lessons':
+          setActiveTab('knowledge');
+          setKnowledgePage('lessons');
+          break;
+        case 'knowledge-encyclopedia':
+        case 'knowledge-encyclopedia-mistakes':
+        case 'knowledge-encyclopedia-distinctions':
+        case 'knowledge-encyclopedia-virtues':
+        case 'knowledge-encyclopedia-major-sins':
+        case 'knowledge-encyclopedia-mirath': {
+          const encyMap = {
+            'knowledge-encyclopedia-mistakes': 'mistakes',
+            'knowledge-encyclopedia-distinctions': 'distinctions',
+            'knowledge-encyclopedia-virtues': 'virtues',
+            'knowledge-encyclopedia-major-sins': 'major_sins',
+            'knowledge-encyclopedia-mirath': 'mirath',
+          } as const;
+          setActiveTab('knowledge');
+          setKnowledgePage('encyclopedia');
+          if (target !== 'knowledge-encyclopedia') {
+            setKnowledgeJump({
+              section: 'encyclopedia',
+              track: undefined,
+              lessonId: undefined,
+              guideId: undefined,
+              qaQuery: undefined,
+              gemShelf: undefined,
+              adabCategory: undefined,
+              seerahSubTab: undefined,
+              encyclopediaSubTab: encyMap[target],
+              nonce: Date.now(),
+            });
+          }
+          break;
+        }
+        case 'knowledge-seerah':
+        case 'knowledge-seerah-timeline':
+        case 'knowledge-seerah-sunnahs':
+        case 'knowledge-seerah-cards': {
+          const seerahMap = {
+            'knowledge-seerah-timeline': 'timeline',
+            'knowledge-seerah-sunnahs': 'sunnahs',
+            'knowledge-seerah-cards': 'flashcards',
+          } as const;
+          setActiveTab('knowledge');
+          setKnowledgePage('seerah_sunnah');
+          if (target !== 'knowledge-seerah') {
+            setKnowledgeJump({
+              section: 'seerah_sunnah',
+              track: undefined,
+              lessonId: undefined,
+              guideId: undefined,
+              qaQuery: undefined,
+              gemShelf: undefined,
+              adabCategory: undefined,
+              seerahSubTab: seerahMap[target],
+              encyclopediaSubTab: undefined,
+              nonce: Date.now(),
+            });
+          }
+          break;
+        }
+        case 'knowledge-nawawi':
+          setActiveTab('knowledge');
+          setKnowledgePage('nawawi');
+          break;
+        case 'knowledge-gems':
+          setActiveTab('knowledge');
+          setKnowledgePage('gems');
+          break;
+        case 'knowledge-adab':
+          setActiveTab('knowledge');
+          setKnowledgePage('adab');
+          break;
+        case 'knowledge-stories':
+          setActiveTab('knowledge');
+          setKnowledgePage('stories');
+          break;
+        case 'knowledge-worship':
+          setActiveTab('knowledge');
+          setKnowledgePage('worship');
+          break;
+        case 'knowledge-qa':
+          setActiveTab('knowledge');
+          setKnowledgePage('qa');
+          break;
+        case 'knowledge-quiz':
+          setActiveTab('knowledge');
+          setKnowledgePage('quiz');
+          break;
+        case 'library':
+          setActiveTab('library');
+          setLibraryPage('portal');
+          break;
+        case 'library-adhkar':
+          setActiveTab('library');
+          setLibraryPage('adhkar');
+          break;
+        case 'library-situations':
+          setActiveTab('library');
+          setLibraryPage('situations');
+          break;
+        case 'library-tasbih':
+          setActiveTab('library');
+          setLibraryPage('tasbih');
+          break;
+        case 'library-ruqyah':
+          setActiveTab('library');
+          setLibraryPage('ruqyah');
+          break;
+        case 'library-names':
+          setActiveTab('library');
+          setLibraryPage('names');
+          break;
+        case 'duas':
+          setActiveTab('duas');
+          setDuasPage('portal');
+          break;
+        case 'duas-istighfar':
+          setActiveTab('duas');
+          setDuasPage('istighfar');
+          break;
+        case 'duas-tasbih':
+          setActiveTab('duas');
+          setDuasPage('tasbih');
+          break;
+        case 'duas-duas':
+          setActiveTab('duas');
+          setDuasPage('duas');
+          break;
+        case 'duas-times':
+          setActiveTab('duas');
+          setDuasPage('times');
+          break;
+        case 'duas-beloved':
+          setActiveTab('duas');
+          setDuasPage('beloved');
+          break;
+        case 'duas-journal':
+          setActiveTab('duas');
+          setDuasPage('journal');
+          break;
+        case 'ramadan':
+          setActiveTab('ramadan');
+          setRamadanPage('portal');
+          break;
+        case 'ramadan-day':
+          setActiveTab('ramadan');
+          setRamadanPage('day');
+          break;
+        case 'ramadan-khatmah':
+          setActiveTab('ramadan');
+          setRamadanPage('khatmah');
+          break;
+        case 'ramadan-tarawih':
+          setActiveTab('ramadan');
+          setRamadanPage('tarawih');
+          break;
+        case 'ramadan-duas':
+          setActiveTab('ramadan');
+          setRamadanPage('duas');
+          break;
+        case 'ramadan-qadr':
+          setActiveTab('ramadan');
+          setRamadanPage('qadr');
+          break;
+        case 'ramadan-fitr':
+          setActiveTab('ramadan');
+          setRamadanPage('fitr');
+          break;
+        case 'ramadan-mizan':
+          setActiveTab('ramadan');
+          setRamadanPage('mizan');
           break;
         default:
           setActiveTab(target);
       }
     },
-    [handleUpdateSettings]
+    []
   );
 
   const dispatchSidebarPage = useCallback(
     (pageId: string) => {
       const page = findSidebarPage(pageId);
       if (!page) return;
+      // «عودًا بحير»: نحفظ آخر موضع للاستئناف بلا إلحاح
+      saveResumePosition({
+        target: page.target,
+        titleAr: page.titleAr,
+        subtitleAr: 'آخر موضع كان في وِرد',
+      });
+      setResumePosition(loadResumePosition());
       setSidebarOpen(false);
       setDetailPageId(null);
       navigateToSidebarTarget(page.target);
@@ -1502,10 +1744,14 @@ export default function App() {
           searchQuery: dest.searchQuery,
           nonce,
         });
+        setLibraryPage(dest.section);
         setActiveTab('library');
       } else if (dest.tab === 'duas') {
         if (dest.section) {
           setDuasJump({ section: dest.section, nonce });
+          setDuasPage(dest.section);
+        } else {
+          setDuasPage('portal');
         }
         setActiveTab('duas');
       } else if (dest.tab === 'knowledge') {
@@ -1521,12 +1767,14 @@ export default function App() {
           encyclopediaSubTab: dest.encyclopediaSubTab,
           nonce,
         });
+        setKnowledgePage(dest.section);
         setActiveTab('knowledge');
       } else if (dest.tab === 'record') {
         setToolsJump({ section: dest.toolsSection, nonce });
         if (dest.heartStateId) {
           setHeartJump({ stateId: dest.heartStateId, nonce });
         }
+        setRecordPage('tools');
         setActiveTab('record');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2869,20 +3117,27 @@ export default function App() {
 
   const handleJumpToMilestone = useCallback(
     (key: 'morning' | 'evening' | 'kursi' | 'baqarah' | 'falaq' | 'nas') => {
-      if (key === 'morning' || key === 'evening') {
-        setTahlilPeriod(key);
-        document
-          .getElementById('tahlil-section')
-          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-      const map: Record<'kursi' | 'baqarah' | 'falaq' | 'nas', QuranPassageKey> = {
-        kursi: 'ayat_kursi',
-        baqarah: 'baqarah_last3',
-        falaq: 'falaq',
-        nas: 'nas',
-      };
-      setJumpPassageSignal({ key: map[key], nonce: Date.now() });
+      // أهداف الميلستون تعيش في صفحة «الأساسيات الهادئة» — نضمن أنها هي الحالية
+      setTodayPage('essentials');
+      window.setTimeout(() => {
+        if (key === 'morning' || key === 'evening') {
+          setTahlilPeriod(key);
+          document
+            .getElementById('tahlil-section')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        const map: Record<
+          'kursi' | 'baqarah' | 'falaq' | 'nas',
+          QuranPassageKey
+        > = {
+          kursi: 'ayat_kursi',
+          baqarah: 'baqarah_last3',
+          falaq: 'falaq',
+          nas: 'nas',
+        };
+        setJumpPassageSignal({ key: map[key], nonce: Date.now() });
+      }, 90);
     },
     []
   );
@@ -2896,6 +3151,46 @@ export default function App() {
     () => calculateCurrentStreak(logsMap, todayCairo),
     [logsMap, todayCairo]
   );
+
+  // نسبة تقدم اليوم للديوان وبوابة وِرد — وحدات حقيقية من سجل اليوم فقط
+  const todayCompletionPct = useMemo(() => {
+    const units: boolean[] = [
+      ...Object.values(todayLog.prayers_done ?? {}).map(Boolean),
+      todayLog.morning_tahlil_count >= 100,
+      todayLog.evening_tahlil_count >= 100,
+      todayLog.istighfar_count > 0,
+      (todayLog.salawat_count ?? 0) > 0,
+      Boolean(todayLog.mulk_done || todayLog.kahf_done),
+      Object.values(todayLog.muhasabah_done ?? {}).some(Boolean),
+      Object.values(todayLog.sadaqah_done ?? {}).some(Boolean),
+    ];
+    const done = units.filter(Boolean).length;
+    return units.length > 0 ? Math.round((done / units.length) * 100) : 0;
+  }, [todayLog]);
+
+  // رسائل الصلاة على النبي ﷺ: حلقة الجدولة الحية + التسليح بعد الإغلاق عند التفعيل
+  const [salawatPrefsVersion, setSalawatPrefsVersion] = useState(0);
+  useEffect(() => {
+    const onPrefsChanged = () => setSalawatPrefsVersion((v) => v + 1);
+    window.addEventListener('wird_salawat_prefs_changed', onPrefsChanged);
+    return () =>
+      window.removeEventListener('wird_salawat_prefs_changed', onPrefsChanged);
+  }, []);
+
+  useEffect(() => {
+    const prefs = loadSalawatNotifyPrefs();
+    if (!prefs.enabled) return;
+    const stop = startSalawatNotifier();
+    void armClosedStateSalawat();
+    const onVisible = () => {
+      void armClosedStateSalawat();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      stop();
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [salawatPrefsVersion]);
 
   // Wing 8: طلب التقييم الذكي — بعد سلسلة استخدام فعلية، مرتين على الأكثر
   useEffect(() => {
@@ -2927,14 +3222,6 @@ export default function App() {
     setActiveTab('quran');
   };
 
-  const handleSelectTodayViewMode = useCallback(
-    (mode: TodayViewMode) => {
-      setTodayViewMode(mode);
-      handleUpdateSettings({ today_compact_mode: mode === 'essentials' });
-    },
-    [handleUpdateSettings]
-  );
-
   const handleExecuteSmartAction = useCallback(
     (target: SmartWirdTargetType) => {
       if (target === 'kahf' || target === 'mulk') {
@@ -2945,22 +3232,9 @@ export default function App() {
         handleNavigateGlobalDestination({ tab: 'library', section: 'adhkar' });
         return;
       }
-      if (todayViewMode === 'worship') {
-        setTodayViewMode('all');
-        handleUpdateSettings({ today_compact_mode: false });
-        window.requestAnimationFrame(() => {
-          handleJumpToMilestone(target);
-        });
-        return;
-      }
       handleJumpToMilestone(target);
     },
-    [
-      handleJumpToMilestone,
-      handleNavigateGlobalDestination,
-      handleUpdateSettings,
-      todayViewMode,
-    ]
+    [handleJumpToMilestone, handleNavigateGlobalDestination]
   );
 
   const navItems: Array<{
@@ -3000,6 +3274,12 @@ export default function App() {
       shortLabel: 'المزيد',
       icon: Compass,
     },
+    {
+      id: 'ramadan',
+      label: 'رمضان',
+      shortLabel: 'رمضان',
+      icon: Moon,
+    },
   ];
 
   const activeTahlilCount =
@@ -3016,6 +3296,7 @@ export default function App() {
         onClose={() => setSidebarOpen(false)}
         onNavigate={handleSidebarNavigate}
         onNavigateDetail={handleSidebarNavigate}
+        onNavigateDetailTarget={navigateToSidebarTarget}
         activeTab={activeTab}
       />
       {/* صفحات التفصيل: كل تفصيل صفحة مستقلة مريحة (المرحلة 3) */}
@@ -3364,7 +3645,28 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'today' && (
+        {activeTab === 'today' && todayPage === 'portal' && (
+          <div
+            key="view-today-portal"
+            className="animate-view-enter space-y-3.5 sm:space-y-5"
+          >
+            <TodayPortalSection
+              onNavigateTarget={navigateToSidebarTarget}
+              tahlilCount={
+                todayLog.morning_tahlil_count + todayLog.evening_tahlil_count
+              }
+              salawatCount={todayLog.salawat_count ?? 0}
+              istighfarCount={todayLog.istighfar_count}
+              prayersDoneCount={
+                Object.values(todayLog.prayers_done ?? {}).filter(Boolean)
+                  .length
+              }
+              prayersTotal={5}
+            />
+          </div>
+        )}
+
+        {activeTab === 'today' && todayPage !== 'portal' && (
           <div key="view-today" className="animate-view-enter space-y-3.5 sm:space-y-5">
             {/* 1. Unmistakable Focal Anchor: Full-Width Majestic Today Sanctuary Hero */}
             <DailyOverviewHeader
@@ -3376,85 +3678,27 @@ export default function App() {
               prayerTimeOffsetMinutes={settings.prayer_time_offset_minutes ?? 0}
               onUpdateDuaNote={handleUpdateDuaNote}
               onSaveDuaToJournal={handleAddJournalEntry}
-              onJumpToMilestone={(key) => {
-                if (todayViewMode === 'worship') {
-                  handleSelectTodayViewMode('all');
-                  window.requestAnimationFrame(() => handleJumpToMilestone(key));
-                  return;
-                }
-                handleJumpToMilestone(key);
-              }}
+              onJumpToMilestone={handleJumpToMilestone}
               onExecuteSmartAction={handleExecuteSmartAction}
               onScrollToPrayerTimes={() => {
-                if (todayViewMode === 'worship') {
-                  handleSelectTodayViewMode('all');
-                  window.requestAnimationFrame(() => {
-                    document
-                      .querySelector('[data-testid="cairo-prayer-card"]')
-                      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                  });
-                  return;
-                }
-                document
-                  .querySelector('[data-testid="cairo-prayer-card"]')
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTodayPage('essentials');
+                window.setTimeout(() => {
+                  document
+                    .querySelector('[data-testid="cairo-prayer-card"]')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 90);
               }}
             />
 
-            {/* 2. Calm 3-Mode Daily Rhythm Switcher + Inline Mobile Quick-Istighfar (zero overlap) */}
+            {/* شريط الاستغفار السريع على الموبايل — بلا أي تبديل أوضاع (شُل نهائيًا وفق نموذج السلم) */}
             <div className="flex items-center justify-between gap-2">
-              <div
-                role="tablist"
-                aria-label="نمط عرض وِرد اليوم"
-                className="segmented-track grid min-w-0 flex-1 grid-cols-3 gap-1 sm:max-w-lg"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  data-testid="today-mode-all"
-                  aria-selected={todayViewMode === 'all'}
-                  onClick={() => handleSelectTodayViewMode('all')}
-                  className={`segmented-tab !min-h-[38px] !px-1.5 text-[11px] font-bold whitespace-nowrap sm:!px-3 sm:text-xs ${
-                    todayViewMode === 'all' ? 'segmented-tab-active' : ''
-                  }`}
-                >
-                  <span className="sm:hidden">الكل</span>
-                  <span className="hidden sm:inline">اليوم الكامل</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  data-testid="toggle-today-compact-mode"
-                  aria-selected={todayViewMode === 'essentials'}
-                  aria-pressed={todayViewMode === 'essentials'}
-                  onClick={() =>
-                    handleSelectTodayViewMode(
-                      todayViewMode === 'essentials' ? 'all' : 'essentials'
-                    )
-                  }
-                  className={`segmented-tab !min-h-[38px] !px-1.5 text-[11px] font-bold whitespace-nowrap sm:!px-3 sm:text-xs ${
-                    todayViewMode === 'essentials' ? 'segmented-tab-active' : ''
-                  }`}
-                >
-                  <span className="sm:hidden">الأساسيات</span>
-                  <span className="hidden sm:inline">الأساسيات الهادئة</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  data-testid="today-mode-worship"
-                  aria-selected={todayViewMode === 'worship'}
-                  onClick={() => handleSelectTodayViewMode('worship')}
-                  className={`segmented-tab !min-h-[38px] !px-1.5 text-[11px] font-bold whitespace-nowrap sm:!px-3 sm:text-xs ${
-                    todayViewMode === 'worship' ? 'segmented-tab-active' : ''
-                  }`}
-                >
-                  <span className="sm:hidden">العادات</span>
-                  <span className="hidden sm:inline">العادات والخلوة</span>
-                </button>
-              </div>
-
-              {/* Mobile Inline Quick-Istighfar Button (replaces overlapping floating FAB on phones) */}
+              <p className="hidden truncate text-xs font-medium text-[#586A63] lg:block dark:text-[#98ACA5]">
+                {todayPage === 'essentials'
+                  ? 'الأساسيات الهادئة — صلواتك وتهليلك وتحصينك في صفحة صافية'
+                  : todayPage === 'worship'
+                    ? 'العادات والخلوة — النية والعادات الخاصة والصلاة على النبي'
+                    : 'سير اليوم الكامل — إيقاع يومك من الفجر إلى إغلاق النوم'}
+              </p>
               <button
                 type="button"
                 data-testid="mobile-quick-istighfar-btn"
@@ -3480,24 +3724,18 @@ export default function App() {
                   {formatArabicNumber(todayLog.istighfar_count)}
                 </span>
               </button>
-
-              <p className="hidden text-xs font-medium text-[#586A63] lg:block dark:text-[#98ACA5]">
-                {todayViewMode === 'essentials'
-                  ? 'تركيز هادئ على الصلوات والتهليل والتحصين القرآني فقط'
-                  : todayViewMode === 'worship'
-                    ? 'مساحة النية والعادات الخاصة والصلاة على النبي والخلوة'
-                    : 'تجربة يومك الكاملة مرتّبة بانسجام ووضوح'}
-              </p>
             </div>
 
-            {/* 3. Streamlined Prayer, Rawatib & Daily Intention Companion Strip */}
+            {/* ============ صفحة الأساسيات الهادئة ============ */}
+            {todayPage === 'essentials' && (
+              <>
             <TodayQuickCompanionBar
               todayCairo={todayCairo}
               todayLog={todayLog}
               khatmah={khatmah}
               isFriday={fridayToday}
               prayerAlertEnabled={Boolean(settings.prayer_alert_enabled)}
-              compact={todayViewMode === 'essentials'}
+              compact
               onToggleFardPrayer={handleToggleFardPrayer}
               onToggleRawatib={handleToggleRawatib}
               onSelectIntention={handleSelectDailyIntention}
@@ -3519,81 +3757,7 @@ export default function App() {
               onOpenQuickAccess={() => setQuickAccessOpen(true)}
             />
 
-            {/* 4. Curated Balanced Sanctuary Grid */}
-            {todayViewMode === 'worship' ? (
               <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-12 lg:items-start">
-                <div className="space-y-3.5 sm:space-y-5 lg:col-span-7">
-                  <DailyWorshipHubCard
-                    todayCairo={todayCairo}
-                    todayLog={todayLog}
-                    khatmah={khatmah}
-                    knowledgeProgress={knowledgeProgress}
-                    prayerLocation={settings.prayer_location ?? DEFAULT_PRAYER_LOCATION}
-                    customHabits={customHabits}
-                    onToggleCustomHabit={handleToggleCustomHabitToday}
-                    onAddCustomHabit={handleAddCustomHabit}
-                    onDeleteCustomHabit={handleDeleteCustomHabit}
-                    onQuickIstighfarAdd={handleIstighfarIncrement}
-                    onNavigateTab={setActiveTab}
-                    onJumpToHeartPharmacy={handleJumpToHeartPharmacy}
-                  />
-                </div>
-                <div className="space-y-3.5 sm:space-y-5 lg:col-span-5">
-                  <SalawatAndKhalwahCard
-                    todayCairo={todayCairo}
-                    todayLog={todayLog}
-                    khatmah={khatmah}
-                    hapticsEnabled={settings.haptics_enabled}
-                    soundEnabled={settings.sound_enabled}
-                    onSalawatAdd={handleSalawatAdd}
-                    onSalawatReset={handleSalawatReset}
-                    onChangeSalawatGoal={handleChangeSalawatGoal}
-                    onToggleBirrKin={handleToggleBirrKin}
-                    onLogKhalwahMinutes={handleLogKhalwahMinutes}
-                  />
-
-                  <NightClosingCard
-                    todayLog={todayLog}
-                    cairoHour={getCairoTimeParts().hour}
-                    onToggleIsha={() => handleToggleFardPrayer('isha')}
-                    onToggleWitr={() => handleToggleSunnahPrayer('witr')}
-                    onToggleMulk={() => handleToggleExtraDone('mulk_done')}
-                    onOpenSleepAdhkar={() =>
-                      handleNavigateGlobalDestination({
-                        tab: 'library',
-                        section: 'adhkar',
-                        category: 'sleep',
-                      })
-                    }
-                    onOpenMuhasabah={() =>
-                      handleNavigateGlobalDestination({
-                        tab: 'record',
-                        toolsSection: 'heart_daily',
-                      })
-                    }
-                  />
-
-                  <Suspense fallback={null}>
-                    <DailyReflectionShareCard
-                      todayCairo={todayCairo}
-                      onOpenCardsStudio={() => {
-                        setActiveTab('record');
-                        setToolsJump({ section: 'cards_studio', nonce: Date.now() });
-                      }}
-                    />
-                  </Suspense>
-
-                  <WeeklySunnahChallengeCard />
-
-                  <JannahGardenCard
-                    todayKey={todayCairo}
-                    hapticsEnabled={settings.haptics_enabled}
-                  />
-                </div>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-12 lg:items-start">
-                {/* Right Column (RTL first): Tahlil 100 Core Counter + Prayer Timetable + Night Closing + Daily Card */}
                 <div className="space-y-3.5 sm:space-y-5 lg:col-span-5">
                   <TahlilCounterCard
                     period={tahlilPeriod}
@@ -3625,49 +3789,8 @@ export default function App() {
                     onToggleFardPrayer={handleToggleFardPrayer}
                     onToggleSunnahPrayer={handleToggleSunnahPrayer}
                   />
-
-                  <NightClosingCard
-                    todayLog={todayLog}
-                    cairoHour={getCairoTimeParts().hour}
-                    onToggleIsha={() => handleToggleFardPrayer('isha')}
-                    onToggleWitr={() => handleToggleSunnahPrayer('witr')}
-                    onToggleMulk={() => handleToggleExtraDone('mulk_done')}
-                    onOpenSleepAdhkar={() =>
-                      handleNavigateGlobalDestination({
-                        tab: 'library',
-                        section: 'adhkar',
-                        category: 'sleep',
-                      })
-                    }
-                    onOpenMuhasabah={() =>
-                      handleNavigateGlobalDestination({
-                        tab: 'record',
-                        toolsSection: 'heart_daily',
-                      })
-                    }
-                  />
-
-                  {todayViewMode === 'all' && (
-                    <>
-                      <Suspense fallback={null}>
-                        <DailyReflectionShareCard
-                          todayCairo={todayCairo}
-                          onOpenCardsStudio={() => {
-                            setActiveTab('record');
-                            setToolsJump({ section: 'cards_studio', nonce: Date.now() });
-                          }}
-                        />
-                      </Suspense>
-                      <WeeklySunnahChallengeCard />
-                      <JannahGardenCard
-                        todayKey={todayCairo}
-                        hapticsEnabled={settings.haptics_enabled}
-                      />
-                    </>
-                  )}
                 </div>
 
-                {/* Left Column (RTL second): Quranic Fortresses + Blessed Surah + Daily Worship Hub + Salawat & Khalwah */}
                 <div className="space-y-3.5 sm:space-y-5 lg:col-span-7">
                   <QuranProtectionSection
                     passages={passages}
@@ -3735,6 +3858,7 @@ export default function App() {
                         type="button"
                         onClick={() => {
                           setLibraryJump({ section: 'ruqyah', nonce: Date.now() });
+                          setLibraryPage('ruqyah');
                           setActiveTab('library');
                         }}
                         className="btn-secondary min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap"
@@ -3743,38 +3867,119 @@ export default function App() {
                       </button>
                     </div>
                   </section>
+                </div>
+              </div>
+              </>
+            )}
 
-                  {todayViewMode === 'all' && (
-                    <>
-                      <DailyWorshipHubCard
-                        todayCairo={todayCairo}
-                        todayLog={todayLog}
-                        khatmah={khatmah}
-                        knowledgeProgress={knowledgeProgress}
-                        prayerLocation={settings.prayer_location ?? DEFAULT_PRAYER_LOCATION}
-                        customHabits={customHabits}
-                        onToggleCustomHabit={handleToggleCustomHabitToday}
-                        onAddCustomHabit={handleAddCustomHabit}
-                        onDeleteCustomHabit={handleDeleteCustomHabit}
-                        onQuickIstighfarAdd={handleIstighfarIncrement}
-                        onNavigateTab={setActiveTab}
-                        onJumpToHeartPharmacy={handleJumpToHeartPharmacy}
-                      />
+            {/* ============ صفحة العادات والخلوة ============ */}
+            {todayPage === 'worship' && (
+              <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-12 lg:items-start">
+                <div className="space-y-3.5 sm:space-y-5 lg:col-span-7">
+                  <DailyWorshipHubCard
+                    todayCairo={todayCairo}
+                    todayLog={todayLog}
+                    khatmah={khatmah}
+                    knowledgeProgress={knowledgeProgress}
+                    prayerLocation={settings.prayer_location ?? DEFAULT_PRAYER_LOCATION}
+                    customHabits={customHabits}
+                    onToggleCustomHabit={handleToggleCustomHabitToday}
+                    onAddCustomHabit={handleAddCustomHabit}
+                    onDeleteCustomHabit={handleDeleteCustomHabit}
+                    onQuickIstighfarAdd={handleIstighfarIncrement}
+                    onNavigateTab={setActiveTab}
+                    onJumpToHeartPharmacy={handleJumpToHeartPharmacy}
+                  />
+                </div>
+                <div className="space-y-3.5 sm:space-y-5 lg:col-span-5">
+                  <SalawatAndKhalwahCard
+                    todayCairo={todayCairo}
+                    todayLog={todayLog}
+                    khatmah={khatmah}
+                    hapticsEnabled={settings.haptics_enabled}
+                    soundEnabled={settings.sound_enabled}
+                    onSalawatAdd={handleSalawatAdd}
+                    onSalawatReset={handleSalawatReset}
+                    onChangeSalawatGoal={handleChangeSalawatGoal}
+                    onToggleBirrKin={handleToggleBirrKin}
+                    onLogKhalwahMinutes={handleLogKhalwahMinutes}
+                  />
 
-                      <SalawatAndKhalwahCard
+                  <JannahGardenCard
+                    todayKey={todayCairo}
+                    hapticsEnabled={settings.haptics_enabled}
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* ============ صفحة سير اليوم الكامل ============ */}
+            {todayPage === 'flow' && (
+              <div className="space-y-3.5 sm:space-y-5">
+                <TodayQuickCompanionBar
+                  todayCairo={todayCairo}
+                  todayLog={todayLog}
+                  khatmah={khatmah}
+                  isFriday={fridayToday}
+                  prayerAlertEnabled={Boolean(settings.prayer_alert_enabled)}
+                  onToggleFardPrayer={handleToggleFardPrayer}
+                  onToggleRawatib={handleToggleRawatib}
+                  onSelectIntention={handleSelectDailyIntention}
+                  onTogglePrayerAlert={() =>
+                    handleUpdateSettings({
+                      prayer_alert_enabled: !settings.prayer_alert_enabled,
+                    })
+                  }
+                  onJumpToAdhkar={() =>
+                    handleNavigateGlobalDestination({ tab: 'library', section: 'adhkar' })
+                  }
+                  onJumpToQuran={() => setActiveTab('quran')}
+                  onJumpToFridayHub={() =>
+                    handleNavigateGlobalDestination({
+                      tab: 'record',
+                      toolsSection: 'friday_seasons',
+                    })
+                  }
+                  onOpenQuickAccess={() => setQuickAccessOpen(true)}
+                />
+
+                <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-12 lg:items-start">
+                  <div className="space-y-3.5 sm:space-y-5 lg:col-span-5">
+                    <NightClosingCard
+                      todayLog={todayLog}
+                      cairoHour={getCairoTimeParts().hour}
+                      onToggleIsha={() => handleToggleFardPrayer('isha')}
+                      onToggleWitr={() => handleToggleSunnahPrayer('witr')}
+                      onToggleMulk={() => handleToggleExtraDone('mulk_done')}
+                      onOpenSleepAdhkar={() =>
+                        handleNavigateGlobalDestination({
+                          tab: 'library',
+                          section: 'adhkar',
+                          category: 'sleep',
+                        })
+                      }
+                      onOpenMuhasabah={() =>
+                        handleNavigateGlobalDestination({
+                          tab: 'record',
+                          toolsSection: 'heart_daily',
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="space-y-3.5 sm:space-y-5 lg:col-span-7">
+                    <Suspense fallback={null}>
+                      <DailyReflectionShareCard
                         todayCairo={todayCairo}
-                        todayLog={todayLog}
-                        khatmah={khatmah}
-                        hapticsEnabled={settings.haptics_enabled}
-                        soundEnabled={settings.sound_enabled}
-                        onSalawatAdd={handleSalawatAdd}
-                        onSalawatReset={handleSalawatReset}
-                        onChangeSalawatGoal={handleChangeSalawatGoal}
-                        onToggleBirrKin={handleToggleBirrKin}
-                        onLogKhalwahMinutes={handleLogKhalwahMinutes}
+                        onOpenCardsStudio={() => {
+                          setActiveTab('record');
+                          setRecordPage('tools');
+                          setToolsJump({ section: 'cards_studio', nonce: Date.now() });
+                        }}
                       />
-                    </>
-                  )}
+                    </Suspense>
+
+                    <WeeklySunnahChallengeCard />
+                  </div>
                 </div>
               </div>
             )}
@@ -3845,11 +4050,19 @@ export default function App() {
           </Suspense>
         )}
 
-        {activeTab === 'library' && (
+        {activeTab === 'library' && libraryPage === 'portal' && (
+          <LibraryPortalSection
+            onNavigateTarget={navigateToSidebarTarget}
+            activeTarget={null}
+          />
+        )}
+
+        {activeTab === 'library' && libraryPage !== 'portal' && (
           <Suspense fallback={<ViewSuspenseFallback />}>
           <AdhkarAndQuranLibraryView
             key={libraryJump.nonce}
-            initialSection={libraryJump.section}
+            initialSection={libraryPage}
+            lockedSection={libraryPage}
             adhkarJump={adhkarJump}
             todayCairo={todayCairo}
             todayLog={todayLog}
@@ -3909,11 +4122,21 @@ export default function App() {
           </Suspense>
         )}
 
-        {activeTab === 'duas' && (
+        {activeTab === 'duas' && duasPage === 'portal' && (
+          <DuasPortalSection
+            onNavigateTarget={navigateToSidebarTarget}
+            activeTarget={null}
+            journalCount={duaJournal.length}
+            belovedCount={belovedDuas.length}
+          />
+        )}
+
+        {activeTab === 'duas' && duasPage !== 'portal' && (
           <Suspense fallback={<ViewSuspenseFallback />}>
           <DuasAndJournalView
             key={`duas-${duasJump.nonce}`}
             initialSection={duasJump.nonce > 0 ? duasJump.section : undefined}
+            lockedSection={duasPage}
             todayIstighfar={todayLog.istighfar_count}
             dailyGoal={settings.istighfar_daily_goal}
             allTimeIstighfar={lifetimeTotals.total_istighfar}
@@ -3976,12 +4199,26 @@ export default function App() {
           </Suspense>
         )}
 
-        {activeTab === 'knowledge' && (
+        {activeTab === 'knowledge' && knowledgePage === 'portal' && (
+          <KnowledgePortalSection
+            onNavigateTarget={navigateToSidebarTarget}
+            activeTarget={null}
+            lessonsDone={(knowledgeProgress.completedLessonIds ?? []).length}
+            nawawiStudied={(knowledgeProgress.studiedHadithIds ?? []).length}
+            gemsRead={(knowledgeProgress.readGemsIds ?? []).length}
+            adabRead={(knowledgeProgress.readAdabIds ?? []).length}
+            storiesRead={(knowledgeProgress.readStoryIds ?? []).length}
+            sunnahsPracticed={(knowledgeProgress.practicedSunnahIds ?? []).length}
+          />
+        )}
+
+        {activeTab === 'knowledge' && knowledgePage !== 'portal' && (
           <Suspense fallback={<ViewSuspenseFallback />}>
           <IslamicKnowledgeView
             progress={knowledgeProgress}
             displayName={settings.display_name || ''}
             todayDateKey={todayCairo}
+            lockedSection={knowledgePage}
             onToggleLessonCompleted={handleToggleLessonCompleted}
             onToggleBookmarkQa={handleToggleBookmarkQa}
             onRecordQuizResult={handleRecordQuizResult}
@@ -3997,9 +4234,20 @@ export default function App() {
           </Suspense>
         )}
 
-        {activeTab === 'record' && (
+        {activeTab === 'record' && recordPage === 'portal' && (
+          <RecordPortalSection
+            onNavigateTarget={navigateToSidebarTarget}
+            activeTarget={null}
+            streakDays={streakDays}
+            lifetimeTotal={lifetimeTotals.total_adhkar}
+            settingsCount={0}
+          />
+        )}
+
+        {activeTab === 'record' && recordPage !== 'portal' && (
           <Suspense fallback={<ViewSuspenseFallback />}>
           <RecordAndSettingsView
+            forcedPane={recordPage === 'tools' ? 'tools' : 'record'}
             todayCairo={todayCairo}
             logsMap={logsMap}
             heatmapDays={heatmapDays}
@@ -4062,6 +4310,24 @@ export default function App() {
             onTriggerAutoDhikrNow={triggerAutoDhikrWhisper}
             onOpenQuranRadio={() => setRadioOpen(true)}
           />
+          </Suspense>
+        )}
+
+        {activeTab === 'ramadan' && (
+          <Suspense fallback={<ViewSuspenseFallback />}>
+            <RamadanSection
+              page={ramadanPage}
+              todayKey={todayCairo}
+              deviceTimezone={DEVICE_TIMEZONE}
+              onNavigatePage={setRamadanPage}
+              onNavigateSidebarTarget={(ramadanTarget) =>
+                navigateToSidebarTarget(
+                  isValidSidebarTarget(ramadanTarget)
+                    ? ramadanTarget
+                    : 'ramadan'
+                )
+              }
+            />
           </Suspense>
         )}
 
@@ -4158,6 +4424,27 @@ export default function App() {
             isOpen={quickAccessOpen}
             onClose={() => setQuickAccessOpen(false)}
             onNavigate={handleNavigateGlobalDestination}
+            resumeCard={
+              resumePosition
+                ? {
+                    titleAr: resumePosition.titleAr,
+                    subtitleAr: 'آخر موضع كنتَ فيه في وِرد — انقر لاستئناف رحلتك',
+                    destination: { tab: 'today' },
+                    resumeTarget: resumePosition.target,
+                  }
+                : null
+            }
+            todayRing={{
+              percent: todayCompletionPct,
+              captionAr: 'تقدم اليوم',
+            }}
+            onOpenSearch={() => setSearchOpen(true)}
+            onResumeNavigate={(resumeTarget) => {
+              if (isValidSidebarTarget(resumeTarget)) {
+                setQuickAccessOpen(false);
+                navigateToSidebarTarget(resumeTarget);
+              }
+            }}
           />
         </Suspense>
       )}

@@ -77,6 +77,8 @@ interface IslamicKnowledgeViewProps {
   progress: KnowledgeProgress;
   displayName?: string;
   todayDateKey?: string;
+  /** سلم الصفحات المستقلة: عند تمريره تصبح الصفحة قسمًا واحدًا بلا تبويبات */
+  lockedSection?: KnowledgeSectionKey;
   onToggleLessonCompleted: (lessonId: string) => void;
   onToggleBookmarkQa: (qaId: string) => void;
   onRecordQuizResult: (scorePct: number) => void;
@@ -110,8 +112,10 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
   onTogglePracticedVirtue,
   onSaveLessonNote,
   knowledgeJump,
+  lockedSection,
 }) => {
   const [section, setSection] = useState<KnowledgeSectionKey>('lessons');
+  const effectiveSection = lockedSection ?? section;
   const [activeTrack, setActiveTrack] = useState<KnowledgeTrackKey>('aqeedah');
   const [expandedLessonId, setExpandedLessonId] = useState<string>(
     KNOWLEDGE_LESSONS[0]?.id ?? 'aq-1'
@@ -170,7 +174,9 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
 
   useEffect(() => {
     if (!knowledgeJump || knowledgeJump.nonce <= 0) return;
-    setSection(knowledgeJump.section);
+    if (!lockedSection) {
+      setSection(knowledgeJump.section);
+    }
     if (knowledgeJump.track) {
       setActiveTrack(knowledgeJump.track);
       if (knowledgeJump.lessonId) {
@@ -201,7 +207,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
     if (knowledgeJump.encyclopediaSubTab) {
       setEncyclopediaSubTabOverride(knowledgeJump.encyclopediaSubTab);
     }
-  }, [knowledgeJump]);
+  }, [knowledgeJump, lockedSection]);
 
   const totalLessons = KNOWLEDGE_LESSONS.length;
   const completedCount = progress.completedLessonIds.filter((id) =>
@@ -431,62 +437,67 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
             )}
           </div>
         }
-        tabsAriaLabel="أقسام زاد العلم الشرعي"
-        tabGridClassName="grid-cols-2 sm:grid-cols-5"
-        activeTabId={section}
-        onSelectTab={(id) => setSection(id as KnowledgeSectionKey)}
-        tabs={[
-          {
-            id: 'lessons',
-            label: `المسارات (${formatArabicNumber(KNOWLEDGE_TRACKS.length)})`,
-            testId: 'knowledge-tab-lessons',
-          },
-          {
-            id: 'encyclopedia',
-            label: 'الموسوعات',
-            testId: 'knowledge-tab-encyclopedia',
-          },
-          {
-            id: 'seerah_sunnah',
-            label: 'السيرة والسنن',
-            testId: 'knowledge-tab-seerah-sunnah',
-          },
-          {
-            id: 'nawawi',
-            label: 'الأربعون النووية',
-            testId: 'knowledge-tab-nawawi',
-          },
-          {
-            id: 'gems',
-            label: 'رياض والشمائل',
-            testId: 'knowledge-tab-gems',
-          },
-          {
-            id: 'adab',
-            label: 'آداب المسلم',
-            testId: 'knowledge-tab-adab',
-          },
-          {
-            id: 'stories',
-            label: 'قصص وقدوات',
-            testId: 'knowledge-tab-stories',
-          },
-          {
-            id: 'worship',
-            label: 'دليل العبادات',
-            testId: 'knowledge-tab-worship',
-          },
-          {
-            id: 'qa',
-            label: `الأسئلة (${formatArabicNumber(ISLAMIC_QA_BANK.length)})`,
-            testId: 'knowledge-tab-qa',
-          },
-          {
-            id: 'quiz',
-            label: `الاختبار (${formatArabicNumber(KNOWLEDGE_QUIZ_QUESTIONS.length)})`,
-            testId: 'knowledge-tab-quiz',
-          },
-        ]}
+        {...(lockedSection
+          ? {}
+          : {
+              tabsAriaLabel: 'أقسام زاد العلم الشرعي',
+              tabGridClassName: 'grid-cols-2 sm:grid-cols-5',
+              activeTabId: section,
+              onSelectTab: (id: string) =>
+                setSection(id as KnowledgeSectionKey),
+              tabs: [
+                {
+                  id: 'lessons',
+                  label: `المسارات (${formatArabicNumber(KNOWLEDGE_TRACKS.length)})`,
+                  testId: 'knowledge-tab-lessons',
+                },
+                {
+                  id: 'encyclopedia',
+                  label: 'الموسوعات',
+                  testId: 'knowledge-tab-encyclopedia',
+                },
+                {
+                  id: 'seerah_sunnah',
+                  label: 'السيرة والسنن',
+                  testId: 'knowledge-tab-seerah-sunnah',
+                },
+                {
+                  id: 'nawawi',
+                  label: 'الأربعون النووية',
+                  testId: 'knowledge-tab-nawawi',
+                },
+                {
+                  id: 'gems',
+                  label: 'رياض والشمائل',
+                  testId: 'knowledge-tab-gems',
+                },
+                {
+                  id: 'adab',
+                  label: 'آداب المسلم',
+                  testId: 'knowledge-tab-adab',
+                },
+                {
+                  id: 'stories',
+                  label: 'قصص وقدوات',
+                  testId: 'knowledge-tab-stories',
+                },
+                {
+                  id: 'worship',
+                  label: 'دليل العبادات',
+                  testId: 'knowledge-tab-worship',
+                },
+                {
+                  id: 'qa',
+                  label: `الأسئلة (${formatArabicNumber(ISLAMIC_QA_BANK.length)})`,
+                  testId: 'knowledge-tab-qa',
+                },
+                {
+                  id: 'quiz',
+                  label: `الاختبار (${formatArabicNumber(KNOWLEDGE_QUIZ_QUESTIONS.length)})`,
+                  testId: 'knowledge-tab-quiz',
+                },
+              ],
+            })}
       />
 
       {/* ==================== DAILY SUGGESTED KNOWLEDGE WIRD ==================== */}
@@ -589,27 +600,29 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
       </section>
 
       {/* ==================== SECTION: ENCYCLOPEDIA (MISTAKES, DISTINCTIONS, VIRTUES, MAJOR SINS, MIRATH) ==================== */}
-      {section === 'encyclopedia' && (
+      {effectiveSection === 'encyclopedia' && (
         <KnowledgeEncyclopediaView
           key={`enc-${encyclopediaSubTabOverride}`}
           initialSubTab={encyclopediaSubTabOverride}
+          lockedSubTab={lockedSection === 'encyclopedia' ? encyclopediaSubTabOverride : undefined}
           practicedVirtueIds={progress.practicedVirtueIds ?? []}
           onTogglePracticedVirtue={(id) => onTogglePracticedVirtue?.(id)}
         />
       )}
 
       {/* ==================== SECTION: SEERAH TIMELINE, FORGOTTEN SUNNAHS & FLASHCARDS ==================== */}
-      {section === 'seerah_sunnah' && (
+      {effectiveSection === 'seerah_sunnah' && (
         <SeerahAndSunnahView
           key={`seerah-${seerahSubTabOverride}`}
           practicedSunnahIds={progress.practicedSunnahIds ?? []}
           onTogglePracticedSunnah={onTogglePracticedSunnah}
           initialSubTab={seerahSubTabOverride}
+          lockedSubTab={lockedSection === 'seerah_sunnah' ? seerahSubTabOverride : undefined}
         />
       )}
 
       {/* ==================== SECTION: 42 NAWAWI HADITHS ==================== */}
-      {section === 'nawawi' && (
+      {effectiveSection === 'nawawi' && (
         <NawawiHadithsView
           studiedHadithIds={progress.studiedHadithIds ?? []}
           onToggleStudiedHadith={onToggleStudiedHadith}
@@ -617,7 +630,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
       )}
 
       {/* ==================== SECTION: HADITH QUDSI, RIYAD & SHAMAIL ==================== */}
-      {section === 'gems' && (
+      {effectiveSection === 'gems' && (
         <HadithGemsView
           key={`gems-${gemShelfOverride}`}
           readGemsIds={progress.readGemsIds ?? []}
@@ -627,7 +640,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
       )}
 
       {/* ==================== SECTION: MUSLIM DAILY ADAB ==================== */}
-      {section === 'adab' && (
+      {effectiveSection === 'adab' && (
         <AdabMuslimView
           key={`adab-${adabCatOverride}`}
           readAdabIds={progress.readAdabIds ?? []}
@@ -637,7 +650,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
       )}
 
       {/* ==================== SECTION: PROPHETS & COMPANIONS STORIES ==================== */}
-      {section === 'stories' && (
+      {effectiveSection === 'stories' && (
         <StoriesLibraryView
           readStoryIds={progress.readStoryIds ?? []}
           onToggleReadStory={onToggleReadStory}
@@ -822,7 +835,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
       })()}
 
       {/* ==================== SECTION 1: 10 STRUCTURED TRACKS ==================== */}
-      {section === 'lessons' && (
+      {effectiveSection === 'lessons' && (
         <div className="space-y-5">
           {/* Track Selector Grid (Balanced 2x5 on desktop, 5x2 on mobile) */}
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
@@ -1105,7 +1118,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
       )}
 
       {/* ==================== SECTION 2: SEARCHABLE Q&A BANK ==================== */}
-      {section === 'qa' && (
+      {effectiveSection === 'qa' && (
         <section className="rounded-3xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#D4AF37]/15 dark:bg-[#111F1C]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -1254,7 +1267,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
       )}
 
       {/* ==================== SECTION 3: INTERACTIVE KNOWLEDGE QUIZ ==================== */}
-      {section === 'quiz' && (
+      {effectiveSection === 'quiz' && (
         <section
           data-testid="knowledge-quiz-section"
           className="rounded-3xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#D4AF37]/15 dark:bg-[#111F1C]"

@@ -60,6 +60,8 @@ export type DuasTabSection =
   | 'journal';
 
 interface DuasAndJournalViewProps {
+  /** سلم الصفحات المستقلة: عند تمريره تصبح الصفحة قسمًا واحدًا بلا تبويبات */
+  lockedSection?: DuasTabSection;
   todayIstighfar: number;
   dailyGoal: number;
   allTimeIstighfar: number;
@@ -207,16 +209,18 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
   isPrivacyUnlocked,
   onUnlockPrivacy,
   onJumpToLibrarySection,
+  lockedSection,
 }) => {
   const [section, setSection] = useState<DuasTabSection>(
     initialSection ?? 'istighfar'
   );
+  const effectiveSection = lockedSection ?? section;
 
   useEffect(() => {
-    if (initialSection) {
+    if (initialSection && !lockedSection) {
       setSection(initialSection);
     }
-  }, [initialSection]);
+  }, [initialSection, lockedSection]);
 
   useEffect(() => {
     return () => {
@@ -404,42 +408,46 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
             </div>
           ) : undefined
         }
-        tabsAriaLabel="أقسام الاستغفار والسبحة والأدعية"
-        tabGridClassName="grid-cols-3 lg:grid-cols-6"
-        activeTabId={section}
-        onSelectTab={(id) => setSection(id as DuasTabSection)}
-        tabs={[
-          { id: 'istighfar', label: 'الاستغفار', testId: 'duas-tab-istighfar' },
-          {
-            id: 'tasbih',
-            label: 'السبحة الحرة',
-            shortLabel: 'السبحة',
-            testId: 'duas-tab-tasbih',
-          },
-          {
-            id: 'duas',
-            label: 'موسوعة الأدعية',
-            shortLabel: 'الأدعية',
-            testId: 'duas-tab-duas',
-          },
-          {
-            id: 'times',
-            label: 'الإجابة والاستخارة',
-            shortLabel: 'الاستخارة',
-            testId: 'duas-tab-times',
-          },
-          { id: 'beloved', label: 'بظهر الغيب', testId: 'duas-tab-beloved' },
-          {
-            id: 'journal',
-            label: 'دفتر الأدعية',
-            shortLabel: 'الدفتر',
-            testId: 'duas-tab-journal',
-          },
-        ]}
+        {...(lockedSection
+          ? {}
+          : {
+              tabsAriaLabel: 'أقسام الاستغفار والسبحة والأدعية',
+              tabGridClassName: 'grid-cols-3 lg:grid-cols-6',
+              activeTabId: section,
+              onSelectTab: (id: string) => setSection(id as DuasTabSection),
+              tabs: [
+                { id: 'istighfar', label: 'الاستغفار', testId: 'duas-tab-istighfar' },
+                {
+                  id: 'tasbih',
+                  label: 'السبحة الحرة',
+                  shortLabel: 'السبحة',
+                  testId: 'duas-tab-tasbih',
+                },
+                {
+                  id: 'duas',
+                  label: 'موسوعة الأدعية',
+                  shortLabel: 'الأدعية',
+                  testId: 'duas-tab-duas',
+                },
+                {
+                  id: 'times',
+                  label: 'الإجابة والاستخارة',
+                  shortLabel: 'الاستخارة',
+                  testId: 'duas-tab-times',
+                },
+                { id: 'beloved', label: 'بظهر الغيب', testId: 'duas-tab-beloved' },
+                {
+                  id: 'journal',
+                  label: 'دفتر الأدعية',
+                  shortLabel: 'الدفتر',
+                  testId: 'duas-tab-journal',
+                },
+              ],
+            })}
       />
 
       {/* SECTION 1: Istighfar Tasbih */}
-      {section === 'istighfar' && (
+      {effectiveSection === 'istighfar' && (
         <IstighfarView
           todayCount={todayIstighfar}
           dailyGoal={dailyGoal}
@@ -458,7 +466,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
       )}
 
       {/* SECTION 1.5: Free Multi-Dhikr Electronic Tasbih */}
-      {section === 'tasbih' && (
+      {effectiveSection === 'tasbih' && (
         <FreeTasbihView
           items={tasbihItems}
           onIncrementItem={onIncrementTasbih}
@@ -474,7 +482,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
       )}
 
       {/* SECTION 2: Expanded 120+ Duas Encyclopedia + Daily Dua Wird + Focus Munajat */}
-      {section === 'duas' && (
+      {effectiveSection === 'duas' && (
         <div
           data-testid="duas-encyclopedia-section"
           className="space-y-4"
@@ -1023,7 +1031,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
       )}
 
       {/* SECTION 2.5: Live Dua Answer Times, Etiquette & Interactive Istikhara */}
-      {section === 'times' && (
+      {effectiveSection === 'times' && (
         <DuaTimesAndIstikharaPanel
           prayerSchedule={prayerSchedule}
           nowMinutesFromMidnight={nowMinutesFromMidnight}
@@ -1036,7 +1044,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
       )}
 
       {/* SECTION 2.75: Beloved Duas (Prayers in Absentia / بظهر الغيب) */}
-      {section === 'beloved' && (
+      {effectiveSection === 'beloved' && (
         <PrivacyPinGate
           pinHash={effectivePinHash}
           isUnlocked={isPrivacyUnlocked}
@@ -1056,7 +1064,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
       )}
 
       {/* SECTION 3: Upgraded Dated Daily Dua Journal */}
-      {section === 'journal' && (
+      {effectiveSection === 'journal' && (
         <PrivacyPinGate
           pinHash={effectivePinHash}
           isUnlocked={isPrivacyUnlocked}

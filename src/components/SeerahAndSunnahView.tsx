@@ -22,6 +22,8 @@ interface SeerahAndSunnahViewProps {
   practicedSunnahIds: string[];
   onTogglePracticedSunnah: (sunnahId: string) => void;
   initialSubTab?: 'timeline' | 'sunnahs' | 'flashcards';
+  /** سلم الصفحات المستقلة: عند تمريره تختفي التبويبات الداخلية */
+  lockedSubTab?: 'timeline' | 'sunnahs' | 'flashcards';
 }
 
 const SUNNAH_CATEGORIES: ('all' | ForgottenSunnahCategory)[] = [
@@ -37,10 +39,12 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
   practicedSunnahIds,
   onTogglePracticedSunnah,
   initialSubTab = 'timeline',
+  lockedSubTab,
 }) => {
   const [subTab, setSubTab] = useState<'timeline' | 'sunnahs' | 'flashcards'>(
     initialSubTab
   );
+  const effectiveSubTab = lockedSubTab ?? subTab;
   const [eraFilter, setEraFilter] = useState<'all' | 'مكي' | 'مدني'>('all');
   const [sunnahCat, setSunnahCat] = useState<'all' | ForgottenSunnahCategory>(
     'all'
@@ -76,7 +80,8 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
 
   return (
     <div className="space-y-4" data-testid="seerah-and-sunnah-view">
-      {/* Sub-navigation */}
+      {/* Sub-navigation — مخفية في الصفحات المستقلة */}
+      {!lockedSubTab && (
       <div className="segmented-track grid grid-cols-3 gap-1">
         <button
           type="button"
@@ -114,9 +119,10 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
           <span>بطاقات المراجعة</span>
         </button>
       </div>
+      )}
 
       {/* TAB 1: Seerah Chronological Timeline + Caliphs & Ten Promised */}
-      {subTab === 'timeline' && (
+      {effectiveSubTab === 'timeline' && (
         <div className="space-y-5">
           <section className="sanctuary-card rounded-3xl p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -222,7 +228,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
       )}
 
       {/* TAB 2: 30 Forgotten Prophetic Sunnahs */}
-      {subTab === 'sunnahs' && (
+      {effectiveSubTab === 'sunnahs' && (
         <section className="sanctuary-card rounded-3xl p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -329,7 +335,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
       )}
 
       {/* TAB 3: Interactive Knowledge Flashcards */}
-      {subTab === 'flashcards' && (
+      {effectiveSubTab === 'flashcards' && (
         <section
           data-testid="knowledge-flashcards-section"
           className="sanctuary-card mx-auto max-w-2xl rounded-3xl p-5 sm:p-6 space-y-4"

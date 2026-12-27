@@ -8,10 +8,12 @@ export const DETAIL_PROGRESS_KEY = 'wird_detail_progress_v1';
 
 const DAY_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
+import { DEVICE_TIMEZONE } from './deviceTimezone';
+
 export function getDayKeyCairo(now: Date = new Date()): string {
   try {
     return new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Africa/Cairo',
+      timeZone: DEVICE_TIMEZONE,
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',

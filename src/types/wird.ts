@@ -35,7 +35,8 @@ export type AppTab =
   | 'library'
   | 'duas'
   | 'knowledge'
-  | 'record';
+  | 'record'
+  | 'ramadan';
 
 export type QuranPassageKey =
   | 'ayat_kursi'

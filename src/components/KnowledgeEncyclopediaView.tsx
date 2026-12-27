@@ -30,6 +30,8 @@ import { WhatsAppShareButton } from './WhatsAppShareButton';
 
 interface KnowledgeEncyclopediaViewProps {
   initialSubTab?: EncyclopediaSubTab;
+  /** سلم الصفحات المستقلة: عند تمريره تختفي التبويبات الداخلية */
+  lockedSubTab?: EncyclopediaSubTab;
   practicedVirtueIds: string[];
   onTogglePracticedVirtue: (virtueId: string) => void;
 }
@@ -53,10 +55,12 @@ export const KnowledgeEncyclopediaView: React.FC<
   KnowledgeEncyclopediaViewProps
 > = ({
   initialSubTab = 'mistakes',
+  lockedSubTab,
   practicedVirtueIds,
   onTogglePracticedVirtue,
 }) => {
   const [subTab, setSubTab] = useState<EncyclopediaSubTab>(initialSubTab);
+  const effectiveSubTab = lockedSubTab ?? subTab;
   const [mistakeCat, setMistakeCat] = useState<'all' | CommonMistakeCategoryKey>(
     'all'
   );
@@ -163,7 +167,8 @@ export const KnowledgeEncyclopediaView: React.FC<
           </div>
         </div>
 
-        {/* 5 Sub-Tabs */}
+        {/* 5 Sub-Tabs — مخفية في الصفحات المستقلة */}
+        {!lockedSubTab && (
         <div
           role="tablist"
           aria-label="أبواب الموسوعات الشرعية"
@@ -213,12 +218,13 @@ export const KnowledgeEncyclopediaView: React.FC<
             </button>
           ))}
         </div>
+        )}
       </div>
 
       {/* Shared Search Input for the 4 text encyclopedias */}
-      {subTab !== 'mirath' && (
+      {effectiveSubTab !== 'mirath' && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {subTab === 'mistakes' ? (
+          {effectiveSubTab === 'mistakes' ? (
             <div className="flex flex-wrap gap-1.5">
               {COMMON_MISTAKE_CATEGORIES.map((cat) => (
                 <button
@@ -245,7 +251,7 @@ export const KnowledgeEncyclopediaView: React.FC<
             </p>
           ) : (
             <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
-              {subTab === 'distinctions'
+              {effectiveSubTab === 'distinctions'
                 ? 'مقارنات واضحة تُزيل اللبس بين المصطلحات الشرعية المتقاربة'
                 : 'تنبيه عملي موثّق بالآيات والأحاديث للوقاية والتوبة الصادقة'}
             </p>
@@ -269,7 +275,7 @@ export const KnowledgeEncyclopediaView: React.FC<
       )}
 
       {/* ==================== 1. COMMON MISTAKES ==================== */}
-      {subTab === 'mistakes' && (
+      {effectiveSubTab === 'mistakes' && (
         <div
           data-testid="encyclopedia-mistakes-list"
           className="grid grid-cols-1 gap-3.5 lg:grid-cols-2"
@@ -357,7 +363,7 @@ export const KnowledgeEncyclopediaView: React.FC<
       )}
 
       {/* ==================== 2. SHARIA DISTINCTIONS ==================== */}
-      {subTab === 'distinctions' && (
+      {effectiveSubTab === 'distinctions' && (
         <div
           data-testid="encyclopedia-distinctions-list"
           className="space-y-3.5"
@@ -417,7 +423,7 @@ export const KnowledgeEncyclopediaView: React.FC<
       )}
 
       {/* ==================== 3. VIRTUES OF DEEDS ==================== */}
-      {subTab === 'virtues' && (
+      {effectiveSubTab === 'virtues' && (
         <div
           data-testid="encyclopedia-virtues-list"
           className="grid grid-cols-1 gap-3.5 lg:grid-cols-2"
@@ -486,7 +492,7 @@ export const KnowledgeEncyclopediaView: React.FC<
       )}
 
       {/* ==================== 4. MAJOR SINS WARNING ==================== */}
-      {subTab === 'major_sins' && (
+      {effectiveSubTab === 'major_sins' && (
         <div
           data-testid="encyclopedia-major-sins-list"
           className="grid grid-cols-1 gap-3.5 lg:grid-cols-2"
@@ -536,7 +542,7 @@ export const KnowledgeEncyclopediaView: React.FC<
       )}
 
       {/* ==================== 5. MIRATH & EDUCATIONAL INHERITANCE SIMPLIFIER ==================== */}
-      {subTab === 'mirath' && (
+      {effectiveSubTab === 'mirath' && (
         <div data-testid="encyclopedia-mirath-section" className="space-y-5">
           {/* Quick Reference of the 6 Quranic Shares */}
           <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/30">

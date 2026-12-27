@@ -74,6 +74,8 @@ export interface AdhkarJumpRequest {
 interface AdhkarAndQuranLibraryViewProps {
   initialSection?: LibrarySection;
   adhkarJump?: AdhkarJumpRequest | null;
+  /** سلم الصفحات المستقلة: عند تمريره تصبح الصفحة قسمًا واحدًا بلا تبويبات */
+  lockedSection?: LibrarySection;
   todayCairo: string;
   todayLog: DailyWirdLog;
   prayerSchedule: CairoPrayerSchedule;
@@ -186,8 +188,10 @@ export const AdhkarAndQuranLibraryView: React.FC<
   onJumpToDuasSection,
   onIncrementParadiseTreasure,
   onToggleRevivedSunnah,
+  lockedSection,
 }) => {
   const [section, setSection] = useState<LibrarySection>(initialSection);
+  const effectiveSection = lockedSection ?? section;
   const [adhkarCategory, setAdhkarCategory] = useState<AdhkarCategoryKey>(() =>
     getDefaultAdhkarCategory()
   );
@@ -205,10 +209,12 @@ export const AdhkarAndQuranLibraryView: React.FC<
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
+    if (lockedSection) return;
     setSection(initialSection);
-  }, [initialSection]);
+  }, [initialSection, lockedSection]);
 
   useEffect(() => {
+    if (lockedSection) return;
     if (!adhkarJump || adhkarJump.nonce <= 0) return;
     setSection(adhkarJump.section);
     if (adhkarJump.category) {
@@ -217,7 +223,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
     if (typeof adhkarJump.searchQuery === 'string') {
       setAdhkarSearch(adhkarJump.searchQuery);
     }
-  }, [adhkarJump]);
+  }, [adhkarJump, lockedSection]);
 
   useEffect(() => {
     return () => {
@@ -426,48 +432,63 @@ export const AdhkarAndQuranLibraryView: React.FC<
             setFocusIndex(0);
           },
         }}
-        tabsAriaLabel="أقسام الأذكار والمواقف والسبحة والرقية والأسماء الحسنى"
-        tabGridClassName="grid-cols-5"
-        activeTabId={section}
-        onSelectTab={(id) => setSection(id as LibrarySection)}
-        tabs={[
-          {
-            id: 'adhkar',
-            label: 'حصن المسلم',
-            shortLabel: 'الأذكار',
-            testId: 'library-tab-adhkar',
-          },
-          {
-            id: 'situations',
-            label: 'المواقف والغراس',
-            shortLabel: 'المواقف',
-            testId: 'library-tab-situations',
-          },
-          {
-            id: 'tasbih',
-            label: 'السبحة الحرة',
-            shortLabel: 'السبحة',
-            testId: 'library-tab-tasbih',
-          },
-          {
-            id: 'ruqyah',
-            label: 'الرقية الشرعية',
-            shortLabel: 'الرقية',
-            testId: 'library-tab-ruqyah',
-            icon: <Shield className="hidden h-3.5 w-3.5 shrink-0 sm:inline" aria-hidden="true" />,
-          },
-          {
-            id: 'names',
-            label: 'أسماء الله الحسنى',
-            shortLabel: 'الأسماء',
-            testId: 'library-tab-names',
-            icon: <Sparkles className="hidden h-3.5 w-3.5 shrink-0 sm:inline" aria-hidden="true" />,
-          },
-        ]}
+        {...(lockedSection
+          ? {}
+          : {
+              tabsAriaLabel:
+                'أقسام الأذكار والمواقف والسبحة والرقية والأسماء الحسنى',
+              tabGridClassName: 'grid-cols-5',
+              activeTabId: section,
+              onSelectTab: (id: string) => setSection(id as LibrarySection),
+              tabs: [
+                {
+                  id: 'adhkar',
+                  label: 'حصن المسلم',
+                  shortLabel: 'الأذكار',
+                  testId: 'library-tab-adhkar',
+                },
+                {
+                  id: 'situations',
+                  label: 'المواقف والغراس',
+                  shortLabel: 'المواقف',
+                  testId: 'library-tab-situations',
+                },
+                {
+                  id: 'tasbih',
+                  label: 'السبحة الحرة',
+                  shortLabel: 'السبحة',
+                  testId: 'library-tab-tasbih',
+                },
+                {
+                  id: 'ruqyah',
+                  label: 'الرقية الشرعية',
+                  shortLabel: 'الرقية',
+                  testId: 'library-tab-ruqyah',
+                  icon: (
+                    <Shield
+                      className="hidden h-3.5 w-3.5 shrink-0 sm:inline"
+                      aria-hidden="true"
+                    />
+                  ),
+                },
+                {
+                  id: 'names',
+                  label: 'أسماء الله الحسنى',
+                  shortLabel: 'الأسماء',
+                  testId: 'library-tab-names',
+                  icon: (
+                    <Sparkles
+                      className="hidden h-3.5 w-3.5 shrink-0 sm:inline"
+                      aria-hidden="true"
+                    />
+                  ),
+                },
+              ],
+            })}
       />
 
       {/* SECTION 1: Complete Daily Hisn al-Muslim (9 Categories + Focus Mode + Custom + Audio) */}
-      {section === 'adhkar' && (
+      {effectiveSection === 'adhkar' && (
         <div className="space-y-3.5">
           {/* 1-Tap Instant Real-Life Moment Dhikr Bar */}
           <InstantMomentDhikrCard />
@@ -1211,7 +1232,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
       )}
 
       {/* SECTION 1B: Situational Adhkar, Paradise Treasures & Daily Revived Sunnah */}
-      {section === 'situations' && (
+      {effectiveSection === 'situations' && (
         <SituationalAndTreasuresPanel
           todayCairo={todayCairo}
           paradiseTreasures={todayLog.paradise_treasures}
@@ -1225,7 +1246,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
       )}
 
       {/* SECTION 2: Unified Free Electronic Tasbih + Post-Prayer 33-33-33-1 */}
-      {section === 'tasbih' && (
+      {effectiveSection === 'tasbih' && (
         <FreeTasbihView
           items={tasbihItems}
           onIncrementItem={onIncrementTasbih}
@@ -1241,7 +1262,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
       )}
 
       {/* SECTION 3: Comprehensive Ruqyah Shar'iyyah Master Section */}
-      {section === 'ruqyah' && (
+      {effectiveSection === 'ruqyah' && (
         <RuqyahMasterSection
           todayCairo={todayCairo}
           todayLog={todayLog}
@@ -1271,7 +1292,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
       )}
 
       {/* SECTION 4: 99 Names of Allah Master Section */}
-      {section === 'names' && (
+      {effectiveSection === 'names' && (
         <NamesOfAllahMasterSection
           todayCairo={todayCairo}
           reflectedNameNumbers={reflectedNameNumbers}
