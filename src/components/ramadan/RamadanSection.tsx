@@ -4,27 +4,35 @@ import {
   ArrowLeft,
   BookMarked,
   Calculator,
+  CalendarDays,
   HandHeart,
+  MessageCircleQuestion,
   MoonStar,
   Scale,
   Sparkles,
   Sunrise,
+  TentTree,
   Timer,
 } from 'lucide-react';
+import type { PrayerLocationConfig } from '../../types/wird';
+import { MonthlyImsakiyahModal } from '../MonthlyImsakiyahModal';
 import {
   DAY_ACTIONS,
   computeKhatmahSummary,
   computeRamadanCountdown,
   countCompletedQadrNights,
+  countItikafDone,
   formatArabicNumber,
   getPreviousDayKey,
   parseDayActionsState,
   parseFitrState,
+  parseItikafState,
   parseKhatmahState,
   parseQadrState,
   parseTarawihState,
   parseMizanState,
   RAMADAN_DUAS,
+  RAMADAN_FAQ,
   RAMADAN_LS_KEYS,
   readRamadanJson,
   toArabicDigits,
@@ -35,6 +43,8 @@ import {
 } from '../../data/ramadanData';
 import { RamadanDayCompanion } from './RamadanDayCompanion';
 import { RamadanDuasView } from './RamadanDuasView';
+import { RamadanFaqView } from './RamadanFaqView';
+import { RamadanItikafView } from './RamadanItikafView';
 import { RamadanKhatmahView } from './RamadanKhatmahView';
 import { RamadanMizanView } from './RamadanMizanView';
 import { RamadanNightOfQadrView } from './RamadanNightOfQadrView';
@@ -53,7 +63,9 @@ export type RamadanPageKey =
   | 'duas'
   | 'qadr'
   | 'fitr'
-  | 'mizan';
+  | 'mizan'
+  | 'itikaf'
+  | 'faq';
 
 export interface RamadanSectionProps {
   page: RamadanPageKey;
@@ -64,6 +76,10 @@ export interface RamadanSectionProps {
   onNavigatePage: (page: RamadanPageKey) => void;
   /** للروابط العابرة مثل 'today-essentials' */
   onNavigateSidebarTarget?: (target: string) => void;
+  /** إعدادات الموقع لمواقيت الإمساكية */
+  prayerLocation?: PrayerLocationConfig;
+  /** إزاحة المواقيت اليدوية بالدقائق */
+  prayerOffsetMinutes?: number;
 }
 
 /* ------------------------------------------------------------------ */
@@ -82,6 +98,7 @@ interface RamadanLiveStats {
   fitrDone: boolean;
   fitrMembers: number | null;
   mizanWeeksFilled: number;
+  itikafReadyItems: number;
 }
 
 function readLiveStats(todayKey: string): RamadanLiveStats {
@@ -91,6 +108,7 @@ function readLiveStats(todayKey: string): RamadanLiveStats {
   const qadr: QadrState = parseQadrState(readRamadanJson(RAMADAN_LS_KEYS.qadr));
   const fitr = parseFitrState(readRamadanJson(RAMADAN_LS_KEYS.fitr));
   const mizan: MizanState = parseMizanState(readRamadanJson(RAMADAN_LS_KEYS.mizan));
+  const itikaf = parseItikafState(readRamadanJson(RAMADAN_LS_KEYS.itikaf));
 
   const todayMarks = dayActions[todayKey] ?? {};
   const totalToday = DAY_ACTIONS.length;
@@ -116,6 +134,7 @@ function readLiveStats(todayKey: string): RamadanLiveStats {
     fitrDone: fitr.done,
     fitrMembers: fitr.members,
     mizanWeeksFilled,
+    itikafReadyItems: countItikafDone(itikaf),
   };
 }
 
@@ -235,6 +254,22 @@ const PORTAL_SECTIONS: PortalSectionCard[] = [
     testid: 'ramadan-card-mizan',
     statText: (s) => `أسابيع مسجّلة: ${formatArabicNumber(s.mizanWeeksFilled)} من ٤`,
   },
+  {
+    key: 'itikaf',
+    title: 'الاعتكاف',
+    desc: 'سنّة العشر الأواخر: ما يجب أن تعرفه، وقائمة جاهزية تحفظها على جهازك.',
+    icon: TentTree,
+    testid: 'ramadan-card-itikaf',
+    statText: (s) => `جاهزية: ${formatArabicNumber(s.itikafReadyItems)} من ٨` ,
+  },
+  {
+    key: 'faq',
+    title: 'أسئلة الصيام الشائعة',
+    desc: 'إجابات مبسّطة أمينة للأسئلة التي يكثر سؤالها — مع الدليل حيث يوجد.',
+    icon: MessageCircleQuestion,
+    testid: 'ramadan-card-faq',
+    statText: () => `${formatArabicNumber(RAMADAN_FAQ.length)} سؤالًا مبسّطًا`,
+  },
 ];
 
 const PortalView: React.FC<RamadanSectionProps> = ({
@@ -242,10 +277,13 @@ const PortalView: React.FC<RamadanSectionProps> = ({
   deviceTimezone,
   onNavigatePage,
   onNavigateSidebarTarget,
+  prayerLocation,
+  prayerOffsetMinutes,
 }) => {
   const reducedMotion = useReducedMotion();
   const [tick, setTick] = useState(0);
   const [stats, setStats] = useState<RamadanLiveStats>(() => readLiveStats(todayKey));
+  const [imsakiyahOpen, setImsakiyahOpen] = useState(false);
 
   // تحديث الأرقام الحية: عند العودة من صفحة داخلية (إعادة تركيب) وعند كل دقيقة
   useEffect(() => {
@@ -393,7 +431,36 @@ const PortalView: React.FC<RamadanSectionProps> = ({
         </button>
       </motion.section>
 
-      {/* بطاقات الأقسام السبعة */}
+      {/* بطاقة الإمساكية الشهرية: جدول ٣٠ يومًا جاهز للطباعة/المشاركة */}
+      <motion.section
+        {...fade}
+        transition={{ duration: 0.36, ease: 'easeOut' }}
+        data-testid="ramadan-imsakiyah-card"
+        className="sanctuary-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 sm:rounded-3xl"
+      >
+        <div className="flex items-center gap-2.5">
+          <span className="icon-tile shrink-0">
+            <CalendarDays className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">إمساكية ٣٠ يومًا</p>
+            <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+              جدول شهر كامل: الإمساك والفجر والمغرب بلدك — يعمل بلا إنترنت
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          data-testid="ramadan-open-monthly-imsakiyah"
+          onClick={() => setImsakiyahOpen(true)}
+          className="btn-secondary inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold"
+        >
+          <span>فتح الإمساكية</span>
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </motion.section>
+
+      {/* بطاقات الأقسام */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-3">
         {PORTAL_SECTIONS.map((section, index) => {
           const Icon = section.icon;
@@ -432,6 +499,16 @@ const PortalView: React.FC<RamadanSectionProps> = ({
       <p className="px-1 text-center text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
         كل ما يُسجَّل هنا يبقى على جهازك وحده — لا حساب ولا خادم ولا مشاركة.
       </p>
+
+      {/* الإمساكية الشهرية */}
+      {prayerLocation && (
+        <MonthlyImsakiyahModal
+          isOpen={imsakiyahOpen}
+          onClose={() => setImsakiyahOpen(false)}
+          location={prayerLocation}
+          offsetMinutes={prayerOffsetMinutes ?? 0}
+        />
+      )}
     </div>
   );
 };
@@ -446,8 +523,17 @@ export const RamadanSection: React.FC<RamadanSectionProps> = ({
   deviceTimezone,
   onNavigatePage,
   onNavigateSidebarTarget,
+  prayerLocation,
+  prayerOffsetMinutes,
 }) => {
-  const subProps = { todayKey, deviceTimezone, onNavigatePage, onNavigateSidebarTarget };
+  const subProps = {
+    todayKey,
+    deviceTimezone,
+    onNavigatePage,
+    onNavigateSidebarTarget,
+    prayerLocation,
+    prayerOffsetMinutes,
+  };
 
   return (
     <div className="mx-auto w-full max-w-3xl px-1.5 pb-6 sm:px-2">
@@ -467,6 +553,8 @@ export const RamadanSection: React.FC<RamadanSectionProps> = ({
       {page === 'qadr' && <RamadanNightOfQadrView {...subProps} />}
       {page === 'fitr' && <RamadanZakatFitrView {...subProps} />}
       {page === 'mizan' && <RamadanMizanView {...subProps} />}
+      {page === 'itikaf' && <RamadanItikafView {...subProps} />}
+      {page === 'faq' && <RamadanFaqView {...subProps} />}
     </div>
   );
 };

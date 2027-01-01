@@ -1165,6 +1165,14 @@ export default function App() {
           setActiveTab('ramadan');
           setRamadanPage('mizan');
           break;
+        case 'ramadan-itikaf':
+          setActiveTab('ramadan');
+          setRamadanPage('itikaf');
+          break;
+        case 'ramadan-faq':
+          setActiveTab('ramadan');
+          setRamadanPage('faq');
+          break;
         default:
           setActiveTab(target);
       }
@@ -4384,6 +4392,8 @@ export default function App() {
               todayKey={todayCairo}
               deviceTimezone={DEVICE_TIMEZONE}
               onNavigatePage={setRamadanPage}
+              prayerLocation={settings.prayer_location ?? DEFAULT_PRAYER_LOCATION}
+              prayerOffsetMinutes={settings.prayer_time_offset_minutes ?? 0}
               onNavigateSidebarTarget={(ramadanTarget) =>
                 navigateToSidebarTarget(
                   isValidSidebarTarget(ramadanTarget)

@@ -26,6 +26,8 @@ import {
   writeRamadanJson,
   type DayActionSlot,
 } from '../../data/ramadanData';
+import type { PrayerLocationConfig } from '../../types/wird';
+import { generateMonthlyImsakiyah } from '../../utils/monthlyImsakiyahLogic';
 import type { RamadanPageKey } from './RamadanSection';
 
 interface RamadanDayCompanionProps {
@@ -33,6 +35,10 @@ interface RamadanDayCompanionProps {
   deviceTimezone: string;
   onNavigatePage: (page: RamadanPageKey) => void;
   onNavigateSidebarTarget?: (target: string) => void;
+  /** إعدادات الموقع لمواقيت الإمساكية اليومية */
+  prayerLocation?: PrayerLocationConfig;
+  /** إزاحة المواقيت اليدوية بالدقائق */
+  prayerOffsetMinutes?: number;
 }
 
 const SLOT_ICONS: Record<DayActionSlot, React.FC<{ className?: string }>> = {
@@ -60,6 +66,8 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
   deviceTimezone,
   onNavigatePage,
   onNavigateSidebarTarget,
+  prayerLocation,
+  prayerOffsetMinutes,
 }) => {
   const reducedMotion = useReducedMotion();
   const [marks, setMarks] = useState<Record<string, boolean>>({});
@@ -96,6 +104,22 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
   const iftarDua = getIftarDuaText();
   const niyyahText = getNiyyahText();
 
+  // إمساكية اليوم: صف واحد من المحرك الموجود — بلا إنترنت وبموقع المستخدم نفسه
+  const todayImsakiyahRow = useMemo(() => {
+    if (!prayerLocation) return null;
+    try {
+      const rows = generateMonthlyImsakiyah(
+        prayerLocation,
+        new Date(),
+        1,
+        prayerOffsetMinutes ?? 0
+      );
+      return rows[0] ?? null;
+    } catch {
+      return null;
+    }
+  }, [prayerLocation, prayerOffsetMinutes, todayKey, deviceTimezone]);
+
   const fade = reducedMotion ? {} : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 } };
 
   return (
@@ -116,6 +140,55 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
           {todayKey.replace(/-/g, '/')}
         </span>
       </div>
+
+      {/* إمساكية اليوم — مواقيت بلدك في بطاقة واحدة */}
+      {todayImsakiyahRow && (
+        <motion.section
+          {...fade}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
+          aria-labelledby="ramadan-day-imsakiyah-heading"
+          className="sanctuary-card rounded-2xl p-4 sm:rounded-3xl"
+          data-testid="ramadan-day-imsakiyah"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="ramadan-day-imsakiyah-heading" className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">
+              إمساكية اليوم
+            </h2>
+            <span className="rounded-full bg-[#14533D]/8 px-2.5 py-1 text-[10px] font-bold text-[#14533D] dark:bg-[#D4AF37]/12 dark:text-[#E9CE78]">
+              {todayImsakiyahRow.weekdayAr} · {todayImsakiyahRow.hijriLabel}
+            </span>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
+              <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">الإمساك</p>
+              <p data-testid="ramadan-day-imsak" className="mt-1 text-lg font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
+                {todayImsakiyahRow.imsak12Ar}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
+              <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">الفجر</p>
+              <p data-testid="ramadan-day-fajr" className="mt-1 text-lg font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]">
+                {todayImsakiyahRow.fajr12Ar}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
+              <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">الشروق</p>
+              <p className="mt-1 text-lg font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
+                {todayImsakiyahRow.sunrise12Ar}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
+              <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">المغرب (الإفطار)</p>
+              <p data-testid="ramadan-day-maghrib" className="mt-1 text-lg font-bold text-[#2E9E6B] tabular-nums dark:text-[#4AD295]">
+                {todayImsakiyahRow.maghrib12Ar}
+              </p>
+            </div>
+          </div>
+          <p className="mt-2 text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">
+            تُحسب لموقعك من بطاقة المواقيت نفسها — والإمساك قبل الفجر بـ ١٠ دقائق احتياطًا.
+          </p>
+        </motion.section>
+      )}
 
       {/* إنجاز اليوم */}
       <motion.section

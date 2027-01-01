@@ -66,6 +66,8 @@ export type SidebarTarget =
   | 'ramadan-qadr'
   | 'ramadan-fitr'
   | 'ramadan-mizan'
+  | 'ramadan-itikaf'
+  | 'ramadan-faq'
   // وثبات عميقة داخل صفحة الأذكار والمحاسبة (روابط تفصيلية)
   | 'tools-heart-daily'
   | 'tools-friday'
@@ -652,6 +654,20 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
         titleAr: 'ميزان الشهر',
         subtitleAr: 'محاسبة أسبوعية هادئة بإحصاءات حية',
         target: 'ramadan-mizan',
+        details: [],
+      },
+      {
+        id: 'ramadan-itikaf-page',
+        titleAr: 'الاعتكاف',
+        subtitleAr: 'سنّة العشر الأواخر وقائمة جاهزية محفوظة',
+        target: 'ramadan-itikaf',
+        details: [],
+      },
+      {
+        id: 'ramadan-faq-page',
+        titleAr: 'أسئلة الصيام الشائعة',
+        subtitleAr: 'إجابات مبسّطة أمينة مع الدليل حيث يوجد',
+        target: 'ramadan-faq',
         details: [],
       },
     ],
