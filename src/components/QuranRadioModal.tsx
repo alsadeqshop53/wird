@@ -127,7 +127,7 @@ export const QuranRadioModal: React.FC<QuranRadioModalProps> = ({
             onClick={onClose}
             aria-label="إغلاق نافذة الإذاعة"
             data-testid="quran-radio-close-btn"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF8F5] text-[#586A63] transition hover:text-[#15241F] dark:border-white/10 dark:bg-[#11231F] dark:text-[#98ACA5] dark:hover:text-[#F4EFE4]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF8F5] text-[#586A63] transition hover:text-[#15241F] dark:border-white/10 dark:bg-[#11231F] dark:text-[#98ACA5] dark:hover:text-[#F4EFE4]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -339,7 +339,7 @@ export const QuranRadioMiniBar: React.FC<QuranRadioMiniBarProps> = ({
   return (
     <div
       data-testid="quran-radio-mini-bar"
-      className="fixed bottom-[64px] inset-x-3 z-40 mx-auto max-w-md lg:bottom-5 lg:inset-x-auto lg:left-5 lg:w-80"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] inset-x-3 z-40 mx-auto max-w-md lg:bottom-5 lg:inset-x-auto lg:left-5 lg:w-80"
     >
       <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#14533D]/35 bg-white/95 px-3 py-2 shadow-xl backdrop-blur-xl dark:border-[#D4AF37]/35 dark:bg-[#0F1F1C]/95">
         <button
@@ -371,7 +371,7 @@ export const QuranRadioMiniBar: React.FC<QuranRadioMiniBarProps> = ({
             type="button"
             onClick={onTogglePlay}
             aria-label={isPlaying ? 'إيقاف مؤقت' : 'تشغيل'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]"
           >
             {isLoading ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -385,7 +385,7 @@ export const QuranRadioMiniBar: React.FC<QuranRadioMiniBarProps> = ({
             type="button"
             onClick={onStop}
             aria-label="إغلاق الإذاعة"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E6DEC8] text-[#586A63] hover:text-rose-600 dark:border-white/10 dark:text-[#98ACA5]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E6DEC8] text-[#586A63] hover:text-rose-600 dark:border-white/10 dark:text-[#98ACA5]"
           >
             <X className="h-3.5 w-3.5" />
           </button>

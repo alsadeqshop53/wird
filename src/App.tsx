@@ -297,9 +297,12 @@ import {
 } from './utils/readingTypographyLogic';
 import {
   RADIO_CONNECT_TIMEOUT_MS,
+  buildRadioPlaybackChain,
   evaluateRadioWatchdog,
   getRadioConnectTimeoutMessageAr,
+  getRadioSourceUnavailableMessageAr,
 } from './utils/radioResilienceLogic';
+import { resolveThemePreference } from './utils/wirdLogic';
 import { SidebarShell } from './components/SidebarShell';
 import { DetailPageShell } from './components/DetailPageShell';
 import { Menu } from 'lucide-react';
@@ -455,9 +458,11 @@ export default function App() {
     }
   });
   const [ratingOpen, setRatingOpen] = useState(false);
+  const [typographyOpenSignal, setTypographyOpenSignal] = useState(0);
   const radioMediaRef = useRef<HTMLMediaElement | null>(null);
   const radioMediaKindRef = useRef<'audio' | 'hls' | null>(null);
   const radioHlsRef = useRef<{ destroy: () => void } | null>(null);
+  const radioAdvanceRef = useRef<(() => void) | null>(null);
   const radioWatchdogRef = useRef<number | null>(null);
 
   // 100% Offline Khushu Ambient Soundscape Mixer
@@ -693,21 +698,38 @@ export default function App() {
     todayCairo,
   ]);
 
+  // Mirror of the OS dark preference — يُحسّن أيقونة التبديل والقيم المحسومة في وضع «متابعة الجهاز»
+  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : true
+  );
+  const resolvedTheme = resolveThemePreference(settings.theme, systemPrefersDark);
+
   // Apply Dark/Light theme class & theme-color meta synchronously
+  // «متابعة الجهاز» تُحسم بـ matchMedia وتتجاوب حيًا مع تبديل النظام (wing 8)
   useEffect(() => {
     const root = document.documentElement;
-    if (settings.theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
+    const applyTheme = (dark: boolean) => {
+      root.classList.toggle('dark', dark);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', dark ? '#0A1412' : '#FAF8F5');
+      }
+    };
+    if (settings.theme === 'system') {
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      setSystemPrefersDark(media.matches);
+      applyTheme(media.matches);
+      const onSystemChange = (event: MediaQueryListEvent) => {
+        setSystemPrefersDark(event.matches);
+        applyTheme(event.matches);
+      };
+      media.addEventListener('change', onSystemChange);
+      return () => media.removeEventListener('change', onSystemChange);
     }
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) {
-      themeMeta.setAttribute(
-        'content',
-        settings.theme === 'dark' ? '#0A1412' : '#FAF8F5'
-      );
-    }
+    applyTheme(resolveThemePreference(settings.theme, false) === 'dark');
+    return undefined;
   }, [settings.theme]);
 
   // Apply Global UI Font Scale (100% / 106% / 112%)
@@ -910,6 +932,10 @@ export default function App() {
           break;
         case 'quick-access':
           setQuickAccessOpen(true);
+          break;
+        case 'quran-typography':
+          setActiveTab('quran');
+          setTypographyOpenSignal((n) => n + 1);
           break;
         case 'today':
           setActiveTab('today');
@@ -2703,6 +2729,7 @@ export default function App() {
       radioHlsRef.current.destroy();
       radioHlsRef.current = null;
     }
+    radioAdvanceRef.current = null;
     setRadioPlaying(false);
     setRadioLoading(false);
     setRadioStation(null);
@@ -2738,6 +2765,7 @@ export default function App() {
           : new Audio();
         el.preload = 'none';
         el.addEventListener('playing', () => {
+          radioAdvanceRef.current = null;
           setRadioLoading(false);
           setRadioPlaying(true);
           setRadioError(null);
@@ -2750,6 +2778,11 @@ export default function App() {
           setRadioLoading(true);
         });
         el.addEventListener('error', () => {
+          const advance = radioAdvanceRef.current;
+          if (advance) {
+            advance();
+            return;
+          }
           setRadioLoading(false);
           setRadioPlaying(false);
           setRadioError('تعذّر الاتصال بهذه الإذاعة الآن — جرّب محطة أخرى.');
@@ -2774,54 +2807,76 @@ export default function App() {
       setRadioStation(station);
       setRadioLoading(true);
 
-      const startNative = () => {
-        audio.src = station.streamUrl;
-        audio.play().catch(() => {
+      // سلسلة تشغيل مرتّبة: الرابط الأساسي أولًا (HLS ثم تشغيل أصلي) ثم البدائل
+      // حتى تنتهي برسالة صادقة بدل الاستسلام من أول فشل (wing 11)
+      const attempts = buildRadioPlaybackChain(station);
+      let attemptToken = 0;
+      const detachHls = () => {
+        if (radioHlsRef.current) {
+          radioHlsRef.current.destroy();
+          radioHlsRef.current = null;
+        }
+      };
+      // سلسلة جديدة تُنظّف أي مشغّل متبقٍ من جلسة سابقة (wing 12: منع تسريب hls)
+      detachHls();
+      const tryAttempt = (index: number) => {
+        const attempt = attempts[index];
+        if (!attempt) {
+          // انتهت السلسلة كلها — رسالة صادقة عن المصدر لا عن شبكة المستخدم
+          radioAdvanceRef.current = null;
+          detachHls();
+          audio.removeAttribute('src');
+          audio.load();
           setRadioLoading(false);
           setRadioPlaying(false);
-          setRadioError('اضغط تشغيل مرة أخرى للسماح بالصوت أو جرّب محطة أخرى.');
-        });
-      };
-
-      if (wantsHls) {
-        const video = audio as HTMLVideoElement;
-        if (video.canPlayType('application/vnd.apple.mpegurl')) {
-          // Safari يشغّل البث المباشر أصليًا دون مكتبات
-          startNative();
+          setRadioError(getRadioSourceUnavailableMessageAr());
           return;
         }
-        import('hls.js')
-          .then(({ default: Hls }) => {
-            if (!Hls.isSupported()) {
-              startNative();
-              return;
-            }
-            const hls = new Hls({ maxBufferLength: 20 });
-            hls.loadSource(station.streamUrl);
-            hls.attachMedia(video);
-            hls.on(Hls.Events.ERROR, (_event, data) => {
-              if (data.fatal) {
-                hls.destroy();
-                if (radioHlsRef.current === hls) radioHlsRef.current = null;
-                setRadioLoading(false);
-                setRadioPlaying(false);
-                setRadioError('تعذّر الاتصال بهذه الإذاعة الآن — جرّب محطة أخرى.');
-              }
-            });
-            radioHlsRef.current = hls;
-            video.play().catch(() => {
-              setRadioLoading(false);
-              setRadioError('اضغط تشغيل مرة أخرى للسماح بالصوت.');
-            });
-          })
-          .catch(() => {
-            setRadioLoading(false);
-            setRadioError('تعذّر تجهيز مشغّل البث المباشر — تأكد من الاتصال وحاول مجددًا.');
-          });
-        return;
-      }
+        attemptToken += 1;
+        const myToken = attemptToken;
+        setRadioLoading(true);
+        radioAdvanceRef.current = () => {
+          if (myToken !== attemptToken) return; // حدث قديم من محاولة سابقة
+          radioAdvanceRef.current = null; // ذاتي الاستهلاك — يمنع الاستدعاء المزدوج من حدث error ورفض play معًا
+          detachHls();
+          audio.removeAttribute('src');
+          audio.load();
+          tryAttempt(index + 1);
+        };
 
-      startNative();
+        if (attempt.useHls) {
+          import('hls.js')
+            .then(({ default: Hls }) => {
+              if (myToken !== attemptToken) return;
+              if (!Hls.isSupported()) {
+                radioAdvanceRef.current?.();
+                return;
+              }
+              const hls = new Hls({ maxBufferLength: 20 });
+              hls.loadSource(attempt.url);
+              hls.attachMedia(audio);
+              hls.on(Hls.Events.ERROR, (_event, data) => {
+                if (data.fatal && myToken === attemptToken) {
+                  radioAdvanceRef.current?.();
+                }
+              });
+              radioHlsRef.current = hls;
+              audio.play().catch(() => {
+                setRadioLoading(false);
+                setRadioError('اضغط تشغيل مرة أخرى للسماح بالصوت.');
+              });
+            })
+            .catch(() => {
+              radioAdvanceRef.current?.();
+            });
+        } else {
+          audio.src = attempt.url;
+          audio.play().catch(() => {
+            radioAdvanceRef.current?.();
+          });
+        }
+      };
+      tryAttempt(0);
     },
     [isOnline, radioPlaying, radioStation?.id]
   );
@@ -2886,6 +2941,7 @@ export default function App() {
     const id = window.setTimeout(() => {
       radioWatchdogRef.current = null;
       if (evaluateRadioWatchdog(true, Date.now() - startedAt) === 'give-up') {
+        radioAdvanceRef.current = null; // الرسالة صدرت — لا تُستأنف السلسلة بحدث متأخر
         setRadioLoading(false);
         setRadioPlaying(false);
         setRadioError(getRadioConnectTimeoutMessageAr());
@@ -3288,7 +3344,7 @@ export default function App() {
       : todayLog.evening_tahlil_count;
 
   return (
-    <div className="sanctuary-bg min-h-screen pb-20 text-[#16221E] transition-colors duration-200 lg:pb-10 lg:pr-[304px] dark:text-[#F3EFE6]">
+    <div className="sanctuary-bg min-h-screen pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-[#16221E] transition-colors duration-200 lg:pb-10 lg:pr-[304px] dark:text-[#F3EFE6]">
       {/* القائمة الجانبية الخارقة: فصول ← صفحات ← تفاصيل، بروابط عميقة وتثبيت */}
       <SidebarShell
         open={sidebarOpen}
@@ -3419,6 +3475,7 @@ export default function App() {
             </button>
             <ReadingTypographyPopover
               variant="desktop"
+              requestOpenSignal={typographyOpenSignal}
               readingFont={settings.reading_font_family ?? 'amiri'}
               quranFontSize={settings.quran_font_size}
               uiFontScale={settings.ui_font_scale ?? 'normal'}
@@ -3442,18 +3499,18 @@ export default function App() {
               type="button"
               onClick={() =>
                 handleUpdateSettings({
-                  theme: settings.theme === 'dark' ? 'light' : 'dark',
+                  theme: resolvedTheme === 'dark' ? 'light' : 'dark',
                 })
               }
               aria-label={
-                settings.theme === 'dark'
+                resolvedTheme === 'dark'
                   ? 'التبديل إلى المظهر الفاتح'
                   : 'التبديل إلى المظهر الداكن'
               }
-              title={settings.theme === 'dark' ? 'المظهر النهاري' : 'المظهر الليلي'}
+              title={resolvedTheme === 'dark' ? 'المظهر النهاري' : 'المظهر الليلي'}
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#124E39]/10 text-[#124E39] transition hover:bg-[#124E39]/20 active:scale-90 dark:bg-[#E5C66F]/15 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/25"
             >
-              {settings.theme === 'dark' ? (
+              {resolvedTheme === 'dark' ? (
                 <Sun className="h-4 w-4" aria-hidden="true" />
               ) : (
                 <Moon className="h-4 w-4" aria-hidden="true" />
@@ -3468,29 +3525,53 @@ export default function App() {
         id="main-content"
         className="mx-auto max-w-[1360px] px-3 pt-2 pb-6 sm:px-5 lg:pt-5 lg:pb-10 xl:px-8"
       >
-        {/* Mobile Non-Sticky Compact Jewel Top Bar */}
-        <div className="mb-2 flex flex-col items-stretch gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setActiveTab('today')}
-            aria-label="العودة إلى رئيسية وِرد"
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 self-start rounded-full pr-0.5 pl-1 text-[#124E39] dark:text-[#E9CE78]"
-          >
-            <img
-              src="./pwa-192x192.png"
-              alt="أيقونة تطبيق وِرد"
-              width={28}
-              height={28}
-              className="h-7 w-7 rounded-lg object-cover shadow-xs ring-1 ring-[#C9A033]/45 dark:ring-[#E5C66F]/35"
-            />
-            <span className="text-[15px] font-extrabold tracking-tight whitespace-nowrap">
-              وِرد
-            </span>
-          </button>
+        {/* Mobile Non-Sticky Compact Jewel Top Bar — صفّان: العلامة والمظهر ثم أدوات التنقل (wing 10) */}
+        <div className="mb-2 flex flex-col items-stretch gap-1.5 lg:hidden">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('today')}
+              aria-label="العودة إلى رئيسية وِرد"
+              className="inline-flex h-[36px] shrink-0 items-center gap-1.5 self-start rounded-full pr-0.5 pl-1 text-[#124E39] dark:text-[#E9CE78]"
+            >
+              <img
+                src="./pwa-192x192.png"
+                alt="أيقونة تطبيق وِرد"
+                width={28}
+                height={28}
+                className="h-7 w-7 rounded-lg object-cover shadow-xs ring-1 ring-[#C9A033]/45 dark:ring-[#E5C66F]/35"
+              />
+              <span className="text-[15px] font-extrabold tracking-tight whitespace-nowrap">
+                وِرد
+              </span>
+            </button>
+            <button
+              type="button"
+              data-testid="mobile-theme-toggle-btn"
+              onClick={() =>
+                handleUpdateSettings({
+                  theme: resolvedTheme === 'dark' ? 'light' : 'dark',
+                })
+              }
+              aria-label={
+                resolvedTheme === 'dark'
+                  ? 'التبديل إلى المظهر الفاتح'
+                  : 'التبديل إلى المظهر الداكن'
+              }
+              title={resolvedTheme === 'dark' ? 'المظهر النهاري' : 'المظهر الليلي'}
+              className="relative inline-flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-[#124E39]/10 text-[#124E39] transition hover:bg-[#124E39]/20 active:scale-90 after:absolute after:-inset-1 after:content-[''] dark:bg-[#E5C66F]/15 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/25"
+            >
+              {resolvedTheme === 'dark' ? (
+                <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
+              ) : (
+                <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
+              )}
+            </button>
+          </div>
 
           <div
             data-testid="mobile-top-utility-capsule"
-            className="flex items-center justify-between gap-0.5 rounded-full border border-[#E6DEC8]/90 bg-[#FFFDF9]/95 px-2 py-0.5 shadow-xs backdrop-blur-sm sm:flex-none sm:justify-start dark:border-white/10 dark:bg-[#0D1C19]/95"
+            className="no-scrollbar flex items-center justify-start gap-1 overflow-x-auto rounded-full border border-[#E6DEC8]/90 bg-[#FFFDF9]/95 px-2 py-1 shadow-xs backdrop-blur-sm dark:border-white/10 dark:bg-[#0D1C19]/95"
           >
             <button
               type="button"
@@ -3498,41 +3579,9 @@ export default function App() {
               onClick={() => setSidebarOpen(true)}
               aria-label="فتح القائمة الجانبية الشاملة"
               title="القائمة الجانبية"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
+              className="relative inline-flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 after:absolute after:-inset-1 after:content-[''] dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
             >
-              <Menu className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              data-testid="mobile-khushu-audio-btn"
-              onClick={() => setKhushuOpen(true)}
-              aria-label="أجواء الخشوع والسكينة الصوتية بدون إنترنت"
-              title="أجواء الخشوع"
-              className="relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
-            >
-              <Waves
-                className={`h-3.5 w-3.5 ${khushuPlaying ? 'animate-pulse' : ''}`}
-                aria-hidden="true"
-              />
-              {khushuPlaying && (
-                <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              )}
-            </button>
-            <button
-              type="button"
-              data-testid="mobile-quran-radio-btn"
-              onClick={() => setRadioOpen(true)}
-              aria-label="إذاعة القرآن الكريم المباشرة"
-              title="إذاعة القرآن"
-              className="relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
-            >
-              <Radio
-                className={`h-3.5 w-3.5 ${radioPlaying ? 'animate-pulse' : ''}`}
-                aria-hidden="true"
-              />
-              {radioPlaying && (
-                <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              )}
+              <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -3540,12 +3589,13 @@ export default function App() {
               onClick={() => setSearchOpen(true)}
               aria-label="بحث شامل في المصحف والأذكار والعلم"
               title="بحث شامل"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
+              className="relative inline-flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 after:absolute after:-inset-1 after:content-[''] dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
             >
-              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              <Search className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
             <ReadingTypographyPopover
               variant="mobile"
+              requestOpenSignal={typographyOpenSignal}
               readingFont={settings.reading_font_family ?? 'amiri'}
               quranFontSize={settings.quran_font_size}
               uiFontScale={settings.ui_font_scale ?? 'normal'}
@@ -3561,32 +3611,46 @@ export default function App() {
             />
             <span
               aria-hidden="true"
-              className="mx-0.5 h-3.5 w-px bg-[#E6DEC8] dark:bg-white/15"
+              className="mx-1 h-4 w-px shrink-0 bg-[#E6DEC8] dark:bg-white/15"
+            />
+            <button
+              type="button"
+              data-testid="mobile-khushu-audio-btn"
+              onClick={() => setKhushuOpen(true)}
+              aria-label="أجواء الخشوع والسكينة الصوتية بدون إنترنت"
+              title="أجواء الخشوع"
+              className="relative inline-flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 after:absolute after:-inset-1 after:content-[''] dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
+            >
+              <Waves
+                className={`h-[18px] w-[18px] ${khushuPlaying ? 'animate-pulse' : ''}`}
+                aria-hidden="true"
+              />
+              {khushuPlaying && (
+                <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              )}
+            </button>
+            <button
+              type="button"
+              data-testid="mobile-quran-radio-btn"
+              onClick={() => setRadioOpen(true)}
+              aria-label="إذاعة القرآن الكريم المباشرة"
+              title="إذاعة القرآن"
+              className="relative inline-flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 after:absolute after:-inset-1 after:content-[''] dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
+            >
+              <Radio
+                className={`h-[18px] w-[18px] ${radioPlaying ? 'animate-pulse' : ''}`}
+                aria-hidden="true"
+              />
+              {radioPlaying && (
+                <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              )}
+            </button>
+            <span
+              aria-hidden="true"
+              className="mx-1 h-4 w-px shrink-0 bg-[#E6DEC8] dark:bg-white/15"
             />
             <ShareAppButton variant="icon" />
             <PWAInstallButton variant="icon" />
-            <button
-              type="button"
-              data-testid="mobile-theme-toggle-btn"
-              onClick={() =>
-                handleUpdateSettings({
-                  theme: settings.theme === 'dark' ? 'light' : 'dark',
-                })
-              }
-              aria-label={
-                settings.theme === 'dark'
-                  ? 'التبديل إلى المظهر الفاتح'
-                  : 'التبديل إلى المظهر الداكن'
-              }
-              title={settings.theme === 'dark' ? 'المظهر النهاري' : 'المظهر الليلي'}
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#124E39]/10 text-[#124E39] transition hover:bg-[#124E39]/20 active:scale-90 dark:bg-[#E5C66F]/15 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/25"
-            >
-              {settings.theme === 'dark' ? (
-                <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-            </button>
           </div>
         </div>
         {/* In-App Gentle Local Smart Reminder Banner */}

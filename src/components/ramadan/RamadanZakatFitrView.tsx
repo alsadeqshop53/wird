@@ -202,7 +202,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
 
           <label className="mt-3 flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] px-3.5 py-2 dark:border-white/10 dark:bg-[#0A1412]/80">
             <span className="text-[11px] font-semibold text-[#16221E] dark:text-[#DCE4E0]">
-              حساب نصف الصاع (للحبوب عند من قال به — رأي معروف)
+              نصف الصاع — خاص بطحين القمح في المذهب الحنفي
             </span>
             <input
               type="checkbox"

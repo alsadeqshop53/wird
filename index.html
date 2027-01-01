@@ -21,6 +21,23 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://wirddaily.pages.dev/pwa-512x512.png" />
     <meta name="theme-color" content="#0A1412" />
+    <script>
+      // ضبط المظهر قبل أول رسم — يمنع وميض المظهر الخاطئ عند الإقلاع البارد
+      (function () {
+        try {
+          var raw = localStorage.getItem('wird_ali_settings_v1');
+          var dark = true;
+          if (raw) {
+            var t = (JSON.parse(raw) || {}).theme;
+            if (t === 'light') dark = false;
+            else if (t === 'system') dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          }
+          document.documentElement.classList.toggle('dark', dark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#0A1412' : '#FAF8F5');
+        } catch (e) {}
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

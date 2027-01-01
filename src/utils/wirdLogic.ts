@@ -1,5 +1,6 @@
 import type {
   AdhkarCategoryKey,
+  AppTheme,
   BelovedDuaPerson,
   BelovedDuaRelation,
   BelovedSituationKey,
@@ -98,6 +99,20 @@ export const DEFAULT_SETTINGS: UserSettings = {
   auto_dhikr_interval_min: 15,
   auto_dhikr_category: 'all',
 };
+
+export type ResolvedTheme = 'dark' | 'light';
+
+/**
+ * يفصل اختيار المستخدم عن التفضيل الفعلي للواجهة:
+ * «متابعة النظام» تُحسم بنتيجة matchMedia الحية، والاختيار الصريح يبقى ثابتًا.
+ */
+export function resolveThemePreference(
+  theme: AppTheme,
+  systemPrefersDark: boolean
+): ResolvedTheme {
+  if (theme === 'system') return systemPrefersDark ? 'dark' : 'light';
+  return theme === 'light' ? 'light' : 'dark';
+}
 
 export function createEmptyDailyLog(wirdDate: string): DailyWirdLog {
   return {
@@ -944,7 +959,10 @@ export function parseAndValidateBackupPayload(
       typeof rawSettings.sound_enabled === 'boolean'
         ? rawSettings.sound_enabled
         : DEFAULT_SETTINGS.sound_enabled,
-    theme: rawSettings.theme === 'light' ? 'light' : 'dark',
+    theme:
+      rawSettings.theme === 'light' || rawSettings.theme === 'system'
+        ? rawSettings.theme
+        : 'dark',
     quran_font_size: Math.min(
       36,
       Math.max(

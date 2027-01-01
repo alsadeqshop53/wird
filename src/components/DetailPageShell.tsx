@@ -373,7 +373,7 @@ export const DetailPageShell: React.FC<DetailPageShellProps> = ({
 
               <motion.p
                 variants={PAGE_ITEM_VARIANTS}
-                className="mt-8 text-center text-[9.5px] text-[#586A63]/70 dark:text-[#98ACA5]/65"
+                className="mt-8 text-center text-[11px] text-[#586A63]/70 dark:text-[#98ACA5]/65"
               >
                 كل شيء يعمل بلا إنترنت • بياناتك على هاتفك فقط
               </motion.p>

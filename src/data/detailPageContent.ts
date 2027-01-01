@@ -129,7 +129,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'الأميري للتلاوة المتأنية والحديث للقراءة السريعة',
     ],
     actionLabelAr: 'افتح نافذة الخط',
-    actionTarget: 'quran',
+    actionTarget: 'quran-typography',
     relatedDetailIds: ['mushaf-repeat', 'adhkar-morning'],
   },
   {

@@ -17,7 +17,7 @@ export type TasbihTone = 'wood' | 'soft' | 'silent';
 
 export type TahlilPeriod = 'morning' | 'evening';
 
-export type AppTheme = 'dark' | 'light';
+export type AppTheme = 'dark' | 'light' | 'system';
 export type UiFontScale = 'normal' | 'comfortable' | 'large';
 export type ReadingFontFamily = 'amiri' | 'scheherazade' | 'noto_naskh' | 'ibm_plex';
 export type AutoDhikrIntervalMinutes = 0 | 5 | 10 | 15 | 30 | 60;

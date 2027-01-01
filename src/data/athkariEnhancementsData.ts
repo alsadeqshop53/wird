@@ -56,6 +56,8 @@ export interface QuranRadioStation {
   streamUrl: string;
   /** true when the stream is HLS (m3u8) and needs the lazy hls.js player */
   isHls?: boolean;
+  /** روابط بديلة تُجرَّب تلقائيًا بالترتيب عند فشل الرابط الأساسي */
+  fallbackUrls?: readonly string[];
 }
 
 export const AUTO_DHIKR_INTERVAL_OPTIONS: Array<{
@@ -531,11 +533,15 @@ export const QURAN_RADIO_STATIONS: QuranRadioStation[] = [
     name: 'إذاعة القرآن الكريم — القاهرة',
     subtitle: 'بث مباشر متواصل للتلاوات الخاشعة',
     category: 'cairo',
-    // البث الرسمي لإذاعة القرآن الكريم من القاهرة (misrquran.gov.eg) — بث HLS مباشر.
-    // رابط radiojar القديم أصبح يحوّل إلى http غير آمن فيمنعه المتصفح على مواقع HTTPS.
-    streamUrl:
+    // بث إذاعة القرآن الكريم المصرية عبر شبكة radiojar برابط HTTPS ثابت مباشر.
+    // عند فشله تُجرَّب سلسلة البدائل تلقائيًا: رابط webvideocore الموقّع (قد ينتهي
+    // مفعوله)، ثم بث قرآني حي عبر شبكة qurango المستقرة نفسها التي تعمل بها بقية المحطات.
+    streamUrl: 'https://n02.radiojar.com/8s5u5tpdtwzuv?no-404=1',
+    isHls: false,
+    fallbackUrls: [
       'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8',
-    isHls: true,
+      'https://qurango.net/radio/tarateeq',
+    ],
   },
   {
     id: 'husary',

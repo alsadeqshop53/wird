@@ -69,7 +69,7 @@ export const ConnectivityBanner: React.FC = () => {
       role="status"
       aria-live="polite"
       data-testid={`connectivity-banner-${status}`}
-      className="fixed top-3 inset-x-3 z-[58] mx-auto max-w-md lg:top-4"
+      className="fixed top-safe inset-x-3 z-[58] mx-auto max-w-md"
     >
       <div
         className={`sanctuary-card relative flex items-start gap-2.5 overflow-hidden rounded-2xl border p-3 shadow-xl backdrop-blur-xl ${

@@ -17,6 +17,8 @@ interface ReadingTypographyPopoverProps {
   onChangeQuranFontSize: (size: number) => void;
   onChangeUiFontScale: (scale: UiFontScale) => void;
   variant?: 'desktop' | 'mobile';
+  /** كل تغيّر في هذه القيمة (زيادة) يفتح النافذة برمجيًا — لروابط التنقّل العميقة */
+  requestOpenSignal?: number;
 }
 
 export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> = ({
@@ -27,11 +29,17 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
   onChangeQuranFontSize,
   onChangeUiFontScale,
   variant = 'desktop',
+  requestOpenSignal = 0,
 }) => {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mobilePanelRef = useRef<HTMLDivElement | null>(null);
   const activeOption = resolveReadingFontOption(readingFont);
+
+  // فتح برمجي من هدف تنقّل عميق (مثل صفحة تفصيل «نافذة الخط»)
+  useEffect(() => {
+    if (requestOpenSignal > 0) setOpen(true);
+  }, [requestOpenSignal]);
 
   useEffect(() => {
     if (!open) return;

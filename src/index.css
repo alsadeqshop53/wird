@@ -1,6 +1,57 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ─── وِرد Design Tokens — نظام الألوان الموحّد (نهاري/ليلي) ─────────────
+   كل مكون جديد يكتب بأسماء التوكنز (bg-surface / text-ink-soft / border-line)
+   بدل الألوان الحرفية، فتبدّل المظهر كله بتغيير قيم المتغيرات هنا. */
+@theme inline {
+  --color-canvas: var(--w-canvas);
+  --color-surface: var(--w-surface);
+  --color-surface-alt: var(--w-surface-alt);
+  --color-ink: var(--w-ink);
+  --color-ink-soft: var(--w-ink-soft);
+  --color-ink-mute: var(--w-ink-mute);
+  --color-brand: var(--w-brand);
+  --color-brand-deep: var(--w-brand-deep);
+  --color-gold: var(--w-gold);
+  --color-line: var(--w-line);
+  --color-line-gold: var(--w-line-gold);
+  --color-success: var(--w-success);
+  --color-warn: var(--w-warn);
+}
+
+:root {
+  --w-canvas: #f9f6ee;
+  --w-surface: #ffffff;
+  --w-surface-alt: #faf8f5;
+  --w-ink: #16221e;
+  --w-ink-soft: #54665f;
+  --w-ink-mute: #8a9a93;
+  --w-brand: #124e39;
+  --w-brand-deep: #14533d;
+  --w-gold: #d4af37;
+  --w-line: #e6dec8;
+  --w-line-gold: rgba(212, 175, 55, 0.4);
+  --w-success: #2e9e6b;
+  --w-warn: #b0891b;
+}
+
+.dark {
+  --w-canvas: #081311;
+  --w-surface: #0f1f1c;
+  --w-surface-alt: #0a1412;
+  --w-ink: #f3efe6;
+  --w-ink-soft: #a4b7b0;
+  --w-ink-mute: #98aca5;
+  --w-brand: #e5c66f;
+  --w-brand-deep: #d4af37;
+  --w-gold: #e9ce78;
+  --w-line: rgba(226, 198, 117, 0.17);
+  --w-line-gold: rgba(226, 198, 117, 0.28);
+  --w-success: #4ad295;
+  --w-warn: #e5c66f;
+}
+
 @layer base {
   :root {
     --font-ui: 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
@@ -79,6 +130,27 @@
 
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* حماية النوحة العليا في وضع PWA المستقل على الآيفون (viewport-fit=cover) */
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.top-safe {
+  top: calc(0.75rem + env(safe-area-inset-top));
+}
+
+.bottom-safe {
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+/* شريط أدوات أفقي قابل للتمرير بلا شريط تمرير مرئي */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Serene Sanctuary Ambient Backdrop (warm sunlit parchment in light, soothing deep emerald in dark) */
@@ -399,7 +471,9 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-gentle-glow,
   .animate-view-enter,
-  .animate-panel-enter {
+  .animate-panel-enter,
+  .animate-pulse,
+  .animate-spin {
     animation: none;
   }
 

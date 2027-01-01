@@ -9,6 +9,7 @@ import { DEVICE_TIMEZONE } from '../utils/deviceTimezone';
 export type SidebarTarget =
   | 'today'
   | 'quran'
+  | 'quran-typography'
   | 'library'
   | 'duas'
   | 'knowledge'
@@ -88,6 +89,7 @@ export const SIDEBAR_OVERLAY_TARGETS: readonly SidebarTarget[] = [
   'khushu',
   'search',
   'quick-access',
+  'quran-typography',
 ];
 
 /** أهداف صفحات مستقلة داخل التبويبات (سلّم الصفحات) */

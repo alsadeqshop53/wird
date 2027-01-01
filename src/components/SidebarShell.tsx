@@ -416,7 +416,7 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
                                     ? `إلغاء تثبيت ${page.titleAr}`
                                     : `تثبيت ${page.titleAr} في مقدمة القائمة`
                                 }
-                                className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition ${
+                                className={`relative mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition after:absolute after:-inset-1 after:content-[''] ${
                                   pinned
                                     ? 'text-[#9A7418] dark:text-[#E9CE78]'
                                     : 'text-[#586A63]/50 hover:text-[#9A7418] dark:text-[#98ACA5]/50 dark:hover:text-[#E9CE78]'
@@ -450,7 +450,7 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
                                         aria-hidden="true"
                                         className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-[#124E39]/40 dark:bg-[#E5C66F]/40"
                                       />
-                                      <span className="min-w-0 text-[9.5px] leading-relaxed text-[#586A63]/85 dark:text-[#98ACA5]/80">
+                                      <span className="min-w-0 text-[11.5px] leading-relaxed text-[#586A63]/85 dark:text-[#98ACA5]/80">
                                         <span className="font-semibold text-[#124E39]/90 dark:text-[#E9CE78]/90">
                                           {detail.titleAr}
                                         </span>
@@ -474,7 +474,7 @@ const SidebarNavigationContent: React.FC<NavigationContentProps> = ({
       </div>
 
       <div className="border-t border-[#E6DEC8]/70 px-3 py-2.5 dark:border-white/10">
-        <p className="text-center text-[9.5px] leading-relaxed text-[#586A63]/80 dark:text-[#98ACA5]/75">
+        <p className="text-center text-[11px] leading-relaxed text-[#586A63]/80 dark:text-[#98ACA5]/75">
           كل شيء يعمل بلا إنترنت • بياناتك على هاتفك فقط
         </p>
       </div>
@@ -695,7 +695,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
             exit={{ opacity: 0, scale: 0.6 }}
             transition={spring}
             whileTap={{ scale: 0.9 }}
-            className="fixed bottom-6 left-4 z-[44] inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#124E39] text-white shadow-2xl lg:hidden dark:bg-[#D4AF37] dark:text-[#15241F]"
+            className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-4 z-[44] inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#124E39] text-white shadow-2xl lg:hidden dark:bg-[#D4AF37] dark:text-[#15241F]"
           >
             <motion.span
               aria-hidden="true"

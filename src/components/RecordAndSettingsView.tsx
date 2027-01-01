@@ -25,6 +25,7 @@ import {
   Smartphone,
   Sparkles,
   Sun,
+  SunMoon,
   Type,
   Upload,
   UserRound,
@@ -1416,7 +1417,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               <span className="block text-xs font-semibold text-[#586A63] dark:text-[#98ACA5]">
                 المظهر
               </span>
-              <div className="segmented-track mt-2 grid grid-cols-2 gap-1">
+              <div className="segmented-track mt-2 grid grid-cols-3 gap-1">
                 <button
                   type="button"
                   onClick={() => onUpdateSettings({ theme: 'dark' })}
@@ -1436,6 +1437,16 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                 >
                   <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>العاجي الفاتح</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onUpdateSettings({ theme: 'system' })}
+                  className={`segmented-tab text-xs font-bold ${
+                    settings.theme === 'system' ? 'segmented-tab-active' : ''
+                  }`}
+                >
+                  <SunMoon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>متابعة الجهاز</span>
                 </button>
               </div>
             </div>
