@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- درع الحماية (CSP) مدمج في الصفحة ليشتغل على أي استضافة (GitHub Pages لا يقرأ ملف _headers الخاص بـ Cloudflare).
+         مهم عند التعديل: يجب أن يبقى هذا السطر قبل سكريبت الثيم أدناه، وتُحدَّث بصمة 'sha256-...' عند أي تغيير لسكريبت الإقلاع. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-X55gGBgjmr8Rsd1i8Cr7bl7/6e9EgOfwkLRv+I74YlE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.islamic.network; media-src 'self' blob: https://cdn.islamic.network https://everyayah.com https://backup.qurango.net https://qurango.net https://stream.radiojar.com https://n02.radiojar.com https://service.webvideocore.net https://cdnvideo.webvideocore.net; connect-src 'self' https://api.alquran.cloud https://cdn.islamic.network https://everyayah.com https://backup.qurango.net https://qurango.net https://stream.radiojar.com https://n02.radiojar.com https://service.webvideocore.net https://cdnvideo.webvideocore.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <title>وِرد — الحفظ والتيسير</title>
     <meta
       name="description"
@@ -15,11 +21,11 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="وِرد" />
-    <meta property="og:url" content="https://wirddaily.pages.dev/" />
-    <meta property="og:image" content="https://wirddaily.pages.dev/pwa-512x512.png" />
+    <meta property="og:url" content="https://alsadeqshop53.github.io/wird/" />
+    <meta property="og:image" content="https://alsadeqshop53.github.io/wird/pwa-512x512.png" />
     <meta property="og:image:alt" content="أيقونة تطبيق وِرد" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://wirddaily.pages.dev/pwa-512x512.png" />
+    <meta name="twitter:image" content="https://alsadeqshop53.github.io/wird/pwa-512x512.png" />
     <meta name="theme-color" content="#0A1412" />
     <script>
       // ضبط المظهر قبل أول رسم — يمنع وميض المظهر الخاطئ عند الإقلاع البارد
@@ -57,11 +63,6 @@
   </head>
   <body class="bg-[#FAF8F5] text-[#16221E] dark:bg-[#0A1412] dark:text-[#F3EFE6] antialiased selection:bg-[#D4AF37]/25">
     <div id="root"></div>
-    <script
-      defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token": "474cdde2396b4e25bb1c299119139b2d"}'
-    ></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

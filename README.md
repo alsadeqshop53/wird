@@ -14,12 +14,12 @@
 
 ---
 
-## النشر المجاني وتثبيته على الهاتف (Vercel أو Cloudflare Pages أو GitHub Pages)
+## النشر المجاني وتثبيته على الهاتف (GitHub Pages هو الأساسي)
 
 يدعم المشروع النشر الفوري بملفات جاهزة ومُؤمّنة (`vercel.json` و`public/_headers` و`.github/workflows/deploy-pages.yml`)، ويتبدّل رابط المشاركة داخل التطبيق تلقائياً فور النشر:
 
-- **Vercel أو Cloudflare Pages (الأسرع والأسهل)**: اربط مستودع GitHub واختر **Build command:** `npm run build` و**Output directory:** `dist` — سيعمل تطبيقك فوراً على رابط قصير دائم (`https://wird.vercel.app` أو `https://wirddaily.pages.dev`).
-- **GitHub Pages**: افتح **Settings → Pages → Build and deployment → Source** واختر **GitHub Actions**، وسيُنشر تلقائياً على `https://<your-username>.github.io/<your-repo-name>/`.
+- **GitHub Pages (النشر الفعلي المعتمد — تلقائي بالكامل)**: كل `push` إلى فرع `main` يشغّل ملف `.github/workflows/deploy-pages.yml` الذي يفحص الأنواع ويشغّل الاختبارات ثم يبني النسخة وينشرها على `https://<your-username>.github.io/<your-repo-name>/` — بلا أي خطوة يدوية. ملف `public/_headers` خاص باستضافة Cloudflare وحدها؛ لذلك درع الحماية CSP مدمج أيضاً داخل `index.html` ليعمل على كل الاستضافات.
+- **Vercel أو Cloudflare Pages (بديل اختياري)**: اربط مستودع GitHub واختر **Build command:** `npm run build` و**Output directory:** `dist`. تنبيه: نطاق `wirddaily.pages.dev` القديم لم يعد محدَّثاً — النسخة الرسمية الوحيدة هي GitHub Pages، فافصله من لوحة Cloudflare إن كان ما يزال يعمل.
 - **التثبيت على الهاتف**: افتح الرابط من هاتفك (Chrome أو Safari) واضغط **«تثبيت التطبيق»** (أو *Add to Home Screen*) ليظهر «وِرد» بأيقونته على شاشة هاتفك ويعمل حتى بدون إنترنت.
 
 ---

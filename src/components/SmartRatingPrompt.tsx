@@ -4,10 +4,10 @@
  * يظهر بعد استخدام فعلي متواصل (يحدده smartRatingLogic)، بأسلوب إنساني هادئ:
  * نجوم → إن أحب التطبيق يُدعى لمشاركته مع من يحب، وإن احتاج تحسينًا تكتب ملاحظته.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Heart, Share2, Star, X } from 'lucide-react';
-import { buildAppGiftShareMessage } from '../utils/shareUtils';
+import { buildAppGiftShareMessage, resolveEffectiveShareUrl } from '../utils/shareUtils';
 import { WhatsAppShareButton } from './WhatsAppShareButton';
 
 interface SmartRatingPromptProps {
@@ -53,9 +53,15 @@ export const SmartRatingPrompt: React.FC<SmartRatingPromptProps> = ({
     setPhase(value >= 4 ? 'share' : 'note');
   };
 
-  const shareMessage = buildAppGiftShareMessage({
-    appUrl: 'https://wirddaily.pages.dev',
-  });
+  // رابط التطبيق يُشتق من نافذة المتصفح نفسها (يعمل على أي استضافة)، مع رابط النشر الدائم كخطة بديلة.
+  const shareMessage = useMemo(() => {
+    const origin = typeof window !== 'undefined' ? (window.location?.origin ?? '') : '';
+    const pathname = typeof window !== 'undefined' ? (window.location?.pathname ?? '/') : '/';
+    const appUrl =
+      resolveEffectiveShareUrl({ windowOrigin: origin, windowPathname: pathname }) ||
+      'https://alsadeqshop53.github.io/wird/';
+    return buildAppGiftShareMessage({ appUrl });
+  }, []);
 
   return createPortal(
     <div

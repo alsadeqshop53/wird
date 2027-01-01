@@ -22,6 +22,7 @@ test('temporary preview hosts detected exactly, production host passes', () => {
   assert.equal(isTemporaryPreviewHost('ais-pre-xyz'), true);
   assert.equal(isTemporaryPreviewHost('worker.run.app'), true);
   assert.equal(isTemporaryPreviewHost('wirddaily.pages.dev'), false);
+  assert.equal(isTemporaryPreviewHost('alsadeqshop53.github.io'), false);
   assert.equal(isTemporaryPreviewHost(''), false);
 });
 
