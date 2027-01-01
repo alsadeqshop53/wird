@@ -109,18 +109,14 @@ export const SalawatNotifySettingsCard: React.FC = () => {
           role="switch"
           aria-checked={prefs.enabled}
           onClick={() => updatePrefs({ ...prefs, enabled: !prefs.enabled })}
-          className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${
+          className={`flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors ${
             prefs.enabled
-              ? 'bg-[#124E39] dark:bg-[#D4AF37]'
-              : 'bg-[#C8C0B0] dark:bg-[#2A3B36]'
+              ? 'justify-end bg-[#14533D] dark:bg-[#D4AF37]'
+              : 'justify-start bg-[#D5CEBE] dark:bg-white/15'
           }`}
           aria-label={prefs.enabled ? 'إيقاف رسائل الصلاة على النبي' : 'تفعيل رسائل الصلاة على النبي'}
         >
-          <span
-            className={`inline-block h-5 w-5 translate-x-[22px] rounded-full bg-white shadow transition-transform ${
-              prefs.enabled ? '' : '-translate-x-[22px] translate-x-[3px]'
-            }`}
-          />
+          <span className="block h-5 w-5 rounded-full bg-white shadow-xs" />
         </button>
       </div>
 

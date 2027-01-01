@@ -54,7 +54,7 @@ export const GlobalSearchOverlay: React.FC<GlobalSearchOverlayProps> = ({
       aria-modal="true"
       aria-label="البحث الشامل في التطبيق"
       data-testid="global-search-overlay"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 p-4 pt-10 backdrop-blur-xs sm:pt-16"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 pb-4 pt-[max(2.5rem,calc(env(safe-area-inset-top)+1.5rem))] backdrop-blur-xs sm:pt-16"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

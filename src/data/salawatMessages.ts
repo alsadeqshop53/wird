@@ -33,7 +33,7 @@ export const SALAWAT_MESSAGES: readonly SalawatMessage[] = [
   { id: 'sw-11', text: 'سبحان الله وبحمده، سبحان الله العظيم.', sourceLabelAr: 'من الجوامع المشهورة', window: 'any' },
   { id: 'sw-12', text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.', sourceLabelAr: 'من الجوامع المشهورة', window: 'any' },
   { id: 'sw-13', text: 'أستغفر الله العظيم وأتوب إليه.', sourceLabelAr: 'من الجوامع المشهورة', window: 'any' },
-  { id: 'sw-14', text: 'الحمد لله الذي أطعمني هذا وطقمنيه من غير حولٍ مني ولا قوة.', sourceLabelAr: 'من الجوامع المشهورة', window: 'any' },
+  { id: 'sw-14', text: 'الحمد لله الذي أطعمني هذا ورَزَقَنِيهِ من غير حولٍ مني ولا قوة.', sourceLabelAr: 'من الجوامع المشهورة', window: 'any' },
   { id: 'sw-15', text: 'لا حول ولا قوة إلا بالله.', sourceLabelAr: 'من الجوامع المشهورة', window: 'any' },
   { id: 'sw-16', text: 'سبحان الله والحمد لله ولا إله إلا الله والله أكبر.', sourceLabelAr: 'من الجوامع المشهورة', window: 'any' },
   { id: 'sw-17', text: 'اللهم أعنّي على ذكرك وشكرك وحسن عبادتك.', sourceLabelAr: 'من الجوامع المشهورة', window: 'any' },

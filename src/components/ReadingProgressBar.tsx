@@ -1,6 +1,10 @@
 /**
  * شريط تقدم قراءة رفيع أعلى صفحات التفصيل — يتراوح مع التمرير،
  * خفيف بلا مكتبات: مستمع تمرير واحد مع rAF throttling.
+ *
+ * ملاحظة إصلاح: صفحة التفصيل حاوية تمريرها هي اللوحة المنبثقة نفسها
+ * ([data-testid="detail-page"]) وليس نافذة المتصفح — لذلك يحدد المكوّن
+ * حاويته بنفسه عبر closest، ويتابع تبديل الصفحات بـ MutationObserver.
  */
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -10,21 +14,58 @@ export const ReadingProgressBar: React.FC = () => {
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
+    let panel: HTMLElement | null = null;
+
+    const measure = () => {
+      const el = panel ?? (document.scrollingElement as HTMLElement | null);
+      if (!el) return;
+      const max = el.scrollHeight - el.clientHeight;
+      const pct = max > 24 ? Math.min(100, Math.max(0, (el.scrollTop / max) * 100)) : 0;
+      setPercent(pct);
+    };
+
     const onScroll = () => {
       if (rafRef.current !== null) return;
       rafRef.current = window.requestAnimationFrame(() => {
         rafRef.current = null;
-        const doc = document.documentElement;
-        const max = doc.scrollHeight - doc.clientHeight;
-        const pct = max > 24 ? Math.min(100, Math.max(0, (doc.scrollTop / max) * 100)) : 0;
-        setPercent(pct);
+        measure();
       });
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const attach = (el: HTMLElement) => {
+      panel = el;
+      el.addEventListener('scroll', onScroll, { passive: true });
+      measure();
+    };
+
+    const detach = () => {
+      if (panel) panel.removeEventListener('scroll', onScroll);
+      panel = null;
+    };
+
+    // أول تركيب: لوحة التفصيل تكون مركّبة في نفس الالتزام (same commit).
+    const existing = document.querySelector('[data-testid="detail-page"]');
+    if (existing instanceof HTMLElement) attach(existing);
+
+    // تبديل الصفحات: AnimatePresence mode="wait" يزيل القديمة قبل تركيب الجديدة.
+    const observer = new MutationObserver(() => {
+      const next = document.querySelector('[data-testid="detail-page"]');
+      if (next instanceof HTMLElement && next !== panel) {
+        detach();
+        attach(next);
+      } else if (!next && panel) {
+        detach();
+        measure();
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
     window.addEventListener('resize', onScroll, { passive: true });
+    measure();
+
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      detach();
+      observer.disconnect();
       window.removeEventListener('resize', onScroll);
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);

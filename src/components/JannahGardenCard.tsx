@@ -228,7 +228,7 @@ export const JannahGardenCard: React.FC<JannahGardenCardProps> = ({
                   {formatArabicNumber(count)}
                 </span>
               </div>
-              <p className="quran-text mt-1.5 text-sm leading-relaxed font-semibold text-[#16221E] dark:text-[#F3EFE6]">
+              <p className="font-quran mt-1.5 text-sm leading-relaxed font-semibold text-[#16221E] dark:text-[#F3EFE6]">
                 {seed.dhikrAr}
               </p>
               <p className="mt-1 text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">

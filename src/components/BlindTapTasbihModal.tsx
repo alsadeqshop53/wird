@@ -114,7 +114,7 @@ export const BlindTapTasbihModal: React.FC<BlindTapTasbihModalProps> = ({
           <span>المس أي مكان في الشاشة للتسبيح بدون النظر</span>
         </p>
 
-        <p className="quran-text mt-4 max-w-md text-2xl font-bold text-[#F3EFE6] sm:text-3xl">
+        <p className="font-quran mt-4 max-w-md text-2xl font-bold text-[#F3EFE6] sm:text-3xl">
           {preset.label}
         </p>
 

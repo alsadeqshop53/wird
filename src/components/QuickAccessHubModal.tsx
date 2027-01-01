@@ -948,7 +948,7 @@ export const QuickAccessHubModal: React.FC<QuickAccessHubModalProps> = ({
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-gradient-to-b from-[#F7F2E5] via-[#F2ECDC] to-[#EAE1CB] p-3 dark:from-[#0B1512] dark:via-[#0F1C17] dark:to-[#15241F] sm:p-5 md:p-6"
+      className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-gradient-to-b from-[#F7F2E5] via-[#F2ECDC] to-[#EAE1CB] px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] dark:from-[#0B1512] dark:via-[#0F1C17] dark:to-[#15241F] sm:p-5 md:p-6"
     >
       {/* هالتان ساكنتان: وهج ذهبي أعلى اللوحة وزمرد أسفلها */}
       <div

@@ -74,7 +74,7 @@ export const FirstVisitOnboarding: React.FC<FirstVisitOnboardingProps> = ({
       aria-modal="true"
       aria-label="جولة ترحيبية في تطبيق وِرد"
       data-testid="onboarding-overlay"
-      className="app-modal-overlay fixed inset-0 z-[140] flex items-center justify-center bg-gradient-to-b from-[#0A1412] via-[#0D1C19] to-[#06110E] p-4"
+      className="app-modal-overlay fixed inset-0 z-[140] flex items-center justify-center bg-gradient-to-b from-[#0A1412] via-[#0D1C19] to-[#06110E] px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))]"
     >
       <div className="app-modal-sheet flex w-full max-w-md flex-col rounded-3xl border border-[#E2C675]/28 bg-[#0D1A17] p-6 text-center shadow-2xl">
         {/* Brand line */}

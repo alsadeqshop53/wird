@@ -209,7 +209,7 @@ export const DetailPageShell: React.FC<DetailPageShellProps> = ({
               variants={PAGE_CONTAINER_VARIANTS}
               initial="hidden"
               animate="visible"
-              className="mx-auto flex min-h-full max-w-[720px] flex-col px-4 pb-10 pt-4 sm:px-6"
+              className="mx-auto flex min-h-full max-w-[720px] flex-col px-4 pb-10 pt-[max(1rem,env(safe-area-inset-top))] sm:px-6"
             >
               {/* الرأس: مسار الفصل وصفحة الأصل + إغلاق */}
               <motion.div

@@ -4,7 +4,7 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  ChevronRight,
+  ArrowLeft,
   HandHeart,
   Moon,
   Star,
@@ -313,7 +313,7 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
             className="btn-secondary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold"
           >
             <span>فتح المواقيت</span>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       </motion.section>

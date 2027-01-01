@@ -3523,7 +3523,7 @@ export default function App() {
       {/* Main Content Container (Full-Width Balanced Editorial Studio Grid) */}
       <main
         id="main-content"
-        className="mx-auto max-w-[1360px] px-3 pt-2 pb-6 sm:px-5 lg:pt-5 lg:pb-10 xl:px-8"
+        className="mx-auto max-w-[1360px] px-3 pb-6 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-5 lg:pt-5 lg:pb-10 xl:px-8"
       >
         {/* Mobile Non-Sticky Compact Jewel Top Bar — صفّان: العلامة والمظهر ثم أدوات التنقل (wing 10) */}
         <div className="mb-2 flex flex-col items-stretch gap-1.5 lg:hidden">

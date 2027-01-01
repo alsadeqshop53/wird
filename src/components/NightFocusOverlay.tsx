@@ -151,7 +151,7 @@ export const NightFocusOverlay: React.FC<NightFocusOverlayProps> = ({
       className="fixed inset-0 z-50 flex flex-col bg-[#050B09] text-[#F3EFE6]"
     >
       {/* Top Quiet Bar */}
-      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+      <div className="flex items-center justify-between border-b border-white/10 px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <div>
           <p className="text-sm font-bold text-[#E9CE78]">
             وضع التركيز الليلي الهادئ

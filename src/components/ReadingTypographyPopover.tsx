@@ -240,12 +240,12 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
         onClick={() => setOpen((prev) => !prev)}
         className={
           isMobile
-            ? 'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15'
+            ? 'relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 after:absolute after:-inset-1 after:content-[""] dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15'
             : 'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15'
         }
       >
         <Type
-          className={isMobile ? 'h-3.5 w-3.5' : 'h-4 w-4'}
+          className={isMobile ? 'h-4 w-4' : 'h-4 w-4'}
           aria-hidden="true"
         />
       </button>

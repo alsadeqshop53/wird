@@ -389,7 +389,7 @@ export const SacredTimesAndTravelCard: React.FC<
                 })}
               />
             </div>
-            <p className="quran-text mt-2 text-sm leading-[1.95] text-[#16221E] dark:text-[#F3EFE6]">
+            <p className="font-quran mt-2 text-sm leading-[1.95] text-[#16221E] dark:text-[#F3EFE6]">
               {TRAVEL_DUA_TEXT}
             </p>
           </div>
