@@ -46,7 +46,7 @@ test('registry covers the six real tabs plus the live overlays', () => {
 });
 
 test('findSidebarPage resolves known ids and rejects everything else', () => {
-  assert.equal(findSidebarPage('daily-wird')?.titleAr, 'وِرد اليوم');
+  assert.equal(findSidebarPage('daily-wird')?.titleAr, 'وِرد اليوم — البوابة');
   assert.equal(findSidebarPage('nonexistent'), null);
   assert.equal(findSidebarPage(''), null);
   assert.equal(findSidebarPage('<script>'), null);

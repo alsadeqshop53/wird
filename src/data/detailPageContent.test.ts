@@ -9,10 +9,26 @@ import {
 } from './detailPageContent';
 import { allSidebarPages, isValidSidebarTarget } from './sidebarRegistry';
 
-/** كل تفصيل في السجل يجب أن يصير صفحة كاملة — لا نسيان مسموح */
+/** كل تفصيل بلا هدف في السجل يجب أن يصير صفحة كاملة — لا نسيان مسموح.
+ *  التفاصيل ذات الـtarget تتوجَّه إلى صفحتها المستقلة القائمة فلا تحتاج محتوى مكررًا. */
 const REGISTRY_DETAIL_IDS: string[] = allSidebarPages().flatMap((page) =>
-  (page.details as readonly { id: string }[]).map((detail) => detail.id)
+  (page.details as readonly { id: string; target?: string }[])
+    .filter((detail) => !detail.target)
+    .map((detail) => detail.id)
 );
+
+test('target-bearing details always point to a real sidebar target', () => {
+  for (const page of allSidebarPages()) {
+    for (const detail of page.details as readonly { id: string; target?: string }[]) {
+      if (detail.target) {
+        assert.ok(
+          isValidSidebarTarget(detail.target),
+          `detail ${detail.id} carries an invalid target ${String(detail.target)}`
+        );
+      }
+    }
+  }
+});
 
 test('coverage is 1:1 — every registry detail has a page, no orphans', () => {
   const registrySet = new Set(REGISTRY_DETAIL_IDS);
