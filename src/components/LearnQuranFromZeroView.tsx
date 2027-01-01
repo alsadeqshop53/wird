@@ -9,6 +9,7 @@ import {
   Headphones,
   Play,
   RotateCcw,
+  Lightbulb,
   Sparkles,
   Square,
   Volume2,
@@ -510,7 +511,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                   </p>
                   {selectedLetter.specialNote && (
                     <p className="text-xs font-semibold text-[#124E39] dark:text-[#6EE7A8]">
-                      💡 {selectedLetter.specialNote}
+                      <Lightbulb className="inline-block h-3.5 w-3.5 align-[-1.5px]" aria-hidden="true" /> {selectedLetter.specialNote}
                     </p>
                   )}
                 </div>
@@ -1232,7 +1233,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                 {quizSelected !== null && (
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D4AF37]/30 bg-white p-3 dark:bg-[#10211D]">
                     <p className="flex-1 text-xs leading-relaxed text-[#15241F] dark:text-[#E6EAE8]">
-                      💡 {currentQuestion.explanation}
+                      <Lightbulb className="inline-block h-3.5 w-3.5 align-[-1.5px]" aria-hidden="true" /> {currentQuestion.explanation}
                     </p>
                     <button
                       type="button"

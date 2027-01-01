@@ -4,10 +4,12 @@ import {
   ChevronDown,
   ChevronUp,
   Maximize2,
+  Mic,
   Pause,
   Play,
   RotateCcw,
   SkipForward,
+  Speech,
   Square,
   Volume2,
 } from 'lucide-react';
@@ -386,9 +388,16 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-sm font-bold text-[#16221E] dark:text-[#E9CE78]">
                           {engineState.phase === 'loading' && 'جاري تحميل الآية...'}
-                          {engineState.phase === 'listening' && '🎙️ استمع للقارئ...'}
-                          {engineState.phase === 'repeating' &&
-                            '🗣️ دورك الآن — ردّد الآية'}
+                          {engineState.phase === 'listening' && (
+                            <>
+                              <Mic className="inline-block h-3 w-3 align-[-1.5px]" aria-hidden="true" /> استمع للقارئ...
+                            </>
+                          )}
+                          {engineState.phase === 'repeating' && (
+                            <>
+                              <Speech className="inline-block h-3 w-3 align-[-1.5px]" aria-hidden="true" /> دورك الآن — ردّد الآية
+                            </>
+                          )}
                           {engineState.phase === 'paused' && 'التلاوة متوقفة مؤقتًا'}
                         </span>
 

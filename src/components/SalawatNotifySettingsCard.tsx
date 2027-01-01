@@ -5,7 +5,7 @@
  */
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { BellRing, SendHorizonal, ShieldCheck } from 'lucide-react';
+import { BellRing, Moon, SendHorizonal, ShieldCheck } from 'lucide-react';
 import {
   armClosedStateSalawat,
   loadSalawatNotifyPrefs,
@@ -172,7 +172,7 @@ export const SalawatNotifySettingsCard: React.FC = () => {
             data-testid="salawat-notify-closed-state"
             className="flex items-start gap-1.5 rounded-xl bg-[#124E39]/6 px-3 py-2.5 text-[11px] leading-relaxed text-[#14533D] dark:bg-[#E5C66F]/8 dark:text-[#E9CE78]"
           >
-            <span aria-hidden="true">🌙</span>
+            <Moon className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>
               {closedStateNote ??
                 (closedSupport

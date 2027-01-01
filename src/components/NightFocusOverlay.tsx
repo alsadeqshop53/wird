@@ -4,6 +4,7 @@ import {
   Play,
   RotateCcw,
   SkipForward,
+  Speech,
   Square,
   X,
 } from 'lucide-react';
@@ -335,7 +336,10 @@ export const NightFocusOverlay: React.FC<NightFocusOverlayProps> = ({
               {isActive && engineState.phase === 'repeating' && (
                 <div className="rounded-2xl border border-[#D4AF37]/45 bg-[#D4AF37]/10 p-4">
                   <div className="flex items-center justify-between text-sm font-bold text-[#E9CE78]">
-                    <span>🗣️ دورك الآن — ردّد الآية</span>
+                    <span className="flex items-center gap-1.5">
+                    <Speech className="h-4 w-4" aria-hidden="true" />
+                    دورك الآن — ردّد الآية
+                  </span>
                     <span className="tabular-nums">
                       {formatArabicNumber(engineState.repeatRemainingSec)} ث
                     </span>

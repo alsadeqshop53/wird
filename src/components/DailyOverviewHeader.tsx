@@ -206,7 +206,7 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
                       color: season.accentHex,
                     }}
                   >
-                    <span aria-hidden="true">✦</span>
+                    <Sparkles className="h-3 w-3" aria-hidden="true" />
                     <span className="truncate">
                       {season.labelAr} · {season.hintAr}
                     </span>

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Sparkles, Trees } from 'lucide-react';
+import { Sparkles, Sprout, TreePalm, Trees } from 'lucide-react';
 import {
   getJannahGardenRank,
   JANNAH_SEEDS,
@@ -182,19 +182,19 @@ export const JannahGardenCard: React.FC<JannahGardenCardProps> = ({
 
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-[11px] text-[#CFE2DA]">
           <span>
-            🌴 نخلات اليوم:{' '}
+            <TreePalm className="inline-block h-3 w-3 align-[-1.5px]" aria-hidden="true" /> نخلات اليوم:{' '}
             <strong className="text-[#F5DC8B] tabular-nums">
               {formatArabicNumber(garden.todayCounts.palm)}
             </strong>
           </span>
           <span>
-            🌿 غِراس اليوم:{' '}
+            <Sprout className="inline-block h-3 w-3 align-[-1.5px]" aria-hidden="true" /> غِراس اليوم:{' '}
             <strong className="text-[#6EE7B7] tabular-nums">
               {formatArabicNumber(garden.todayCounts.tree)}
             </strong>
           </span>
           <span>
-            ✨ كنوز اليوم:{' '}
+            <Sparkles className="inline-block h-3 w-3 align-[-1.5px]" aria-hidden="true" /> كنوز اليوم:{' '}
             <strong className="text-[#F5DC8B] tabular-nums">
               {formatArabicNumber(garden.todayCounts.treasure)}
             </strong>

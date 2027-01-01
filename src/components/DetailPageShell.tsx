@@ -324,7 +324,7 @@ export const DetailPageShell: React.FC<DetailPageShellProps> = ({
                 type="button"
                 data-testid={`detail-action-${content.id}`}
                 onClick={() => onAction(content.actionTarget)}
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#124E39] to-[#14533D] px-5 py-3.5 text-[15px] font-bold text-white shadow-lg transition active:scale-[0.98] dark:from-[#B8912A] dark:to-[#9A7418] dark:text-[#15241F]"
+                className="btn-primary mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-[15px] font-bold transition active:scale-[0.98]"
               >
                 {content.actionLabelAr}
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />

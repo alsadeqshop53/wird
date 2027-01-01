@@ -34,6 +34,7 @@ import {
 import type { SidebarTarget } from '../data/sidebarRegistry';
 import { resolveSeasonIdentity } from '../utils/seasonalIdentity';
 import { pulseHaptic } from '../utils/haptics';
+import { formatArabicNumber } from '../utils/wirdLogic';
 
 /* ============================ الهيكل المشترك ============================ */
 
@@ -194,8 +195,8 @@ export const TodayPortalSection: React.FC<TodayPortalProps> = ({
         icon: Sunrise,
         badgeAr: 'يومي',
         stats: [
-          { labelAr: 'الصلوات', valueAr: `${prayersDoneCount}/${prayersTotal}` },
-          { labelAr: 'التهليل', valueAr: String(tahlilCount) },
+          { labelAr: 'الصلوات', valueAr: `${formatArabicNumber(prayersDoneCount)}/${formatArabicNumber(prayersTotal)}` },
+          { labelAr: 'التهليل', valueAr: formatArabicNumber(tahlilCount) },
         ],
       },
       {
@@ -203,14 +204,14 @@ export const TodayPortalSection: React.FC<TodayPortalProps> = ({
         titleAr: 'العادات والخلوة',
         subtitleAr: 'النية اليومية وعاداتك الخاصة والصلاة على النبي والخلوة',
         icon: Heart,
-        stats: [{ labelAr: 'الصلاة على النبي', valueAr: String(salawatCount) }],
+        stats: [{ labelAr: 'الصلاة على النبي', valueAr: formatArabicNumber(salawatCount) }],
       },
       {
         target: 'today-flow',
         titleAr: 'سير اليوم الكامل',
         subtitleAr: 'إيقاع اليوم: الرفيق السريع، إغلاق النوم، بطاقات الأسبوع والبستان',
         icon: Clock,
-        stats: [{ labelAr: 'الاستغفار', valueAr: String(istighfarCount) }],
+        stats: [{ labelAr: 'الاستغفار', valueAr: formatArabicNumber(istighfarCount) }],
       },
     ]}
   />
@@ -247,8 +248,8 @@ export const RecordPortalSection: React.FC<RecordPortalProps> = ({
         subtitleAr: 'القلب والمحاسبة، صيدلية القلب، الجمعة والمواسم، المناسك، التوبة، القبلة والزكاة، استوديو البطاقات',
         icon: Compass,
         stats: [
-          { labelAr: 'السلسلة', valueAr: `${streakDays} يوم` },
-          { labelAr: 'إجمالي الأذكار', valueAr: String(lifetimeTotal) },
+          { labelAr: 'السلسلة', valueAr: `${formatArabicNumber(streakDays)} يوم` },
+          { labelAr: 'إجمالي الأذكار', valueAr: formatArabicNumber(lifetimeTotal) },
         ],
       },
       {
@@ -256,7 +257,7 @@ export const RecordPortalSection: React.FC<RecordPortalProps> = ({
         titleAr: 'السجل والإعدّادات',
         subtitleAr: 'خريطة الثبات والنسخ الاحتياطي والتنبيهات والخطوط والأصوات',
         icon: Settings,
-        stats: [{ labelAr: 'أيام الثبات الموثقة', valueAr: String(streakDays) }],
+        stats: [{ labelAr: 'أيام الثبات الموثقة', valueAr: formatArabicNumber(streakDays) }],
       },
     ]}
   />
@@ -298,7 +299,7 @@ export const KnowledgePortalSection: React.FC<KnowledgePortalProps> = ({
         titleAr: 'الدروس المتدرجة',
         subtitleAr: 'مسارات علمية من العقيدة إلى المعاملات بترتيب لطيف',
         icon: GraduationCap,
-        stats: [{ labelAr: 'دروس أتممتها', valueAr: String(lessonsDone) }],
+        stats: [{ labelAr: 'دروس أتممتها', valueAr: formatArabicNumber(lessonsDone) }],
       },
       {
         target: 'knowledge-encyclopedia',
@@ -311,35 +312,35 @@ export const KnowledgePortalSection: React.FC<KnowledgePortalProps> = ({
         titleAr: 'السيرة والسنة',
         subtitleAr: 'الخط الزمني النبوي، ٣٠ سنة مهجورة، ٢٨ بطاقة مراجعة',
         icon: ScrollText,
-        stats: [{ labelAr: 'سنن مارستها', valueAr: String(sunnahsPracticed) }],
+        stats: [{ labelAr: 'سنن مارستها', valueAr: formatArabicNumber(sunnahsPracticed) }],
       },
       {
         target: 'knowledge-nawawi',
         titleAr: 'الأربعون النووية',
         subtitleAr: '٤٢ حديثًا بشرح ميسّر وتتبع للحفظ',
         icon: BookMarked,
-        stats: [{ labelAr: 'حفظت/درست', valueAr: `${nawawiStudied}/42` }],
+        stats: [{ labelAr: 'حفظت/درست', valueAr: `${formatArabicNumber(nawawiStudied)}/٤٢` }],
       },
       {
         target: 'knowledge-gems',
         titleAr: 'الجواهر والقدسية',
         subtitleAr: 'رياض الصالحين والقدسية والشمائل النبوية',
         icon: Sparkles,
-        stats: [{ labelAr: 'جوهرة قرأتها', valueAr: String(gemsRead) }],
+        stats: [{ labelAr: 'جوهرة قرأتها', valueAr: formatArabicNumber(gemsRead) }],
       },
       {
         target: 'knowledge-adab',
         titleAr: 'آداب المسلم',
         subtitleAr: 'آداب الطعام والنوم والجار والهاتف يومك كله',
         icon: HeartHandshake,
-        stats: [{ labelAr: 'آداب قرأتها', valueAr: String(adabRead) }],
+        stats: [{ labelAr: 'آداب قرأتها', valueAr: formatArabicNumber(adabRead) }],
       },
       {
         target: 'knowledge-stories',
         titleAr: 'قصص الأنبياء والصحابة',
         subtitleAr: 'عبرة وهدى من حياة المرسلين والسابقين',
         icon: Users,
-        stats: [{ labelAr: 'قصص قرأتها', valueAr: String(storiesRead) }],
+        stats: [{ labelAr: 'قصص قرأتها', valueAr: formatArabicNumber(storiesRead) }],
       },
       {
         target: 'knowledge-worship',
@@ -463,14 +464,14 @@ export const DuasPortalSection: React.FC<DuasPortalProps> = ({
         titleAr: 'أدعية الأحباب',
         subtitleAr: 'دعاء لأهلك وأصحابك وذويك',
         icon: Heart,
-        stats: [{ labelAr: 'أحبابك', valueAr: String(belovedCount) }],
+        stats: [{ labelAr: 'أحبابك', valueAr: formatArabicNumber(belovedCount) }],
       },
       {
         target: 'duas-journal',
         titleAr: 'مفكرة الدعاء',
         subtitleAr: 'اكتب ما سألتَ ربك وتابع إجابته',
         icon: NotebookPen,
-        stats: [{ labelAr: 'مُدخلاتك', valueAr: String(journalCount) }],
+        stats: [{ labelAr: 'مُدخلاتك', valueAr: formatArabicNumber(journalCount) }],
       },
       {
         target: 'duas-tasbih',

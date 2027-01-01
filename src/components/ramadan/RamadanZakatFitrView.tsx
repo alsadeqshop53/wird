@@ -272,7 +272,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
               onChange={(e) => handlePriceChange(e.target.value)}
               onBlur={() => setPriceInput(state.pricePerKg > 0 ? String(state.pricePerKg) : '')}
               placeholder="0"
-              className="w-28 min-h-[42px] rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-center text-sm font-bold text-[#16221E] tabular-nums placeholder:text-[#B0B8B4] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
+              className="w-28 min-h-[42px] rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-center text-sm font-bold text-[#16221E] tabular-nums placeholder:text-[#8A9A94] dark:placeholder:text-[#6B7D76] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
             />
             <input
               type="text"
@@ -283,7 +283,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
               }}
               placeholder="العملة: ر.س / ج.م / د.إ"
               aria-label="رمز العملة المحلية"
-              className="min-h-[42px] w-44 rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-xs font-bold text-[#16221E] placeholder:text-[#B0B8B4] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
+              className="min-h-[42px] w-44 rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-xs font-bold text-[#16221E] placeholder:text-[#8A9A94] dark:placeholder:text-[#6B7D76] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
             />
           </div>
           {state.pricePerKg > 0 && (

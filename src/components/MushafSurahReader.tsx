@@ -20,6 +20,7 @@ import {
   ImageDown,
   Loader2,
   Maximize2,
+  Mic,
   Moon,
   NotebookPen,
   PanelTopClose,
@@ -31,6 +32,7 @@ import {
   Search,
   SkipForward,
   Sparkles,
+  Speech,
   Square,
   Trash2,
   Trophy,
@@ -1781,9 +1783,16 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-bold text-[#15241F] dark:text-[#E9CE78]">
                     {engineState.phase === 'loading' && 'جاري تحميل الآية...'}
-                    {engineState.phase === 'listening' && '🎙️ استمع للقارئ...'}
-                    {engineState.phase === 'repeating' &&
-                      '🗣️ دورك الآن — ردّد الآية'}
+                    {engineState.phase === 'listening' && (
+                      <>
+                        <Mic className="inline-block h-3.5 w-3.5 align-[-1.5px]" aria-hidden="true" /> استمع للقارئ...
+                      </>
+                    )}
+                    {engineState.phase === 'repeating' && (
+                      <>
+                        <Speech className="inline-block h-3.5 w-3.5 align-[-1.5px]" aria-hidden="true" /> دورك الآن — ردّد الآية
+                      </>
+                    )}
                     {engineState.phase === 'paused' && 'التلاوة متوقفة مؤقتًا'}
                   </span>
                   <div className="flex items-center gap-2">

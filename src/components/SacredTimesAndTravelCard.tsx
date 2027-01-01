@@ -7,6 +7,7 @@ import {
   MoonStar,
   Plane,
   RotateCcw,
+  Sparkles,
   Sun,
 } from 'lucide-react';
 import type { CairoPrayerSchedule } from '../types/wird';
@@ -199,8 +200,9 @@ export const SacredTimesAndTravelCard: React.FC<
                   بداية الثلث الأخير
                 </p>
                 {windows.isNowInLastThird && (
-                  <span className="rounded-full bg-[#2E9E6B] px-2 py-0.5 text-[9px] font-bold text-white">
-                    الآن ✨
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#2E9E6B] px-2 py-0.5 text-[9px] font-bold text-white">
+                    <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                    الآن
                   </span>
                 )}
               </div>
@@ -226,7 +228,7 @@ export const SacredTimesAndTravelCard: React.FC<
             </div>
             <span className="text-xs font-extrabold text-[#14533D] tabular-nums dark:text-[#E9CE78]">
               {windows.duhaStartLabel} — {windows.duhaEndLabel}
-              {windows.isNowInDuha ? ' (مفتوح الآن ☀️)' : ''}
+              {windows.isNowInDuha ? ' (مفتوح الآن)' : ''}
             </span>
           </div>
 
