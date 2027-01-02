@@ -59,7 +59,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'إن زلت في العدّ فصحّح بهدوء — المهم الاستمرار لا الكمال',
     ],
     actionLabelAr: 'افتح تهليل اليوم',
-    actionTarget: 'today',
+    actionTarget: 'today-essentials',
     relatedDetailIds: ['daily-wird-istighfar', 'prayer-companion-tasbih'],
   },
   {
@@ -73,7 +73,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'راجع اتساقك الأسبوعي في السجل فتتشجع على المضي',
     ],
     actionLabelAr: 'افتح الاستغفار المُقسّم',
-    actionTarget: 'today',
+    actionTarget: 'duas-istighfar',
     relatedDetailIds: ['daily-wird-tahlil', 'daily-wird-whisper'],
   },
   {
@@ -87,7 +87,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'اقرأ الهمسة بتمعن ولو ثانية واحدة — هي للمحاضرة لا للمرور',
     ],
     actionLabelAr: 'اطلع همسة الذكر',
-    actionTarget: 'today',
+    actionTarget: 'record-log',
     relatedDetailIds: ['daily-wird-istighfar', 'khushu-mixer'],
   },
   {
@@ -101,7 +101,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'راقب خط السلسلة في الخريطة الحرارية فتدافع عن اتساقك',
     ],
     actionLabelAr: 'افتح سجل الصلوات',
-    actionTarget: 'record',
+    actionTarget: 'record-log',
     relatedDetailIds: ['prayer-companion-tasbih', 'archive-export'],
   },
   {
@@ -115,7 +115,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'اجعلها آخر ما تفعله قبل مغادرة الصف من المسجد',
     ],
     actionLabelAr: 'افتح السبحة',
-    actionTarget: 'record',
+    actionTarget: 'library-tasbih',
     relatedDetailIds: ['daily-wird-tahlil', 'prayer-companion-log'],
   },
   {
@@ -227,7 +227,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'لا تدع تهليل اليوم يفلت — إنه رأس صباحك',
     ],
     actionLabelAr: 'افتح أذكار الصباح',
-    actionTarget: 'library',
+    actionTarget: 'library-adhkar',
     relatedDetailIds: ['adhkar-evening', 'mushaf-typography'],
   },
   {
@@ -241,7 +241,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'ما فاتك من الصباحية أكمله معها بلا تعسف على النفس',
     ],
     actionLabelAr: 'افتح أذكار المساء',
-    actionTarget: 'library',
+    actionTarget: 'library-adhkar',
     relatedDetailIds: ['adhkar-sleep', 'adhkar-morning'],
   },
   {
@@ -255,7 +255,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'اربط نافس الخشوع بعدها فالنوم على همسٍ خافت نعمة',
     ],
     actionLabelAr: 'افتح أذكار النوم',
-    actionTarget: 'library',
+    actionTarget: 'library-adhkar',
     relatedDetailIds: ['adhkar-evening', 'khushu-sleep'],
   },
   {
@@ -269,7 +269,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'أرسل واحدة لوالديك ولو كل أسبوع — إنها جسر',
     ],
     actionLabelAr: 'شارك دعاءً جميلًا',
-    actionTarget: 'duas',
+    actionTarget: 'duas-duas',
     relatedDetailIds: ['knowledge-meaning', 'adhkar-evening'],
   },
   {
@@ -297,7 +297,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'جرّب الاستعادة على هاتف قبل أن تحتاجها فعلًا',
     ],
     actionLabelAr: 'صدّر نسختك',
-    actionTarget: 'record',
+    actionTarget: 'record-log',
     relatedDetailIds: ['archive-import', 'prayer-companion-log'],
   },
   {
@@ -311,7 +311,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'تأكد أن آخر نسخة أحدث من ما على الهاتف قبل الاستبدال',
     ],
     actionLabelAr: 'استعد نسختك',
-    actionTarget: 'record',
+    actionTarget: 'record-log',
     relatedDetailIds: ['archive-export', 'prayer-companion-log'],
   },
   {
@@ -423,7 +423,7 @@ export const ALL_DETAIL_CONTENT: readonly DetailContentNode[] = [
       'السجل حقيقةٌ لا دليل استعباد — راجعه برفق',
     ],
     actionLabelAr: 'افتح سجل الثبات',
-    actionTarget: 'record',
+    actionTarget: 'record-log',
     relatedDetailIds: ['prayer-companion-log', 'muslim-settings-typography'],
   },
   {

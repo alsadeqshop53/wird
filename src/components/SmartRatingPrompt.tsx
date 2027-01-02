@@ -59,7 +59,7 @@ export const SmartRatingPrompt: React.FC<SmartRatingPromptProps> = ({
     const pathname = typeof window !== 'undefined' ? (window.location?.pathname ?? '/') : '/';
     const appUrl =
       resolveEffectiveShareUrl({ windowOrigin: origin, windowPathname: pathname }) ||
-      'https://alsadeqshop53.github.io/wird/';
+      'https://wirddaily.pages.dev/';
     return buildAppGiftShareMessage({ appUrl });
   }, []);
 

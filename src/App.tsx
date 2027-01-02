@@ -3533,8 +3533,9 @@ export default function App() {
         id="main-content"
         className="mx-auto max-w-[1360px] px-3 pb-6 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-5 lg:pt-5 lg:pb-10 xl:px-8"
       >
-        {/* Mobile Non-Sticky Compact Jewel Top Bar — صفّان: العلامة والمظهر ثم أدوات التنقل (wing 10) */}
+        {/* Mobile Non-Sticky Compact Jewel Top Bar — صف العلامة ثم كبسولة الأدوات موحّدة (جناح 15) */}
         <div className="mb-2 flex flex-col items-stretch gap-1.5 lg:hidden">
+          {/* صف العلامة فقط: اللوجو وحده بنظافة — الأدوات كلها في الكبسولة تحته (جناح 15) */}
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
@@ -3552,28 +3553,6 @@ export default function App() {
               <span className="text-[15px] font-extrabold tracking-tight whitespace-nowrap">
                 وِرد
               </span>
-            </button>
-            <button
-              type="button"
-              data-testid="mobile-theme-toggle-btn"
-              onClick={() =>
-                handleUpdateSettings({
-                  theme: resolvedTheme === 'dark' ? 'light' : 'dark',
-                })
-              }
-              aria-label={
-                resolvedTheme === 'dark'
-                  ? 'التبديل إلى المظهر الفاتح'
-                  : 'التبديل إلى المظهر الداكن'
-              }
-              title={resolvedTheme === 'dark' ? 'المظهر النهاري' : 'المظهر الليلي'}
-              className="relative inline-flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-[#124E39]/10 text-[#124E39] transition hover:bg-[#124E39]/20 active:scale-90 after:absolute after:-inset-1 after:content-[''] dark:bg-[#E5C66F]/15 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/25"
-            >
-              {resolvedTheme === 'dark' ? (
-                <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
-              ) : (
-                <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
-              )}
             </button>
           </div>
 
@@ -3659,6 +3638,29 @@ export default function App() {
             />
             <ShareAppButton variant="icon" />
             <PWAInstallButton variant="icon" />
+            {/* زر الليلي/النهاري رجع لمكانه الطبيعي مع بقية الأيقونات الصغيرة — ترتيب موحّد مع الديسكتوب (جناح 15) */}
+            <button
+              type="button"
+              data-testid="mobile-theme-toggle-btn"
+              onClick={() =>
+                handleUpdateSettings({
+                  theme: resolvedTheme === 'dark' ? 'light' : 'dark',
+                })
+              }
+              aria-label={
+                resolvedTheme === 'dark'
+                  ? 'التبديل إلى المظهر الفاتح'
+                  : 'التبديل إلى المظهر الداكن'
+              }
+              title={resolvedTheme === 'dark' ? 'المظهر النهاري' : 'المظهر الليلي'}
+              className="relative inline-flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full text-[#124E39] transition hover:bg-[#124E39]/10 active:scale-90 after:absolute after:-inset-1 after:content-[''] dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
+            >
+              {resolvedTheme === 'dark' ? (
+                <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
+              ) : (
+                <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
         {/* In-App Gentle Local Smart Reminder Banner */}

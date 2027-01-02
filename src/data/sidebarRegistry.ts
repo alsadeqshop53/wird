@@ -137,6 +137,8 @@ export const SIDEBAR_ACTION_TARGETS: readonly SidebarTarget[] = [
   'ramadan-qadr',
   'ramadan-fitr',
   'ramadan-mizan',
+  'ramadan-itikaf',
+  'ramadan-faq',
   'tools-heart-daily',
   'tools-friday',
   'tools-manasik',
