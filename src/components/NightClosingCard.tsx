@@ -106,7 +106,7 @@ export const NightClosingCard: React.FC<NightClosingCardProps> = ({
       </div>
 
       {/* Progress bar */}
-      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#ECE5D5] dark:bg-[#081311]">
+      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#ECE5D5] dark:bg-[#081512]">
         <div
           className="h-full rounded-full bg-gradient-to-l from-[#14533D] to-[#2E9E6B] transition-[width] duration-300 dark:from-[#E5C66F] dark:to-[#C9A033]"
           style={{ width: `${summary.percentage}%` }}
@@ -127,7 +127,7 @@ export const NightClosingCard: React.FC<NightClosingCardProps> = ({
                 className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-right transition-colors ${
                   item.done
                     ? 'border-[#2E9E6B]/45 bg-[#2E9E6B]/12 text-[#15241F] dark:border-[#4AD295]/45 dark:bg-[#2E9E6B]/18 dark:text-[#F4EFE4]'
-                    : 'border-[#E6DEC8] bg-[#FBF8F1] text-[#15241F] hover:border-[#D4AF37]/60 dark:border-white/10 dark:bg-[#0B1815] dark:text-[#F4EFE4]'
+                    : 'border-[#E6DEC8] bg-[#FBF8F1] text-[#15241F] hover:border-[#D4AF37]/60 dark:border-white/10 dark:bg-[#0A1815] dark:text-[#F4EFE4]'
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-2.5">

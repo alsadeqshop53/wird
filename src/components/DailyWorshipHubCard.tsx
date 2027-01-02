@@ -168,14 +168,14 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
               >
                 مركز يومك الإيماني الشامل
               </h2>
-              <p className="text-[11px] text-[#5B6B65] sm:text-xs dark:text-[#9EB0AA]">
+              <p className="text-[11px] text-[#5B6B65] sm:text-xs dark:text-[#98ACA5]">
                 كل عباداتك وعاداتك وحالة قلبك في لوحة واحدة متصلة
               </p>
             </div>
           </div>
         </div>
 
-        <p className="self-center text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+        <p className="self-center text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
           توازن العبادات:{' '}
           <span
             data-testid="hub-holistic-score"
@@ -196,7 +196,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
             <p className="text-xs font-bold text-[#14533D] dark:text-[#E9CE78]">
               الآن: {spiritualWindow.title}
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#C5D1CC]">
+            <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#B4C5BF]">
               {spiritualWindow.subtitle}
             </p>
             <p className="mt-2 text-xs font-semibold text-[#16221E] dark:text-[#F3EFE6]">
@@ -231,9 +231,9 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
               .querySelector('[data-testid="cairo-prayer-card"]')
               ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }}
-          className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
+          className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19]"
         >
-          <span className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+          <span className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
             الصلوات والسنن
           </span>
           <p className="mt-1.5 text-sm font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
@@ -248,9 +248,9 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
         <button
           type="button"
           onClick={() => onNavigateTab('quran')}
-          className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
+          className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19]"
         >
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
             <BookMarked className="h-3 w-3" aria-hidden="true" />
             <span>المصحف والختمة</span>
           </span>
@@ -270,9 +270,9 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
               ? onNavigateTarget('library-adhkar')
               : onNavigateTab('library')
           }
-          className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
+          className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19]"
         >
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
             <Library className="h-3 w-3" aria-hidden="true" />
             <span>أذكار حصن المسلم</span>
           </span>
@@ -285,9 +285,9 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
         </button>
 
         {/* Pillar 4: Quick Istighfar with instant +10 */}
-        <div className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right dark:border-white/10 dark:bg-[#0F1B18]">
+        <div className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right dark:border-white/10 dark:bg-[#0D1C19]">
           <div className="flex items-center justify-between gap-1">
-            <span className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+            <span className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
               الاستغفار اليوم
             </span>
             <button
@@ -327,9 +327,9 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
               ? onNavigateTarget('record-log')
               : onNavigateTab('record')
           }
-          className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
+          className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19]"
         >
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
             <Compass className="h-3 w-3" aria-hidden="true" />
             <span>الصدقة والمحاسبة</span>
           </span>
@@ -349,9 +349,9 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
               ? onNavigateTarget('knowledge-lessons')
               : onNavigateTab('knowledge')
           }
-          className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
+          className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19]"
         >
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
             <GraduationCap className="h-3 w-3" aria-hidden="true" />
             <span>زاد العلم والنووية</span>
           </span>
@@ -376,7 +376,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
               />
               <span>أورادي وعاداتي الإيمانية الخاصة</span>
             </h3>
-            <p className="text-[11px] text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+            <p className="text-[11px] text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
               أنجزت {formatArabicNumber(holistic.customHabitsDone)} من{' '}
               {formatArabicNumber(holistic.customHabitsTotal)} اليوم — خصّص قائمتك كما تحب
             </p>
@@ -406,7 +406,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
               onChange={(e) => setNewHabitTitle(e.target.value)}
               placeholder="مثال: حفظ ٥ آيات يوميًا، أو الدعاء لوالديّ، أو ترك الغيبة..."
               aria-label="عنوان العادة الإيمانية الجديدة"
-              className="min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs font-semibold text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+              className="min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs font-semibold text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
             />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap gap-1.5">
@@ -419,7 +419,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
                       className={`min-h-[34px] rounded-xl px-2.5 text-[11px] font-bold transition-colors ${
                         newHabitCategory === cat
                           ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                          : 'border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                          : 'border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                       }`}
                     >
                       {CUSTOM_HABIT_CATEGORY_LABELS[cat]}
@@ -440,7 +440,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
 
         <div className="mt-3 space-y-2">
           {customHabits.length === 0 ? (
-            <p className="rounded-2xl bg-[#FAF8F5] px-4 py-3 text-xs text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
+            <p className="rounded-2xl bg-[#FAF8F5] px-4 py-3 text-xs text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#98ACA5]">
               أضف عاداتك اليومية الخاصة (مثل الصلاة على النبي ﷺ أو برّ الوالدين أو حفظ صفحة) لتتابعها كل يوم هنا.
             </p>
           ) : (
@@ -466,7 +466,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${
                         done
                           ? 'border-[#2E9E6B] bg-[#2E9E6B] text-white'
-                          : 'border-[#CFC6B0] bg-white dark:border-white/20 dark:bg-[#111F1C]'
+                          : 'border-[#CFC6B0] bg-white dark:border-white/20 dark:bg-[#0D1C19]'
                       }`}
                     >
                       {done && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -481,7 +481,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
                       >
                         {habit.title}
                       </p>
-                      <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+                      <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
                         {CUSTOM_HABIT_CATEGORY_LABELS[habit.category]}
                         {habit.note ? ` · ${habit.note}` : ''}
                       </p>
@@ -492,7 +492,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
                     data-testid={`custom-habit-delete-${habit.id}`}
                     aria-label={`حذف عادة ${habit.title}`}
                     onClick={() => onDeleteCustomHabit(habit.id)}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-red-500/10 hover:text-red-600 dark:text-[#9EB0AA] dark:hover:text-red-400"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-red-500/10 hover:text-red-600 dark:text-[#98ACA5] dark:hover:text-red-400"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -550,7 +550,7 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
             data-testid="quick-heart-preview"
             className="animate-panel-enter mt-3 space-y-2.5 rounded-2xl border border-[#D4AF37]/30 bg-[#FAF8F5] p-4 dark:bg-[#0A1412]/80"
           >
-            <p className="text-xs leading-relaxed text-[#5B6B65] dark:text-[#C5D1CC]">
+            <p className="text-xs leading-relaxed text-[#5B6B65] dark:text-[#B4C5BF]">
               {previewHeart.empathyLine}
             </p>
             <p className="font-quran text-base leading-[1.9] text-[#14533D] dark:text-[#E9CE78]">

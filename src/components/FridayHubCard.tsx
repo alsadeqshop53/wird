@@ -254,7 +254,7 @@ export const FridayHubCard: React.FC<FridayHubCardProps> = ({
             <Clock className="h-4 w-4" aria-hidden="true" />
             <span>ساعة الاستجابة ({location.nameAr})</span>
           </div>
-          <span className="text-xs font-semibold text-[#586A63] tabular-nums dark:text-[#9EB0AA]">
+          <span className="text-xs font-semibold text-[#586A63] tabular-nums dark:text-[#98ACA5]">
             {duaHourStatus.windowStartAr} ← المغرب {duaHourStatus.maghribTimeAr}
           </span>
         </div>
@@ -281,7 +281,7 @@ export const FridayHubCard: React.FC<FridayHubCardProps> = ({
                 className={`min-h-[32px] rounded-lg px-2.5 text-[11px] font-bold transition-colors ${
                   idx === formulaIdx
                     ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#98ACA5]'
+                    : 'border border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                 }`}
               >
                 {formula.label}
@@ -296,7 +296,7 @@ export const FridayHubCard: React.FC<FridayHubCardProps> = ({
               className={`inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-lg border transition-colors ${
                 speakingId === `salawat-${activeFormula.id}`
                   ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#14533D] dark:text-[#E9CE78]'
-                  : 'border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#98ACA5]'
+                  : 'border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
               }`}
             >
               {speakingId === `salawat-${activeFormula.id}` ? (

@@ -111,13 +111,13 @@ export const StoriesLibraryView: React.FC<StoriesLibraryViewProps> = ({
               موسوعة السِيَر والقصص والقدوات ({formatArabicNumber(totalCount)} سيرة + الأنبياء الـ ٢٥)
             </h2>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#5B6B65] sm:text-sm dark:text-[#9EB0AA]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#5B6B65] sm:text-sm dark:text-[#98ACA5]">
             الأنبياء الـ ٢٥ المذكورون في القرآن، الصحابة وأمهات المؤمنين والصحابيات، الأئمة الأربعة وعلماء الأمة، وقصص وأمثال القرآن الكريم.
           </p>
         </div>
 
         <div className="text-left">
-          <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">المقروء</p>
+          <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">المقروء</p>
           <p
             data-testid="stories-read-count"
             className="text-xl font-bold text-[#14533D] tabular-nums dark:text-[#D4AF37]"
@@ -171,7 +171,7 @@ export const StoriesLibraryView: React.FC<StoriesLibraryViewProps> = ({
               className={`min-h-[40px] rounded-xl px-3.5 text-xs font-bold whitespace-nowrap transition-colors ${
                 category === tab.key
                   ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
               }`}
             >
               {tab.label}
@@ -181,7 +181,7 @@ export const StoriesLibraryView: React.FC<StoriesLibraryViewProps> = ({
 
         <div className="relative w-full sm:w-80">
           <Search
-            className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#9EB0AA]"
+            className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#98ACA5]"
             aria-hidden="true"
           />
           <input
@@ -219,7 +219,7 @@ export const StoriesLibraryView: React.FC<StoriesLibraryViewProps> = ({
                       ذُكر في القرآن: {p.quranMentionCount}
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-[#586A63] dark:text-[#C5D1CC]">
+                  <p className="text-xs font-medium text-[#586A63] dark:text-[#B4C5BF]">
                     {p.title} · {p.peopleOrPlace}
                   </p>
                   <p className="pt-1 text-xs leading-relaxed text-[#16221E] dark:text-[#DCE4E0]">
@@ -234,7 +234,7 @@ export const StoriesLibraryView: React.FC<StoriesLibraryViewProps> = ({
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
+        <div className="rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#98ACA5]">
           لا توجد قصة مطابقة للبحث حاليًا.
         </div>
       ) : (
@@ -259,7 +259,7 @@ export const StoriesLibraryView: React.FC<StoriesLibraryViewProps> = ({
                 className={`rounded-2xl border transition-colors ${
                   isOpen
                     ? 'border-[#D4AF37]/45 bg-[#FAF8F5] dark:bg-[#0A1412]/80'
-                    : 'border-[#E5DEC9] bg-white dark:border-white/10 dark:bg-[#0F1B18]'
+                    : 'border-[#E5DEC9] bg-white dark:border-white/10 dark:bg-[#0D1C19]'
                 }`}
               >
                 <button
@@ -287,15 +287,15 @@ export const StoriesLibraryView: React.FC<StoriesLibraryViewProps> = ({
                       <h3 className="text-sm font-bold text-[#16221E] sm:text-base dark:text-[#F3EFE6]">
                         {item.name} — {item.title}
                       </h3>
-                      <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                      <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                         {item.eraOrTitle}
                       </p>
                     </div>
                   </div>
                   {isOpen ? (
-                    <ChevronUp className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]" />
+                    <ChevronUp className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]" />
                   ) : (
-                    <ChevronDown className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]" />
+                    <ChevronDown className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]" />
                   )}
                 </button>
 
@@ -305,7 +305,7 @@ export const StoriesLibraryView: React.FC<StoriesLibraryViewProps> = ({
                       {item.story}
                     </p>
 
-                    <div className="rounded-2xl border border-[#D4AF37]/30 bg-white px-4 py-3 dark:bg-[#101F1C]">
+                    <div className="rounded-2xl border border-[#D4AF37]/30 bg-white px-4 py-3 dark:bg-[#0D1C19]">
                       <p className="font-quran text-lg leading-[1.95] text-[#14533D] dark:text-[#E9CE78]">
                         {item.evidence}
                       </p>

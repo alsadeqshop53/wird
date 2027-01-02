@@ -652,7 +652,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
       {/* القائمة الدائمة على الشاشات الكبيرة — يمين الشاشة (بداية RTL) */}
       <aside
         data-testid="sidebar-rail"
-        className="sanctuary-bg hidden lg:flex lg:fixed lg:inset-y-0 lg:right-0 lg:z-[45] lg:w-[304px] lg:flex-col lg:border-l lg:border-[#E6DEC8]/90 lg:shadow-2xl dark:lg:border-[#E2C675]/15"
+        className="sanctuary-bg hidden lg:flex lg:fixed lg:inset-y-0 lg:right-0 lg:z-[45] lg:w-[304px] lg:flex-col lg:border-l lg:border-[#E6DEC8]/90 lg:shadow-2xl dark:lg:border-[#E5C66F]/15"
       >
         <div className="flex items-center gap-2.5 px-4 pb-2 pt-4">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#124E39]/12 text-[#124E39] dark:bg-[#D4AF37]/15 dark:text-[#E9CE78]">
@@ -747,7 +747,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
               role="dialog"
               aria-modal="true"
               aria-label="القائمة الجانبية الشاملة لوِرد"
-              className="sanctuary-bg fixed inset-y-0 right-0 z-[55] flex w-[86vw] max-w-[380px] flex-col border-l border-[#E6DEC8]/90 shadow-2xl lg:hidden dark:border-[#E2C675]/15"
+              className="sanctuary-bg fixed inset-y-0 right-0 z-[55] flex w-[86vw] max-w-[380px] flex-col border-l border-[#E6DEC8]/90 shadow-2xl lg:hidden dark:border-[#E5C66F]/15"
             >
               {/* مقبض السحب — من هنا يسحب الدرج بإحساس خفيف بلا تنافس مع تمرير القائمة */}
               <div

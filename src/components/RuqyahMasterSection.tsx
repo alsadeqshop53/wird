@@ -204,7 +204,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
     <div className="space-y-5" data-testid="ruqyah-encyclopedia-section">
       {/* Unified Quick Return to Duas Encyclopedia */}
       {onJumpToDuasSection && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E5DEC9] bg-white px-4 py-2.5 dark:border-white/10 dark:bg-[#111F1C]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E5DEC9] bg-white px-4 py-2.5 dark:border-white/10 dark:bg-[#0D1C19]">
           <span className="text-xs font-semibold text-[#586A63] dark:text-[#98ACA5]">
             الرقية الشرعية · التحصين النبوي وآيات الشفاء والسكينة
           </span>
@@ -273,7 +273,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                 className={`rounded-2xl border p-3 text-right transition-colors ${
                   active
                     ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#15241F] hover:bg-[#F2EEE7] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F4EFE4]'
+                    : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#15241F] hover:bg-[#F2EEE7] dark:hover:bg-[#10201C] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F4EFE4]'
                 }`}
               >
                 <p className="text-xs font-bold">{prog.title}</p>
@@ -290,19 +290,19 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
         </div>
 
         {/* Active Program Details + 7/21 Day Progress Tracker */}
-        <div className="mt-4 grid grid-cols-1 gap-4 rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 lg:grid-cols-12 dark:border-white/10 dark:bg-[#0B1815]">
+        <div className="mt-4 grid grid-cols-1 gap-4 rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 lg:grid-cols-12 dark:border-white/10 dark:bg-[#0A1815]">
           <div className="space-y-2 lg:col-span-7">
             <p className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
               {activeProgramMeta.title} · {activeProgramMeta.durationLabel}
             </p>
-            <p className="text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+            <p className="text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
               {activeProgramMeta.focus}
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1 text-[11px] text-[#15241F] dark:text-[#D5DFDB]">
               {activeProgramMeta.steps.map((it) => (
                 <span
                   key={it}
-                  className="rounded-lg border border-[#E6DEC8] bg-white px-2.5 py-1 font-semibold dark:border-white/10 dark:bg-[#111F1C]"
+                  className="rounded-lg border border-[#E6DEC8] bg-white px-2.5 py-1 font-semibold dark:border-white/10 dark:bg-[#0D1C19]"
                 >
                   {it}
                 </span>
@@ -310,7 +310,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#D4AF37]/30 bg-white p-3.5 lg:col-span-5 dark:bg-[#111F1C]">
+          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#D4AF37]/30 bg-white p-3.5 lg:col-span-5 dark:bg-[#0D1C19]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
                 <CalendarCheck2 className="h-4 w-4" aria-hidden="true" />
@@ -342,7 +342,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                   {formatArabicNumber(programProgress.pct)}٪)
                 </span>
                 {programProgress.streakDays > 0 && (
-                  <span className="font-semibold text-[#2E9E6B] dark:text-[#6EE7A8]">
+                  <span className="font-semibold text-[#2E9E6B] dark:text-[#4AD295]">
                     سلسلة {formatArabicNumber(programProgress.streakDays)} يوم
                   </span>
                 )}
@@ -391,7 +391,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
         {guidedOpen && (
           <div
             data-testid="ruqyah-guided-session"
-            className="mt-4 rounded-2xl border border-[#D4AF37]/50 bg-[#FBF7EC] p-5 dark:border-[#D4AF37]/35 dark:bg-[#0B1815]"
+            className="mt-4 rounded-2xl border border-[#D4AF37]/50 bg-[#FBF7EC] p-5 dark:border-[#D4AF37]/35 dark:bg-[#0A1815]"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-bold text-[#124E39] dark:text-[#E5C66F]">
@@ -409,7 +409,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
               {currentGuidedStep.title}
             </h3>
 
-            <p className="font-quran mt-3 rounded-2xl border border-[#E6DEC8] bg-white p-4 text-xl leading-[2.05] text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]">
+            <p className="font-quran mt-3 rounded-2xl border border-[#E6DEC8] bg-white p-4 text-xl leading-[2.05] text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]">
               {currentGuidedStep.textToRead}
             </p>
 
@@ -545,7 +545,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                     <p className="text-xs font-bold text-[#15241F] dark:text-[#F4EFE4]">
                       {formatArabicNumber(st.stepNumber)}. {st.title}
                     </p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                       {st.detail}
                     </p>
                   </div>
@@ -585,7 +585,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                   <p className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
                     {item.title}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                     {item.detail}
                   </p>
                 </div>
@@ -598,7 +598,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
       {/* 3. Main Grid: Quranic Ruqyah / 6 Shifa Ayahs / 6 Sakinah Ayahs + Prophetic Duas */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-7">
-          <div className="rounded-3xl border border-[#E5DEC9] bg-white p-5 dark:border-[#D4AF37]/15 dark:bg-[#111F1C]">
+          <div className="rounded-3xl border border-[#E5DEC9] bg-white p-5 dark:border-[#D4AF37]/15 dark:bg-[#0D1C19]">
             {/* Ayah Collection Switcher: Full Ruqyah / 6 Shifa Ayahs / 6 Sakinah Ayahs */}
             <div
               role="tablist"
@@ -633,7 +633,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                 <h3 className="text-lg font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   {activePassage.title}
                 </h3>
-                <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                   {activePassage.subtitle}
                 </p>
               </div>
@@ -642,7 +642,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenFocusPassage(activePassage)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-[#16221E] hover:bg-[#F2EEE7] dark:border-white/15 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-[#16221E] hover:bg-[#F2EEE7] dark:hover:bg-[#10201C] dark:border-white/15 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
                 >
                   <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>وضع التركيز</span>
@@ -696,7 +696,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                     type="button"
                     onClick={onStop}
                     aria-label="إيقاف التلاوة"
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
                   >
                     <Square className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -760,7 +760,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                       <button
                         type="button"
                         onClick={onReplayVerse}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#16221E] dark:border-white/15 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#16221E] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                       >
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>إعادة الآية</span>
@@ -802,7 +802,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                         className={`block flex-1 rounded-2xl px-4 py-3.5 text-right transition-colors ${
                           isCurrent
                             ? 'bg-[#D4AF37]/15 ring-1 ring-[#D4AF37]/50'
-                            : 'bg-[#FAF8F5] hover:bg-[#F2EEE7] dark:bg-[#0A1412]/60 dark:hover:bg-[#0E1D1A]'
+                            : 'bg-[#FAF8F5] hover:bg-[#F2EEE7] dark:hover:bg-[#10201C] dark:bg-[#0A1412]/60 dark:hover:bg-[#0E1D1A]'
                         }`}
                       >
                         <p
@@ -823,7 +823,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                           className={`flex min-w-[44px] items-center justify-center rounded-2xl border transition-colors ${
                             isBookmarked
                               ? 'border-[#D4AF37]/50 bg-[#D4AF37]/15 text-[#14533D] dark:text-[#D4AF37]'
-                              : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412]/60 dark:text-[#9EB0AA]'
+                              : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412]/60 dark:text-[#98ACA5]'
                           }`}
                         >
                           <Bookmark className="h-4 w-4" aria-hidden="true" />
@@ -845,7 +845,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                 <h3 className="text-lg font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   أدعية الرقية النبوية الثابتة
                 </h3>
-                <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                   اضغط على كل دعاء للعدّ بالعدد المسنون بيقينٍ وتوكلٍ خالص على الله الشافي
                 </p>
               </div>
@@ -895,7 +895,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                       <p className="font-quran mt-2 text-lg leading-[2] text-[#16221E] dark:text-[#F3EFE6]">
                         {dua.text}
                       </p>
-                      <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                      <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                         {dua.instruction} — <strong>{dua.source}</strong>
                       </p>
                     </button>
@@ -907,7 +907,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                         className={`flex h-8 w-8 items-center justify-center rounded-lg ${
                           speakingId === dua.id
                             ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                            : 'text-[#586A63] hover:bg-black/5 dark:text-[#98ACA5]'
+                            : 'text-[#586A63] hover:bg-black/5 dark:hover:bg-white/10 dark:text-[#98ACA5]'
                         }`}
                       >
                         <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -924,7 +924,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                           })
                         }
                         aria-label={`حفظ ${dua.title} كصورة`}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg text-[#586A63] hover:bg-black/5 dark:text-[#98ACA5]"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg text-[#586A63] hover:bg-black/5 dark:hover:bg-white/10 dark:text-[#98ACA5]"
                       >
                         <Download className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -955,7 +955,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                 رقية الأطفال وتحصين الأهل والبيت
               </h3>
             </div>
-            <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
               التعويذات النبوية الثابتة لتحصين الصغار والأهل والمنزل صباحًا ومساءً
             </p>
 
@@ -990,7 +990,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                       <p className="font-quran mt-2 text-lg leading-[2] text-[#16221E] dark:text-[#F3EFE6]">
                         {dua.text}
                       </p>
-                      <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                      <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                         {dua.instruction} — <strong>{dua.source}</strong>
                       </p>
                     </button>
@@ -1002,7 +1002,7 @@ export const RuqyahMasterSection: React.FC<RuqyahMasterSectionProps> = ({
                         className={`flex h-8 w-8 items-center justify-center rounded-lg ${
                           speakingId === dua.id
                             ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                            : 'text-[#586A63] hover:bg-black/5 dark:text-[#98ACA5]'
+                            : 'text-[#586A63] hover:bg-black/5 dark:hover:bg-white/10 dark:text-[#98ACA5]'
                         }`}
                       >
                         <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />

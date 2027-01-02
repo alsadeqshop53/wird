@@ -97,7 +97,7 @@ export const AutoDhikrWhisperToast: React.FC<AutoDhikrWhisperToastProps> = ({
             onClick={onNextWhisper}
             aria-label="ذكر آخر"
             data-testid="auto-dhikr-next-btn"
-            className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF8F5] text-[#15241F] transition hover:border-[#14533D]/40 dark:border-white/12 dark:bg-[#11231F] dark:text-[#F4EFE4]"
+            className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF8F5] text-[#15241F] transition hover:border-[#14533D]/40 dark:border-white/12 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
           </button>
@@ -106,7 +106,7 @@ export const AutoDhikrWhisperToast: React.FC<AutoDhikrWhisperToastProps> = ({
             type="button"
             onClick={handleCopy}
             aria-label="نسخ الذكر"
-            className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF8F5] text-[#15241F] transition hover:border-[#14533D]/40 dark:border-white/12 dark:bg-[#11231F] dark:text-[#F4EFE4]"
+            className="inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF8F5] text-[#15241F] transition hover:border-[#14533D]/40 dark:border-white/12 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5 text-[#14533D] dark:text-[#4AD295]" />

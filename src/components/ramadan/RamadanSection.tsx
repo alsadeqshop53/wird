@@ -352,7 +352,7 @@ const PortalView: React.FC<RamadanSectionProps> = ({
               <p className="text-base font-bold text-[#16221E] sm:text-lg dark:text-[#F3EFE6]">
                 اليوم {formatArabicNumber(countdown.hijriDay ?? 0)} من رمضان
               </p>
-              <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                 {countdown.hijriLabel ?? 'التقويم الهجري غير متاح'}
               </p>
             </div>
@@ -379,13 +379,13 @@ const PortalView: React.FC<RamadanSectionProps> = ({
             <p className="text-base font-bold text-[#16221E] sm:text-lg dark:text-[#F3EFE6]">
               أتممتَ العام ببركة الشهر بحمد الله
             </p>
-            <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
               {countdown.hijriLabel ?? ''} — عُدَّاد السنة القادمة قادمٌ مع اقتراب حلولها
             </p>
           </div>
         ) : (
           <div className="text-center">
-            <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">متبقٍّ إلى رمضان</p>
+            <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">متبقٍّ إلى رمضان</p>
             <p
               data-testid="ramadan-countdown-days"
               className="font-quran text-[clamp(2.2rem,9vw,3.2rem)] font-bold leading-tight text-[#14533D] tabular-nums dark:text-[#E9CE78]"
@@ -393,9 +393,9 @@ const PortalView: React.FC<RamadanSectionProps> = ({
               {countdown.daysToRamadan !== null
                 ? formatArabicNumber(countdown.daysToRamadan)
                 : '—'}
-              <span className="ms-2 text-base font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">يومًا</span>
+              <span className="ms-2 text-base font-semibold text-[#5B6B65] dark:text-[#98ACA5]">يومًا</span>
             </p>
-            <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
               بحسب التقويم الهجري (أم القرى) بتوقيت جهازك — {countdown.hijriLabel ?? 'التقويم غير متاح'}
             </p>
           </div>
@@ -415,7 +415,7 @@ const PortalView: React.FC<RamadanSectionProps> = ({
           </span>
           <div>
             <p className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">وقت الإفطار عند المغرب</p>
-            <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
               المواقيت الدقيقة لبلدك في بطاقة المواقيت الحية
             </p>
           </div>
@@ -444,7 +444,7 @@ const PortalView: React.FC<RamadanSectionProps> = ({
           </span>
           <div>
             <p className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">إمساكية ٣٠ يومًا</p>
-            <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
               جدول شهر كامل: الإمساك والفجر والمغرب بلدك — يعمل بلا إنترنت
             </p>
           </div>
@@ -484,7 +484,7 @@ const PortalView: React.FC<RamadanSectionProps> = ({
                 </div>
                 <ArrowLeft className="h-4 w-4 shrink-0 text-[#B0891B] transition-transform group-hover:-translate-x-0.5 dark:text-[#D4AF37]" aria-hidden="true" />
               </div>
-              <p className="text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">{section.desc}</p>
+              <p className="text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">{section.desc}</p>
               <p
                 data-testid={`${section.testid}-stat`}
                 className="mt-auto rounded-lg bg-[#14533D]/8 px-2.5 py-1.5 text-[11px] font-bold text-[#14533D] tabular-nums dark:bg-[#D4AF37]/12 dark:text-[#E9CE78]"
@@ -496,7 +496,7 @@ const PortalView: React.FC<RamadanSectionProps> = ({
         })}
       </div>
 
-      <p className="px-1 text-center text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+      <p className="px-1 text-center text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
         كل ما يُسجَّل هنا يبقى على جهازك وحده — لا حساب ولا خادم ولا مشاركة.
       </p>
 

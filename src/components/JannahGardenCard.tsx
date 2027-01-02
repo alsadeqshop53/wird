@@ -87,7 +87,7 @@ export const JannahGardenCard: React.FC<JannahGardenCardProps> = ({
             <h2 className="text-sm font-bold text-[#16221E] sm:text-base dark:text-[#F3EFE6]">
               غَرس الجنة — بستان ذكرك
             </h2>
-            <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
               {rank.titleAr} · اليوم {formatArabicNumber(todayTotal)} · الإجمالي{' '}
               <span data-testid="jannah-lifetime-count">
                 {formatArabicNumber(lifetimeTotal)}
@@ -224,14 +224,14 @@ export const JannahGardenCard: React.FC<JannahGardenCardProps> = ({
                   <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span>{seed.labelAr}</span>
                 </span>
-                <span className="rounded-full bg-[#14533D]/10 px-2 py-0.5 text-[11px] font-extrabold text-[#14533D] tabular-nums dark:bg-[#E5C66F]/15 dark:text-[#F5DC8B]">
+                <span className="rounded-full bg-[#14533D]/10 px-2 py-0.5 text-[11px] font-extrabold text-[#14533D] tabular-nums dark:bg-[#E5C66F]/15 dark:text-[#E9CE78]">
                   {formatArabicNumber(count)}
                 </span>
               </div>
               <p className="font-quran mt-1.5 text-sm leading-relaxed font-semibold text-[#16221E] dark:text-[#F3EFE6]">
                 {seed.dhikrAr}
               </p>
-              <p className="mt-1 text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="mt-1 text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
                 {seed.rewardAr} · {seed.sourceAr}
               </p>
             </button>

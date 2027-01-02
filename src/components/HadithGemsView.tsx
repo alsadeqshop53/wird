@@ -175,7 +175,7 @@ export const HadithGemsView: React.FC<HadithGemsViewProps> = ({
                     className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-colors ${
                       isRead
                         ? 'bg-[#2E9E6B] text-white'
-                        : 'border border-[#E5DEC9] bg-white text-[#14533D] dark:border-white/15 dark:bg-[#111F1C] dark:text-[#E9CE78]'
+                        : 'border border-[#E5DEC9] bg-white text-[#14533D] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#E9CE78]'
                     }`}
                   >
                     <BookOpenCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -183,7 +183,7 @@ export const HadithGemsView: React.FC<HadithGemsViewProps> = ({
                   </button>
                 </div>
 
-                <p className="font-quran mt-3 rounded-2xl border border-[#D4AF37]/25 bg-white px-4 py-3 text-lg leading-[2] text-[#15241F] dark:bg-[#111F1C] dark:text-[#E9CE78]">
+                <p className="font-quran mt-3 rounded-2xl border border-[#D4AF37]/25 bg-white px-4 py-3 text-lg leading-[2] text-[#15241F] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
                   {item.arabicText}
                 </p>
 

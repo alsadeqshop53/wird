@@ -3383,7 +3383,7 @@ export default function App() {
         onNavigateRelated={handleSidebarNavigate}
       />
       {/* Desktop Top Navigation Bar (Clean 3-Zone Contract) */}
-      <header className="sticky top-0 z-30 hidden border-b border-[#E6DEC8]/90 bg-[#FAF7F0]/92 backdrop-blur-md lg:block dark:border-[#E2C675]/14 dark:bg-[#081311]/92">
+      <header className="sticky top-0 z-30 hidden border-b border-[#E6DEC8]/90 bg-[#FAF7F0]/92 backdrop-blur-md lg:block dark:border-[#E5C66F]/14 dark:bg-[#081512]/92">
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-3 px-5 py-2.5 xl:px-8">
           <a
             href="#main-content"
@@ -3713,7 +3713,7 @@ export default function App() {
                 type="button"
                 aria-label="إغلاق التذكير"
                 onClick={() => setActiveReminderBanner(null)}
-                className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-xl text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA] dark:hover:bg-white/10"
+                className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-xl text-[#5B6B65] hover:bg-black/5 dark:text-[#98ACA5] dark:hover:bg-white/10"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -3798,7 +3798,7 @@ export default function App() {
                   }
                 }}
                 aria-label={`استغفار سريع — عدد اليوم ${todayLog.istighfar_count}`}
-                className="touch-manipulation inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-xl border border-[#C9A033]/40 bg-[#124E39] px-3 text-[11px] font-bold text-white shadow-xs transition-transform active:scale-95 lg:hidden dark:bg-[#132622] dark:text-[#E9CE78]"
+                className="touch-manipulation inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-xl border border-[#C9A033]/40 bg-[#124E39] px-3 text-[11px] font-bold text-white shadow-xs transition-transform active:scale-95 lg:hidden dark:bg-[#0D1C19] dark:text-[#E9CE78]"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#E5C66F]" aria-hidden="true" />
                 <span>استغفار</span>
@@ -3915,7 +3915,7 @@ export default function App() {
                           ? 'نور ما بين الجمعتين — سورة الكهف'
                           : 'المنجية قبل النوم — سورة الملك'}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                      <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                         {fridayToday
                           ? todayLog.kahf_done
                             ? 'أتممت سورة الكهف اليوم بحمد الله ✓'
@@ -4450,7 +4450,7 @@ export default function App() {
             }
           }}
           aria-label={`استغفار سريع — عدد اليوم ${todayLog.istighfar_count}`}
-          className="touch-manipulation fixed bottom-5 left-5 z-30 hidden min-h-[40px] items-center gap-1.5 rounded-xl border border-[#D4AF37]/45 bg-[#14533D]/95 px-3.5 py-2 text-xs font-bold text-white shadow-md backdrop-blur-md transition-transform active:scale-95 lg:flex dark:bg-[#132622]/95 dark:text-[#E9CE78]"
+          className="touch-manipulation fixed bottom-5 left-5 z-30 hidden min-h-[40px] items-center gap-1.5 rounded-xl border border-[#D4AF37]/45 bg-[#14533D]/95 px-3.5 py-2 text-xs font-bold text-white shadow-md backdrop-blur-md transition-transform active:scale-95 lg:flex dark:bg-[#0D1C19]/95 dark:text-[#E9CE78]"
         >
           <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
           <span>استغفار</span>

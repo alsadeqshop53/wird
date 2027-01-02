@@ -142,7 +142,7 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
           >
             التحصين القرآني
           </h2>
-          <p className="mt-0.5 text-[11px] text-[#5B6B65] sm:text-xs dark:text-[#9EB0AA]">
+          <p className="mt-0.5 text-[11px] text-[#5B6B65] sm:text-xs dark:text-[#98ACA5]">
             محرك الترديد وراء القارئ · استمع للآية ثم ردّدها بهدوء
           </p>
         </div>
@@ -154,18 +154,18 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
               type="button"
               aria-label="تصغير خط القرآن"
               onClick={() => onChangeFontSize(Math.max(18, fontSize - 2))}
-              className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg px-2 text-xs font-bold text-[#16221E] hover:bg-white dark:text-[#F3EFE6] dark:hover:bg-[#162824]"
+              className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg px-2 text-xs font-bold text-[#16221E] hover:bg-white dark:text-[#F3EFE6] dark:hover:bg-[#0D1C19]"
             >
               A-
             </button>
-            <span className="px-1 text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+            <span className="px-1 text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
               {fontSize}
             </span>
             <button
               type="button"
               aria-label="تكبير خط القرآن"
               onClick={() => onChangeFontSize(Math.min(36, fontSize + 2))}
-              className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg px-2 text-xs font-bold text-[#16221E] hover:bg-white dark:text-[#F3EFE6] dark:hover:bg-[#162824]"
+              className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg px-2 text-xs font-bold text-[#16221E] hover:bg-white dark:text-[#F3EFE6] dark:hover:bg-[#0D1C19]"
             >
               A+
             </button>
@@ -178,7 +178,7 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
         <div>
           <label
             htmlFor="reciter-select"
-            className="block text-xs font-medium text-[#5B6B65] dark:text-[#9EB0AA]"
+            className="block text-xs font-medium text-[#5B6B65] dark:text-[#98ACA5]"
           >
             القارئ
           </label>
@@ -200,7 +200,7 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
         </div>
 
         <div>
-          <span className="block text-xs font-medium text-[#5B6B65] dark:text-[#9EB0AA]">
+          <span className="block text-xs font-medium text-[#5B6B65] dark:text-[#98ACA5]">
             مهلة الترديد بعد كل آية
           </span>
           <div className="segmented-track mt-1.5 grid grid-cols-3 gap-1">
@@ -263,7 +263,7 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
                     <h3 className="text-base font-bold text-[#16221E] dark:text-[#F3EFE6]">
                       {passage.title}
                     </h3>
-                    <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                       {passage.subtitle}
                       {isDone ? ' · تمت القراءة بحمد الله ✓' : ''}
                     </p>
@@ -271,12 +271,12 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
 
                   {isExpanded ? (
                     <ChevronUp
-                      className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]"
+                      className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]"
                       aria-hidden="true"
                     />
                   ) : (
                     <ChevronDown
-                      className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]"
+                      className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]"
                       aria-hidden="true"
                     />
                   )}
@@ -289,7 +289,7 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
                   className={`min-h-[44px] shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
                     isDone
                       ? 'bg-[#2E9E6B]/15 text-[#14533D] hover:bg-[#2E9E6B]/25 dark:text-[#4AD295]'
-                      : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#16221E] hover:bg-[#F2EEE7] dark:border-white/15 dark:bg-[#0A1412] dark:text-[#F3EFE6] dark:hover:bg-[#162824]'
+                      : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#16221E] hover:bg-[#F2EEE7] dark:border-white/15 dark:bg-[#0A1412] dark:text-[#F3EFE6] dark:hover:bg-[#0D1C19]'
                   }`}
                 >
                   {isDone ? 'تمت القراءة ✓' : 'تمت القراءة'}
@@ -382,7 +382,7 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
                       className={`rounded-2xl border p-3.5 transition-colors ${
                         engineState.phase === 'repeating'
                           ? 'border-[#D4AF37]/50 bg-[#D4AF37]/10'
-                          : 'border-[#14533D]/25 bg-[#14533D]/5 dark:border-[#D4AF37]/20 dark:bg-[#162824]'
+                          : 'border-[#14533D]/25 bg-[#14533D]/5 dark:border-[#D4AF37]/20 dark:bg-[#0D1C19]'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -430,7 +430,7 @@ export const QuranProtectionSection: React.FC<QuranProtectionSectionProps> = ({
                             <button
                               type="button"
                               onClick={onReplayVerse}
-                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#16221E] dark:border-white/15 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#16221E] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                             >
                               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>إعادة الآية</span>

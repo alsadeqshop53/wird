@@ -74,7 +74,7 @@ export const GlobalSearchOverlay: React.FC<GlobalSearchOverlayProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ابحث في المصحف، الأذكار، الرقية، المعاملات، العمرة، الأسئلة..."
             aria-label="ابحث في كل محتوى التطبيق"
-            className="min-h-[44px] flex-1 bg-transparent text-sm font-medium text-[#15241F] placeholder:text-[#7A8A84] focus:outline-none dark:text-[#F4EFE4]"
+            className="min-h-[44px] flex-1 bg-transparent text-sm font-medium text-[#15241F] placeholder:text-[#5B6B65] focus:outline-none dark:placeholder:text-[#98ACA5] dark:text-[#F4EFE4]"
           />
           {query.length > 0 && (
             <button

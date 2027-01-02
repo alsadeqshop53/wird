@@ -172,7 +172,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
               <h2 className="text-base font-bold text-[#16221E] dark:text-[#F3EFE6]">
                 الصلاة على النبي ﷺ
               </h2>
-              <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
                 «من صلى عليّ واحدة صلى الله عليه بها عشرًا»
               </p>
             </div>
@@ -187,7 +187,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
                 className={`min-h-[32px] rounded-lg px-2 text-[11px] font-bold tabular-nums transition-colors ${
                   salawatGoal === g
                     ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                 }`}
               >
                 {formatArabicNumber(g)}
@@ -206,7 +206,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
               className={`min-h-[34px] rounded-xl px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
                 formulaId === f.id
                   ? 'bg-[#14533D]/12 text-[#14533D] dark:bg-[#D4AF37]/18 dark:text-[#E9CE78]'
-                  : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#9EB0AA] dark:hover:text-[#F3EFE6]'
+                  : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#98ACA5] dark:hover:text-[#F3EFE6]'
               }`}
             >
               {f.label}
@@ -226,7 +226,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
                 className="text-2xl font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]"
               >
                 {formatArabicNumber(salawatCount)}{' '}
-                <span className="text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                <span className="text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                   / {formatArabicNumber(salawatGoal)}
                 </span>
               </p>
@@ -257,7 +257,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
                   type="button"
                   aria-label="تصفير عدّاد الصلاة على النبي"
                   onClick={onSalawatReset}
-                  className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
+                  className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -283,7 +283,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
               <h3 className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">
                 مؤقّت الخلوة وقيام الليل والخشوع
               </h3>
-              <p className="text-[11px] text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+              <p className="text-[11px] text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                 دقائق خلوتك اليوم: {formatArabicNumber(todayLog.khalwah_minutes || 0)} دقيقة
               </p>
             </div>
@@ -299,7 +299,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
                 className={`min-h-[34px] rounded-xl px-2.5 text-xs font-bold tabular-nums transition-colors ${
                   selectedMinutes === m
                     ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                 }`}
               >
                 {formatArabicNumber(m)} د
@@ -312,7 +312,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
           <p className="font-quran text-base leading-relaxed text-[#14533D] dark:text-[#E9CE78]">
             {contemplation.text}
           </p>
-          <p className="mt-1 text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+          <p className="mt-1 text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
             {contemplation.hint}
           </p>
 
@@ -411,7 +411,7 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
         </div>
         <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">إجمالي الأذكار</p>
+            <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">إجمالي الأذكار</p>
             <p
               data-testid="blessings-total-dhikr"
               className="mt-1 text-base font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]"
@@ -420,19 +420,19 @@ export const SalawatAndKhalwahCard: React.FC<SalawatAndKhalwahCardProps> = ({
             </p>
           </div>
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">حسنات تلاوة تقريبية</p>
+            <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">حسنات تلاوة تقريبية</p>
             <p className="mt-1 text-base font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]">
               {formatArabicNumber(blessings.estimatedQuranHasanat)}
             </p>
           </div>
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">صلوات الله عليك</p>
+            <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">صلوات الله عليك</p>
             <p className="mt-1 text-base font-bold text-[#14533D] tabular-nums dark:text-[#4AD295]">
               {formatArabicNumber(blessings.salawatDivineBlessings)}
             </p>
           </div>
         </div>
-        <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
           تقدير تحفيزي مستند إلى «الحرف بحسنة والحسنة بعشر أمثالها» و«من صلى عليّ واحدة صلى الله عليه بها عشرًا»، والأجر الفعلي والقبول والمضاعفة بيد الله وحده.
         </p>
       </div>

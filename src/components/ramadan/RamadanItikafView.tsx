@@ -74,7 +74,7 @@ export const RamadanItikafView: React.FC<RamadanItikafViewProps> = ({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           <span>عودة إلى بوابة رمضان</span>
         </button>
-        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
           {todayKey.replace(/-/g, '/')}
         </span>
       </div>
@@ -95,7 +95,7 @@ export const RamadanItikafView: React.FC<RamadanItikafViewProps> = ({
             <h1 id="ramadan-itikaf-heading" className="text-base font-bold text-[#16221E] dark:text-[#F3EFE6]">
               الاعتكاف — العشر الأواخر
             </h1>
-            <p className="mt-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
               {ITIKAF_INTRO}
             </p>
           </div>
@@ -121,7 +121,7 @@ export const RamadanItikafView: React.FC<RamadanItikafViewProps> = ({
         <p className="font-quran text-[15px] leading-[2.1] text-[#16221E] dark:text-[#F3EFE6]">
           «{ITIKAF_HADITH.text}»
         </p>
-        <p className="text-[10px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="text-[10px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
           {ITIKAF_HADITH.source}
         </p>
       </motion.section>
@@ -180,7 +180,7 @@ export const RamadanItikafView: React.FC<RamadanItikafViewProps> = ({
             );
           })}
         </ul>
-        <p className="mt-2 text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2 text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
           قائمة هادئة تُحفظ على جهازك وحده — لا حساب ولا مشاركة.
         </p>
       </motion.section>
@@ -201,9 +201,9 @@ export const RamadanItikafView: React.FC<RamadanItikafViewProps> = ({
             </span>
             <h2 className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">{block.title}</h2>
           </div>
-          <p className="mt-2 text-xs leading-[2] text-[#3D4F48] dark:text-[#C9D4CF]">{block.body}</p>
+          <p className="mt-2 text-xs leading-[2] text-[#3D4F48] dark:text-[#B4C5BF]">{block.body}</p>
           {block.source && (
-            <p className="mt-1.5 text-[10px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1.5 text-[10px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
               {block.source}
             </p>
           )}

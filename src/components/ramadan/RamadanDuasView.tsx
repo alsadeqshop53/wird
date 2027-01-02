@@ -123,7 +123,7 @@ export const RamadanDuasView: React.FC<RamadanDuasViewProps> = ({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           <span>عودة إلى بوابة رمضان</span>
         </button>
-        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
           {RAMADAN_DUAS.length} نصًّا موثقًا
         </span>
       </div>
@@ -143,7 +143,7 @@ export const RamadanDuasView: React.FC<RamadanDuasViewProps> = ({
             <h1 id="ramadan-duas-heading" className="text-base font-bold text-[#16221E] dark:text-[#F3EFE6]">
               أدعية ومستحبات رمضان — موثقة
             </h1>
-            <p className="text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
               لا نصّ هنا إلا له مصدرٌ معروض بجانبه؛ وما ليس حديثًا (كصيغة النية) عُبِّر عنه بصراحة.
             </p>
           </div>
@@ -160,7 +160,7 @@ export const RamadanDuasView: React.FC<RamadanDuasViewProps> = ({
               className={`min-h-[40px] rounded-xl px-3.5 text-xs font-bold transition-colors ${
                 filter === item.id
                   ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
               }`}
             >
               {item.label}
@@ -188,7 +188,7 @@ export const RamadanDuasView: React.FC<RamadanDuasViewProps> = ({
             </div>
             <p className="font-quran text-base leading-[2.1] text-[#14533D] dark:text-[#E9CE78]">{dua.text}</p>
             {dua.note && (
-              <p className="text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">{dua.note}</p>
+              <p className="text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">{dua.note}</p>
             )}
             <p className="mt-auto inline-flex items-center gap-1 text-[10px] font-semibold text-[#14533D] dark:text-[#E9CE78]">
               <Check className="h-3 w-3" aria-hidden="true" />
@@ -230,7 +230,7 @@ export const RamadanDuasView: React.FC<RamadanDuasViewProps> = ({
         </p>
       )}
 
-      <p className="px-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+      <p className="px-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
         المشاركة نصية فقط دون صور، والمصدر يُنسخ مع النص كي لا يُقطَع الثوب عن ثوبه.
       </p>
     </div>

@@ -142,7 +142,7 @@ export const RamadanTarawihView: React.FC<RamadanTarawihViewProps> = ({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           <span>عودة إلى بوابة رمضان</span>
         </button>
-        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
           {todayKey.replace(/-/g, '/')}
         </span>
       </div>
@@ -163,10 +163,10 @@ export const RamadanTarawihView: React.FC<RamadanTarawihViewProps> = ({
             التراويح والقيام — بلا تحيّز
           </h1>
         </div>
-        <p className="mt-2.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
           {TARAWIH_INFO_PRIMARY}
         </p>
-        <p className="mt-2 rounded-xl bg-[#FAF8F5] px-3 py-2 text-xs leading-relaxed text-[#5B6B65] dark:bg-[#0A1412]/80 dark:text-[#9EB0AA]">
+        <p className="mt-2 rounded-xl bg-[#FAF8F5] px-3 py-2 text-xs leading-relaxed text-[#5B6B65] dark:bg-[#0A1412]/80 dark:text-[#98ACA5]">
           {TARAWIH_INFO_NOTE}
         </p>
         <p className="mt-2.5 border-t border-[#E5DEC9]/70 pt-2.5 dark:border-white/10">
@@ -206,7 +206,7 @@ export const RamadanTarawihView: React.FC<RamadanTarawihViewProps> = ({
               }`}
             >
               <div className="flex items-center justify-between gap-1.5">
-                <p className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">{item.label}</p>
+                <p className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">{item.label}</p>
                 {item.done && <Check className="h-3.5 w-3.5 text-[#2E9E6B] dark:text-[#4AD295]" aria-hidden="true" />}
               </div>
               <p className="mt-1 text-sm font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">{item.value}</p>
@@ -237,7 +237,7 @@ export const RamadanTarawihView: React.FC<RamadanTarawihViewProps> = ({
               className={`min-h-[40px] rounded-xl px-3.5 text-xs font-bold tabular-nums transition-colors ${
                 !isCustom && prefs.rakatTarget === option
                   ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
               }`}
             >
               {formatArabicNumber(option)}
@@ -254,7 +254,7 @@ export const RamadanTarawihView: React.FC<RamadanTarawihViewProps> = ({
             className={`min-h-[40px] rounded-xl px-3.5 text-xs font-bold transition-colors ${
               isCustom
                 ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
             }`}
           >
             مخصص
@@ -263,7 +263,7 @@ export const RamadanTarawihView: React.FC<RamadanTarawihViewProps> = ({
 
         {isCustom && (
           <form onSubmit={handleCustomSubmit} className="mt-2 flex items-center gap-2">
-            <label htmlFor="ramadan-tarawih-custom-input" className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+            <label htmlFor="ramadan-tarawih-custom-input" className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
               عدد ركعاتك (١–{formatArabicNumber(TARAWIH_CUSTOM_MAX)}):
             </label>
             <input
@@ -289,7 +289,7 @@ export const RamadanTarawihView: React.FC<RamadanTarawihViewProps> = ({
           >
             {formatArabicNumber(night.rakat)}
           </p>
-          <p className="mt-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+          <p className="mt-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
             من هدف {formatArabicNumber(target)} ركعة — {toArabicDigits(rakatPercent)}٪
           </p>
           <div
@@ -343,7 +343,7 @@ export const RamadanTarawihView: React.FC<RamadanTarawihViewProps> = ({
               data-testid="ramadan-tarawih-reset"
               onClick={() => updateNight({ rakat: 0, witr: false, tasbih: 0 })}
               aria-label="تصفير لوحة الليلة"
-              className="flex min-h-[52px] min-w-[52px] items-center justify-center rounded-2xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
+              className="flex min-h-[52px] min-w-[52px] items-center justify-center rounded-2xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -370,7 +370,7 @@ export const RamadanTarawihView: React.FC<RamadanTarawihViewProps> = ({
             {tasbihPhaseLabel(night.tasbih)}
           </span>
         </div>
-        <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
           {TASBIH_AFTER_PRAYER_NOTE}
         </p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
@@ -396,7 +396,7 @@ export const RamadanTarawihView: React.FC<RamadanTarawihViewProps> = ({
             data-testid="ramadan-tarawih-tasbih-reset"
             onClick={() => updateNight({ tasbih: 0 })}
             aria-label="تصفير التسبيح"
-            className="flex min-h-[52px] min-w-[52px] items-center justify-center rounded-2xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
+            className="flex min-h-[52px] min-w-[52px] items-center justify-center rounded-2xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
           </button>

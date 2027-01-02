@@ -77,7 +77,7 @@ export const KhushuAmbientModal: React.FC<KhushuAmbientModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="app-modal-sheet flex w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[#E6DEC8] bg-[#FFFDF9] shadow-2xl sm:rounded-3xl dark:border-white/10 dark:bg-[#0D1A17]"
+        className="app-modal-sheet flex w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[#E6DEC8] bg-[#FFFDF9] shadow-2xl sm:rounded-3xl dark:border-white/10 dark:bg-[#0D1C19]"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#E6DEC8]/80 px-4 py-3.5 sm:px-5 dark:border-white/10">
@@ -138,7 +138,7 @@ export const KhushuAmbientModal: React.FC<KhushuAmbientModalProps> = ({
                   key={preset.id}
                   type="button"
                   onClick={() => onApplyPreset(preset.levels)}
-                  className="rounded-full border border-[#E6DEC8] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#15241F] transition hover:border-[#14533D]/40 dark:border-white/10 dark:bg-[#11211D] dark:text-[#E6EFEA] dark:hover:border-[#D4AF37]/40"
+                  className="rounded-full border border-[#E6DEC8] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#15241F] transition hover:border-[#14533D]/40 dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#E6EFEA] dark:hover:border-[#D4AF37]/40"
                 >
                   {preset.labelAr}
                 </button>
@@ -210,7 +210,7 @@ export const KhushuAmbientModal: React.FC<KhushuAmbientModalProps> = ({
                     className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
                       active
                         ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                        : 'border border-[#E6DEC8] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#11211D] dark:text-[#98ACA5]'
+                        : 'border border-[#E6DEC8] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                     }`}
                   >
                     {mins === 0

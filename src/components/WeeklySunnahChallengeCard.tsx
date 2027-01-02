@@ -178,7 +178,7 @@ export const WeeklySunnahChallengeCard: React.FC = () => {
                 className={`flex min-h-[40px] flex-col items-center justify-center rounded-xl border text-[11px] font-bold transition-all active:scale-95 ${
                   done
                     ? 'border-[#14533D] bg-[#14533D] text-white shadow-xs dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border-[#E6DEC8] bg-white text-[#586A63] hover:border-[#14533D]/40 dark:border-white/10 dark:bg-[#11211D] dark:text-[#98ACA5]'
+                    : 'border-[#E6DEC8] bg-white text-[#586A63] hover:border-[#14533D]/40 dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                 }`}
               >
                 {done ? (

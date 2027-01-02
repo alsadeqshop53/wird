@@ -165,7 +165,7 @@ export const RamadanMizanView: React.FC<RamadanMizanViewProps> = ({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           <span>عودة إلى بوابة رمضان</span>
         </button>
-        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
           {todayKey.replace(/-/g, '/')}
         </span>
       </div>
@@ -186,7 +186,7 @@ export const RamadanMizanView: React.FC<RamadanMizanViewProps> = ({
             <h1 id="ramadan-mizan-heading" className="text-base font-bold text-[#16221E] dark:text-[#F3EFE6]">
               ميزان الشهر — محاسبة أسبوعية
             </h1>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-0.5 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
               {MIZAN_INTRO}
             </p>
           </div>
@@ -252,7 +252,7 @@ export const RamadanMizanView: React.FC<RamadanMizanViewProps> = ({
                       className={`min-h-[36px] rounded-xl px-2.5 text-[10px] font-bold transition-colors ${
                         current === score
                           ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                          : 'border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                          : 'border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                       }`}
                     >
                       {label}
@@ -280,9 +280,9 @@ export const RamadanMizanView: React.FC<RamadanMizanViewProps> = ({
             onChange={(e) => setNote(e.target.value)}
             rows={4}
             placeholder="اكتب هنا ما في قلبك: ما أحسنت فيه، وما تريد أن تُصلِحه في الأسبوع القادم…"
-            className="mt-2 w-full rounded-2xl border border-[#E5DEC9] bg-white p-3 text-xs leading-relaxed text-[#16221E] placeholder:text-[#B0B8B4] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
+            className="mt-2 w-full rounded-2xl border border-[#E5DEC9] bg-white p-3 text-xs leading-relaxed text-[#16221E] placeholder:text-[#8A9A94] dark:placeholder:text-[#6B7D76] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
           />
-          <p className="mt-1 text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">
+          <p className="mt-1 text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
             {activeRecord?.updatedAt
               ? `آخر تحديث: ${activeRecord.updatedAt.slice(0, 10).replace(/-/g, '/')} — محفوظ محليًا`
               : 'لم تُسجَّل ملاحظة بعد لهذا الأسبوع'}
@@ -304,7 +304,7 @@ export const RamadanMizanView: React.FC<RamadanMizanViewProps> = ({
             </span>
             <div>
               <p className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">محصلة أسابيعك المسجّلة</p>
-              <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
                 متوسط تقديراتك عبر {formatArabicNumber(stats.mizanWeeksFilled)} أسبوع
               </p>
             </div>
@@ -333,46 +333,46 @@ export const RamadanMizanView: React.FC<RamadanMizanViewProps> = ({
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">أجزاء الختمة</p>
+            <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">أجزاء الختمة</p>
             <p data-testid="ramadan-mizan-stat-khatmah" className="mt-1 text-lg font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]">
               {formatArabicNumber(stats.khatmahJuzDone)} / ٣٠
             </p>
           </div>
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">ليالي تراويح مسجّلة</p>
+            <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">ليالي تراويح مسجّلة</p>
             <p className="mt-1 text-lg font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
               {formatArabicNumber(stats.tarawihNightsRecorded)}
             </p>
-            <p className="text-[10px] text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+            <p className="text-[10px] text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
               المجموع: {formatArabicNumber(stats.tarawihRakatTotal)} ركعة
             </p>
           </div>
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">متوسط إنجاز عُدّة اليوم</p>
+            <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">متوسط إنجاز عُدّة اليوم</p>
             <p data-testid="ramadan-mizan-stat-day" className="mt-1 text-lg font-bold text-[#2E9E6B] tabular-nums dark:text-[#4AD295]">
               {toArabicDigits(stats.dayAveragePercent)}٪
             </p>
           </div>
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">ليالي القدر المكتملة</p>
+            <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">ليالي القدر المكتملة</p>
             <p className="mt-1 text-lg font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
               {formatArabicNumber(stats.qadrNightsCompleted)} / ٥
             </p>
           </div>
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">زكاة الفطر</p>
+            <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">زكاة الفطر</p>
             <p className="mt-1 text-sm font-bold text-[#14533D] dark:text-[#E9CE78]">
               {stats.fitrDone ? 'أتممتَ الإخراج' : 'لم تُسجَّل بعد'}
             </p>
           </div>
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">أسابيع المحاسبة</p>
+            <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">أسابيع المحاسبة</p>
             <p className="mt-1 text-lg font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
               {formatArabicNumber(stats.mizanWeeksFilled)} / ٤
             </p>
           </div>
         </div>
-        <p className="mt-2 text-[10px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2 text-[10px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
           متوسط الإنجاز محسوب من الأيام التي دُوِّن فيها عملٌ واحد على الأقل في عُدّة اليوم؛ وتُقرأ هذه الإحصاءات من مفاتيح التخزين نفسها التي تعمل بها صفحات القسم الأخرى.
         </p>
       </motion.section>

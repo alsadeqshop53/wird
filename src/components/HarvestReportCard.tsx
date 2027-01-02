@@ -187,7 +187,7 @@ export const HarvestReportCard: React.FC<HarvestReportCardProps> = ({
 
       {/* Key Harvest Numbers */}
       <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
           <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
             الأيام النشطة / التامة
           </p>
@@ -197,7 +197,7 @@ export const HarvestReportCard: React.FC<HarvestReportCardProps> = ({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
           <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
             الصلوات المفروضة
           </p>
@@ -225,7 +225,7 @@ export const HarvestReportCard: React.FC<HarvestReportCardProps> = ({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
           <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
             الاستغفار
           </p>
@@ -248,7 +248,7 @@ export const HarvestReportCard: React.FC<HarvestReportCardProps> = ({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
           <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
             التهليل والذكر
           </p>
@@ -257,7 +257,7 @@ export const HarvestReportCard: React.FC<HarvestReportCardProps> = ({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
           <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
             النوافل والسنن
           </p>
@@ -266,7 +266,7 @@ export const HarvestReportCard: React.FC<HarvestReportCardProps> = ({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+        <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
           <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
             أيام الصدقة والمحاسبة
           </p>
@@ -285,14 +285,14 @@ export const HarvestReportCard: React.FC<HarvestReportCardProps> = ({
               <Award className="h-4 w-4" aria-hidden="true" />
               <span>أكثر يوم مبارك في هذه الفترة: {report.bestDay.date}</span>
             </span>
-            <span className="text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+            <span className="text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
               إنجاز {formatArabicNumber(report.bestDay.percentage)}٪ ·{' '}
               {formatArabicNumber(report.bestDay.prayers)} فروض ·{' '}
               {formatArabicNumber(report.bestDay.istighfar)} استغفار
             </span>
           </>
         ) : (
-          <span className="text-[#5B6B65] dark:text-[#9EB0AA]">
+          <span className="text-[#5B6B65] dark:text-[#98ACA5]">
             ابدأ تسجيل وِردك وصلواتك اليوم ليظهر هنا حصادك وأكثر أيامك بركة
             بإذن الله.
           </span>

@@ -80,7 +80,7 @@ export const RamadanNightOfQadrView: React.FC<RamadanNightOfQadrViewProps> = ({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           <span>عودة إلى بوابة رمضان</span>
         </button>
-        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
           {todayKey.replace(/-/g, '/')}
         </span>
       </div>
@@ -123,7 +123,7 @@ export const RamadanNightOfQadrView: React.FC<RamadanNightOfQadrViewProps> = ({
             العمل بالجميع خيرٌ من تخمين ليلةٍ بعينها
           </h2>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
           {QADR_GUIDANCE}
         </p>
         {qadrVirtue && (
@@ -149,7 +149,7 @@ export const RamadanNightOfQadrView: React.FC<RamadanNightOfQadrViewProps> = ({
           <p className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">
             ليالٍ أُتمَّت أعمالها كاملة
           </p>
-          <p className="mt-0.5 text-[11px] text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+          <p className="mt-0.5 text-[11px] text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
             {formatArabicNumber(completed)} من ٥ ليالٍ فردية
           </p>
         </div>
@@ -172,7 +172,7 @@ export const RamadanNightOfQadrView: React.FC<RamadanNightOfQadrViewProps> = ({
             data-testid="ramadan-qadr-reset"
             onClick={resetAll}
             aria-label="تصفير كل الليالي"
-            className="flex min-h-[42px] min-w-[42px] items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
+            className="flex min-h-[42px] min-w-[42px] items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -205,7 +205,7 @@ export const RamadanNightOfQadrView: React.FC<RamadanNightOfQadrViewProps> = ({
                     <h2 className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">
                       الليلة {formatArabicNumber(Number(label))}
                     </h2>
-                    <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
                       من الأيام الفردية العشر الأخيرة
                     </p>
                   </div>
@@ -214,7 +214,7 @@ export const RamadanNightOfQadrView: React.FC<RamadanNightOfQadrViewProps> = ({
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold tabular-nums ${
                     isComplete
                       ? 'bg-[#2E9E6B]/15 text-[#14533D] dark:bg-[#4AD295]/15 dark:text-[#4AD295]'
-                      : 'bg-[#5B6B65]/8 text-[#5B6B65] dark:bg-white/8 dark:text-[#9EB0AA]'
+                      : 'bg-[#5B6B65]/8 text-[#5B6B65] dark:bg-white/8 dark:text-[#98ACA5]'
                   }`}
                   data-testid={`ramadan-qadr-night-${label}-count`}
                 >
@@ -249,7 +249,7 @@ export const RamadanNightOfQadrView: React.FC<RamadanNightOfQadrViewProps> = ({
                         <span
                           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                             done
-                              ? 'border-[#2E9E6B] bg-[#2E9E6B] text-white dark:bg-[#4AD295] dark:text-[#081311]'
+                              ? 'border-[#2E9E6B] bg-[#2E9E6B] text-white dark:bg-[#4AD295] dark:text-[#081512]'
                               : 'border-[#C9BFA6] bg-white dark:border-white/20 dark:bg-transparent'
                           }`}
                           aria-hidden="true"
@@ -257,7 +257,7 @@ export const RamadanNightOfQadrView: React.FC<RamadanNightOfQadrViewProps> = ({
                           {done && <Check className="h-3 w-3" />}
                         </span>
                       </span>
-                      <span className="mt-0.5 text-[10px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                      <span className="mt-0.5 text-[10px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                         {task.hint}
                       </span>
                     </button>
@@ -278,7 +278,7 @@ export const RamadanNightOfQadrView: React.FC<RamadanNightOfQadrViewProps> = ({
         })}
       </div>
 
-      <p className="px-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+      <p className="px-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
         الليالي الفردية هنا برقم اليوم الوارد (٢١–٢٩)؛ ومن بدأ شهره بصومٍ مختلف فليحاسِب على سَنَن أرقام ليله كما وقعت له — والعمل بالجميع يجمع الطرفين.
       </p>
     </div>

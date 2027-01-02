@@ -136,7 +136,7 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           <span>عودة إلى بوابة رمضان</span>
         </button>
-        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
           {todayKey.replace(/-/g, '/')}
         </span>
       </div>
@@ -160,31 +160,31 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
-              <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">الإمساك</p>
+              <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">الإمساك</p>
               <p data-testid="ramadan-day-imsak" className="mt-1 text-lg font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
                 {todayImsakiyahRow.imsak12Ar}
               </p>
             </div>
             <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
-              <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">الفجر</p>
+              <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">الفجر</p>
               <p data-testid="ramadan-day-fajr" className="mt-1 text-lg font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]">
                 {todayImsakiyahRow.fajr12Ar}
               </p>
             </div>
             <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
-              <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">الشروق</p>
+              <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">الشروق</p>
               <p className="mt-1 text-lg font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
                 {todayImsakiyahRow.sunrise12Ar}
               </p>
             </div>
             <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]/70">
-              <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">المغرب (الإفطار)</p>
+              <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">المغرب (الإفطار)</p>
               <p data-testid="ramadan-day-maghrib" className="mt-1 text-lg font-bold text-[#2E9E6B] tabular-nums dark:text-[#4AD295]">
                 {todayImsakiyahRow.maghrib12Ar}
               </p>
             </div>
           </div>
-          <p className="mt-2 text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">
+          <p className="mt-2 text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
             تُحسب لموقعك من بطاقة المواقيت نفسها — والإمساك قبل الفجر بـ ١٠ دقائق احتياطًا.
           </p>
         </motion.section>
@@ -224,18 +224,18 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
         </div>
         {recentDays.length > 0 && (
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="text-[10px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">أيام سابقة:</span>
+            <span className="text-[10px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">أيام سابقة:</span>
             {recentDays.map((day) => (
               <span
                 key={day.key}
-                className="rounded-full border border-[#E5DEC9] bg-[#FAF8F5] px-2 py-0.5 text-[10px] font-bold text-[#5B6B65] tabular-nums dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]"
+                className="rounded-full border border-[#E5DEC9] bg-[#FAF8F5] px-2 py-0.5 text-[10px] font-bold text-[#5B6B65] tabular-nums dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]"
               >
                 {day.key.slice(5)} · {toArabicDigits(day.percent)}٪
               </span>
             ))}
           </div>
         )}
-        <p className="mt-2 text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2 text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
           كل يوم يُحفَظ على حدة على جهازك — المنطقة الزمنية للجهاز: {deviceTimezone}
         </p>
       </motion.section>
@@ -265,7 +265,7 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
                     {DAY_ACTION_SLOTS[slot]}
                   </h2>
                 </div>
-                <span className="text-[11px] font-bold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                <span className="text-[11px] font-bold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                   {formatArabicNumber(slotDone)} / {formatArabicNumber(actions.length)}
                 </span>
               </div>
@@ -298,7 +298,7 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
                         <span
                           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                             done
-                              ? 'border-[#2E9E6B] bg-[#2E9E6B] text-white dark:bg-[#4AD295] dark:text-[#081311]'
+                              ? 'border-[#2E9E6B] bg-[#2E9E6B] text-white dark:bg-[#4AD295] dark:text-[#081512]'
                               : 'border-[#C9BFA6] bg-white dark:border-white/20 dark:bg-transparent'
                           }`}
                           aria-hidden="true"
@@ -307,7 +307,7 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
                         </span>
                       </span>
                       {action.hint && (
-                        <span className="mt-0.5 text-[10px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                        <span className="mt-0.5 text-[10px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                           {action.hint}
                         </span>
                       )}
@@ -339,7 +339,7 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
         <p className="font-quran mt-2.5 text-base leading-[1.95] text-[#14533D] dark:text-[#E9CE78]">
           {niyyahText}
         </p>
-        <p className="mt-2 rounded-xl bg-[#FAF8F5] px-3 py-2 text-[11px] leading-relaxed text-[#5B6B65] dark:bg-[#0A1412]/80 dark:text-[#9EB0AA]">
+        <p className="mt-2 rounded-xl bg-[#FAF8F5] px-3 py-2 text-[11px] leading-relaxed text-[#5B6B65] dark:bg-[#0A1412]/80 dark:text-[#98ACA5]">
           {RAMADAN_DUAS.find((d) => d.id === 'suhoor_niyyah')?.note}
         </p>
         <p className="mt-2 text-[10px] font-semibold text-[#14533D] dark:text-[#E9CE78]">
@@ -374,7 +374,7 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
             <Timer className="h-4 w-4 text-[#14533D] dark:text-[#D4AF37]" aria-hidden="true" />
             <div>
               <p className="text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">وقت الإفطار عند المغرب</p>
-              <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
                 المواقيت الحية لبلدك في بطاقة المواقيت
               </p>
             </div>
@@ -417,7 +417,7 @@ export const RamadanDayCompanion: React.FC<RamadanDayCompanionProps> = ({
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#14533D] dark:text-[#E9CE78]" aria-hidden="true" />
                 <p className="text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">{item.title}</p>
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="mt-1.5 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                 {item.body}
               </p>
               <p className="mt-1.5 text-[10px] font-semibold text-[#14533D] dark:text-[#E9CE78]">

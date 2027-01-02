@@ -34,7 +34,7 @@ export const RamadanFaqView: React.FC<RamadanFaqViewProps> = ({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           <span>عودة إلى بوابة رمضان</span>
         </button>
-        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
           {todayKey.replace(/-/g, '/')}
         </span>
       </div>
@@ -55,7 +55,7 @@ export const RamadanFaqView: React.FC<RamadanFaqViewProps> = ({
             <h1 id="ramadan-faq-heading" className="text-base font-bold text-[#16221E] dark:text-[#F3EFE6]">
               أسئلة الصيام الشائعة
             </h1>
-            <p className="mt-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
               {formatArabicNumber(RAMADAN_FAQ.length)} سؤالًا يكثر في أذهان الصائمين، بإجابات مبسّطة أمينة على المشهور من كلام أهل العلم، مع الدليل حيث يوجد — وما فيه خلاف وُصِف بوصفه خلافًا لا حكمًا مطلقًا.
             </p>
           </div>
@@ -96,9 +96,9 @@ export const RamadanFaqView: React.FC<RamadanFaqViewProps> = ({
               </button>
               {isOpen && (
                 <div className="border-t border-[#E5DEC9] px-4 pb-4 pt-3 dark:border-white/10">
-                  <p className="text-xs leading-[2] text-[#3D4F48] dark:text-[#C9D4CF]">{item.answer}</p>
+                  <p className="text-xs leading-[2] text-[#3D4F48] dark:text-[#B4C5BF]">{item.answer}</p>
                   {item.source && (
-                    <p className="mt-2 text-[10px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <p className="mt-2 text-[10px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                       {item.source}
                     </p>
                   )}
@@ -109,7 +109,7 @@ export const RamadanFaqView: React.FC<RamadanFaqViewProps> = ({
         })}
       </div>
 
-      <p className="px-1 text-center text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+      <p className="px-1 text-center text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
         هذه إجابات مبسّطة للاسترشاد؛ ولمسائل خاصة كالحالات المرضية المعقدة فالمُرجَع المفتی الذي تثق به.
       </p>
     </div>

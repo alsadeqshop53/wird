@@ -275,7 +275,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
               </div>
             </div>
 
-            <div className="mt-3 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-3.5 text-xs leading-[1.9] text-[#15241F] dark:bg-[#0B1916] dark:text-[#E8E2D5]">
+            <div className="mt-3 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-3.5 text-xs leading-[1.9] text-[#15241F] dark:bg-[#0A1815] dark:text-[#F4EFE4]">
               <p className="flex items-start gap-2">
                 <HeartHandshake
                   className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A033]"
@@ -305,7 +305,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
           </div>
         </div>
 
-        <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#ECE5D5] dark:bg-[#081311]">
+        <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#ECE5D5] dark:bg-[#081512]">
           <div
             className="h-full rounded-full bg-gradient-to-l from-[#14533D] to-[#2E9E6B] transition-[width] duration-200 dark:from-[#E5C66F] dark:to-[#C9A033]"
             style={{ width: `${pct}%` }}
@@ -330,7 +330,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                 className={`flex min-h-[70px] flex-col justify-between rounded-2xl border p-3 text-right transition-colors ${
                   selected
                     ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F]/18 dark:text-[#F4EFE4]'
-                    : 'border-[#E6DEC8] bg-[#FBF8F1] text-[#15241F] hover:border-[#D4AF37]/60 dark:border-white/10 dark:bg-[#0B1815] dark:text-[#F4EFE4]'
+                    : 'border-[#E6DEC8] bg-[#FBF8F1] text-[#15241F] hover:border-[#D4AF37]/60 dark:border-white/10 dark:bg-[#0A1815] dark:text-[#F4EFE4]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
@@ -389,7 +389,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
             onClick={() => onToggleStageComplete(activeStage.id)}
             className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border px-4 text-xs font-bold transition-colors ${
               isStageDone
-                ? 'border-[#2E9E6B]/50 bg-[#2E9E6B]/15 text-[#124E39] dark:text-[#6EE7A8]'
+                ? 'border-[#2E9E6B]/50 bg-[#2E9E6B]/15 text-[#124E39] dark:text-[#4AD295]'
                 : 'btn-primary'
             }`}
           >
@@ -402,7 +402,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
         {activeStage.id !== 'stage-8-first-15' && (
           <div
             data-testid="beginner-audio-bar"
-            className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#0B1815]"
+            className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#0A1815]"
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#124E39] dark:text-[#E9CE78]">
@@ -418,8 +418,8 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                     onClick={() => setAudioSpeed(sp.rate)}
                     className={`min-h-[34px] rounded-lg border px-2.5 text-[11px] font-bold transition-colors ${
                       audioSpeed === sp.rate
-                        ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
-                        : 'border-[#E4DAC2] bg-white text-[#586A63] hover:text-[#15241F] dark:border-white/10 dark:bg-[#10211D] dark:text-[#98ACA5]'
+                        ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
+                        : 'border-[#E4DAC2] bg-white text-[#586A63] hover:text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                     }`}
                   >
                     {sp.label}
@@ -470,10 +470,10 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                     onClick={() => setSelectedLetter(item)}
                     className={`flex min-h-[46px] items-center justify-center rounded-xl border font-quran text-xl font-bold transition-all ${
                       isSelected
-                        ? 'border-[#124E39] bg-[#124E39] text-white shadow-sm dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                        ? 'border-[#124E39] bg-[#124E39] text-white shadow-sm dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                         : isHeavy
                           ? 'border-[#D4AF37]/45 bg-[#D4AF37]/12 text-[#8C6A10] hover:border-[#D4AF37] dark:text-[#E9CE78]'
-                          : 'border-[#E6DEC8] bg-[#FBF8F1] text-[#15241F] hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0B1815] dark:text-[#F4EFE4]'
+                          : 'border-[#E6DEC8] bg-[#FBF8F1] text-[#15241F] hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0A1815] dark:text-[#F4EFE4]'
                     }`}
                   >
                     {item.letter}
@@ -484,10 +484,10 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
 
             <div
               data-testid="selected-letter-card"
-              className="rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 dark:bg-[#0B1916]"
+              className="rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 dark:bg-[#0A1815]"
             >
               <div className="flex flex-wrap items-center gap-4">
-                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/40 bg-white font-quran text-4xl font-bold text-[#124E39] dark:bg-[#10221E] dark:text-[#E9CE78]">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/40 bg-white font-quran text-4xl font-bold text-[#124E39] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
                   {selectedLetter.letter}
                 </span>
                 <div className="min-w-0 flex-1 space-y-1.5">
@@ -500,17 +500,17 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                     </span>
                     <span
                       data-testid="selected-letter-harakat"
-                      className="rounded-lg border border-[#D4AF37]/30 bg-white px-2.5 py-0.5 font-quran text-base font-bold text-[#124E39] dark:bg-[#10221E] dark:text-[#E9CE78]"
+                      className="rounded-lg border border-[#D4AF37]/30 bg-white px-2.5 py-0.5 font-quran text-base font-bold text-[#124E39] dark:bg-[#0D1C19] dark:text-[#E9CE78]"
                     >
                       {selectedLetter.harakatSample}
                     </span>
                   </div>
-                  <p className="text-xs text-[#586A63] dark:text-[#B4C4BE]">
+                  <p className="text-xs text-[#586A63] dark:text-[#B4C5BF]">
                     <strong>المخرج المبسط: </strong>
                     {selectedLetter.makhraj}
                   </p>
                   {selectedLetter.specialNote && (
-                    <p className="text-xs font-semibold text-[#124E39] dark:text-[#6EE7A8]">
+                    <p className="text-xs font-semibold text-[#124E39] dark:text-[#4AD295]">
                       <Lightbulb className="inline-block h-3.5 w-3.5 align-[-1.5px]" aria-hidden="true" /> {selectedLetter.specialNote}
                     </p>
                   )}
@@ -612,7 +612,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                 return (
                   <div
                     key={h.id}
-                    className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0B1815]"
+                    className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0A1815]"
                   >
                     <div>
                       <p className="text-sm font-bold text-[#124E39] dark:text-[#E9CE78]">
@@ -648,18 +648,18 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                 return (
                   <div
                     key={item.word}
-                    className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#10211D]"
+                    className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-quran text-2xl font-bold text-[#124E39] dark:text-[#E9CE78]">
                           {item.word}
                         </span>
-                        <span className="rounded-lg bg-[#FBF8F1] px-2.5 py-1 font-quran text-base font-bold text-[#15241F] dark:bg-[#0B1815] dark:text-[#F4EFE4]">
+                        <span className="rounded-lg bg-[#FBF8F1] px-2.5 py-1 font-quran text-base font-bold text-[#15241F] dark:bg-[#0A1815] dark:text-[#F4EFE4]">
                           {item.lettersBreakdown}
                         </span>
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                         {item.readingGuide}
                       </p>
                     </div>
@@ -714,7 +714,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
         {/* STAGE 3: SUKUN & QALQALAH WITH AUDIO */}
         {activeStage.id === 'stage-3-sukun' && (
           <div className="mt-4 space-y-3">
-            <p className="text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+            <p className="text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
               الحرف الساكن في المصحف فوقه علامة تشبه رأس الحاء الصغيرة (ـْ). لا يُنطق وحده أبدًا، بل يُنطق مع الحرف المتحرك قبله دفعة واحدة. وإذا كان من حروف <strong>(قُطْبُ جَدّ)</strong> أظهرنا له نبرة قلقلة لطيفة.
             </p>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -724,14 +724,14 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                 return (
                   <div
                     key={d.word}
-                    className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#10211D]"
+                    className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-quran text-2xl font-bold text-[#124E39] dark:text-[#E9CE78]">
                           {d.word}
                         </span>
-                        <span className="font-quran text-base text-[#586A63] dark:text-[#B4C4BE]">
+                        <span className="font-quran text-base text-[#586A63] dark:text-[#B4C5BF]">
                           {d.breakdown}
                         </span>
                       </div>
@@ -791,7 +791,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
               return (
                 <div
                   key={d.word}
-                  className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#10211D]"
+                  className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -805,7 +805,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                     <p className="mt-1.5 font-quran text-base text-[#15241F] dark:text-[#F4EFE4]">
                       التفكيك: {d.breakdown}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                       {d.tip}
                     </p>
                   </div>
@@ -858,7 +858,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
               return (
                 <div
                   key={d.rule}
-                  className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#10211D]"
+                  className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]"
                 >
                   <p className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
                     {d.rule}
@@ -866,7 +866,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                   <p className="font-quran mt-1.5 text-xl text-[#15241F] dark:text-[#F4EFE4]">
                     {d.word}
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                     {d.tip}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E6DEC8]/70 pt-2.5 dark:border-white/10">
@@ -918,7 +918,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
               return (
                 <div
                   key={d.title}
-                  className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#10211D]"
+                  className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]"
                 >
                   <h4 className="text-sm font-bold text-[#124E39] dark:text-[#E9CE78]">
                     {d.title}
@@ -926,7 +926,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                   <p className="font-quran mt-1.5 text-xl text-[#15241F] dark:text-[#F4EFE4]">
                     {d.example}
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                     {d.tip}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E6DEC8]/70 pt-2.5 dark:border-white/10">
@@ -972,8 +972,8 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
         {/* STAGE 7: AL-FATIHAH AUDIO CORRECTION LAB */}
         {activeStage.id === 'stage-7-fatihah-lab' && (
           <div data-testid="fatihah-correction-lab" className="mt-4 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-3.5 dark:bg-[#0B1916]">
-              <p className="min-w-0 flex-1 text-xs leading-relaxed text-[#15241F] dark:text-[#E8E2D5]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-3.5 dark:bg-[#0A1815]">
+              <p className="min-w-0 flex-1 text-xs leading-relaxed text-[#15241F] dark:text-[#F4EFE4]">
                 استمع لكل آية بصوت الشيخ محمود خليل الحصري (المعلّم) بسرعة هادئة ثم ردّدها مع ملاحظة الخطأ الشائع وتصحيحه.
               </p>
               <div className="flex flex-wrap items-center gap-2">
@@ -1018,7 +1018,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                     className={`rounded-2xl border p-4 transition-colors ${
                       isPlaying
                         ? 'border-[#124E39] bg-[#124E39]/[0.05] dark:border-[#E5C66F] dark:bg-[#E5C66F]/[0.08]'
-                        : 'border-[#E6DEC8] bg-white dark:border-white/10 dark:bg-[#10211D]'
+                        : 'border-[#E6DEC8] bg-white dark:border-white/10 dark:bg-[#0D1C19]'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1061,7 +1061,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                         {item.commonMistake}
                       </div>
                       <div className="rounded-xl border border-[#2E9E6B]/25 bg-[#2E9E6B]/[0.07] px-3 py-2 text-xs leading-relaxed text-[#15241F] dark:text-[#F4EFE4]">
-                        <span className="font-bold text-[#124E39] dark:text-[#6EE7A8]">
+                        <span className="font-bold text-[#124E39] dark:text-[#4AD295]">
                           النطق الصحيح:{' '}
                         </span>
                         {item.correctWay}
@@ -1077,7 +1077,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
         {/* STAGE 8: FIRST 15 SURAHS MEMORIZATION LADDER */}
         {activeStage.id === 'stage-8-first-15' && (
           <div data-testid="beginner-first-15-list" className="mt-4 space-y-4">
-            <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-4 text-xs leading-[1.9] text-[#15241F] dark:bg-[#0B1916] dark:text-[#E8E2D5]">
+            <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-4 text-xs leading-[1.9] text-[#15241F] dark:bg-[#0A1815] dark:text-[#F4EFE4]">
               <p className="font-bold text-[#124E39] dark:text-[#E9CE78]">
                 قاعدة التلقين الذهبية (٣ × ٣ × ٣) للحفظ من الصفر:
               </p>
@@ -1092,7 +1092,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                 return (
                   <article
                     key={step.surahNumber}
-                    className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#10211D]"
+                    className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -1105,7 +1105,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                           </span>
                         </span>
                         {status === 'memorized' ? (
-                          <span className="rounded-md bg-[#2E9E6B]/15 px-2 py-0.5 text-[10px] font-bold text-[#124E39] dark:text-[#6EE7A8]">
+                          <span className="rounded-md bg-[#2E9E6B]/15 px-2 py-0.5 text-[10px] font-bold text-[#124E39] dark:text-[#4AD295]">
                             محفوظة ✓
                           </span>
                         ) : (
@@ -1114,7 +1114,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                           </span>
                         )}
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                         {step.whyStartHere}
                       </p>
                     </div>
@@ -1169,7 +1169,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
         {quizOpen && (
           <div
             data-testid="beginner-quiz-panel"
-            className="animate-panel-enter mt-4 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-4 dark:bg-[#0B1916]"
+            className="animate-panel-enter mt-4 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-4 dark:bg-[#0A1815]"
           >
             {quizFinished ? (
               <div className="space-y-3 text-center">
@@ -1181,7 +1181,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                   أحسنت! نتيجتك: {formatArabicNumber(quizScore)} من{' '}
                   {formatArabicNumber(BEGINNER_ACADEMY_QUIZ.length)}
                 </p>
-                <p className="text-xs text-[#586A63] dark:text-[#B4C4BE]">
+                <p className="text-xs text-[#586A63] dark:text-[#B4C5BF]">
                   استمر على التدرب اليومي ولو ٥ دقائق؛ فالمجاهدة في قراءة القرآن لها أجران عند الله.
                 </p>
                 <button
@@ -1207,11 +1207,11 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                     const isPicked = quizSelected === idx;
                     const isCorrect = idx === currentQuestion.correctIndex;
                     let cls =
-                      'border-[#E6DEC8] bg-white text-[#15241F] hover:border-[#D4AF37] dark:border-white/10 dark:bg-[#10211D] dark:text-[#F4EFE4]';
+                      'border-[#E6DEC8] bg-white text-[#15241F] hover:border-[#D4AF37] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]';
                     if (quizSelected !== null) {
                       if (isCorrect) {
                         cls =
-                          'border-[#2E9E6B] bg-[#2E9E6B]/15 text-[#124E39] dark:text-[#6EE7A8]';
+                          'border-[#2E9E6B] bg-[#2E9E6B]/15 text-[#124E39] dark:text-[#4AD295]';
                       } else if (isPicked) {
                         cls =
                           'border-rose-500 bg-rose-500/12 text-rose-800 dark:text-rose-200';
@@ -1231,7 +1231,7 @@ export const LearnQuranFromZeroView: React.FC<LearnQuranFromZeroViewProps> = ({
                   })}
                 </div>
                 {quizSelected !== null && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D4AF37]/30 bg-white p-3 dark:bg-[#10211D]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D4AF37]/30 bg-white p-3 dark:bg-[#0D1C19]">
                     <p className="flex-1 text-xs leading-relaxed text-[#15241F] dark:text-[#E6EAE8]">
                       <Lightbulb className="inline-block h-3.5 w-3.5 align-[-1.5px]" aria-hidden="true" /> {currentQuestion.explanation}
                     </p>

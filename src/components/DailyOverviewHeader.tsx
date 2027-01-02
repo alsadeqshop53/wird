@@ -172,7 +172,7 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
           <div className="flex items-start justify-between gap-3 sm:items-center sm:gap-4">
             <div className="min-w-0 flex-1 space-y-1 sm:space-y-1.5">
               {/* Quiet Unboxed Date & City Metadata Line (Zero Pill Clutter) */}
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium text-[#54665F] sm:text-xs dark:text-[#A4B7B0]">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium text-[#54665F] sm:text-xs dark:text-[#98ACA5]">
                 <span className="font-semibold text-[#14533D] dark:text-[#E5C66F]">
                   {dates.weekday}
                 </span>
@@ -194,7 +194,7 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
                 >
                   {timeContext.greetingAr}
                 </h1>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#54665F] sm:mt-1 sm:text-sm dark:text-[#AEBFBA]">
+                <p className="mt-0.5 text-xs leading-relaxed text-[#54665F] sm:mt-1 sm:text-sm dark:text-[#98ACA5]">
                   {timeContext.subtitleAr}
                 </p>
                 {season.id !== 'normal' && (
@@ -272,7 +272,7 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
                 >
                   {formatArabicNumber(stats.percentage)}٪
                 </span>
-                <span className="text-[9px] font-semibold text-[#54665F] tabular-nums dark:text-[#9EB2AC]">
+                <span className="text-[9px] font-semibold text-[#54665F] tabular-nums dark:text-[#98ACA5]">
                   {formatArabicNumber(stats.completedCount)} من ٦
                 </span>
               </div>
@@ -311,7 +311,7 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
               </span>
             </button>
 
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold text-[#4B5F58] tabular-nums dark:text-[#A9BCB6]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold text-[#4B5F58] tabular-nums dark:text-[#98ACA5]">
               <span className="inline-flex items-center gap-1 text-[#14533D] dark:text-[#E5C66F]">
                 <Flame className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
                 <span>
@@ -357,7 +357,7 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
               <p className="mt-0.5 text-sm font-bold text-[#12221D] dark:text-[#F6F2E8]">
                 {smartAction.titleAr}
               </p>
-              <p className="mt-0.5 line-clamp-1 text-xs text-[#54665F] dark:text-[#A4B7B0]">
+              <p className="mt-0.5 line-clamp-1 text-xs text-[#54665F] dark:text-[#98ACA5]">
                 {smartAction.detailAr}
               </p>
             </div>
@@ -384,8 +384,8 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
               onClick={() => onJumpToMilestone?.(m.key)}
               className={`flex min-h-[36px] items-center gap-1.5 rounded-xl border px-2 py-1 text-right text-[11px] transition-colors sm:min-h-[38px] sm:px-2.5 sm:text-xs ${
                 m.done
-                  ? 'border-[#2E9E6B]/40 bg-[#2E9E6B]/10 font-bold text-[#14533D] dark:border-[#4AD295]/30 dark:bg-[#2E9E6B]/12 dark:text-[#57DC9F]'
-                  : 'border-[#E6DEC8]/90 bg-white/65 font-medium text-[#4A5E57] hover:border-[#D4AF37]/50 hover:bg-white dark:border-white/10 dark:bg-[#0A1815]/60 dark:text-[#B4C5BF] dark:hover:border-[#E5C66F]/35'
+                  ? 'border-[#2E9E6B]/40 bg-[#2E9E6B]/10 font-bold text-[#14533D] dark:border-[#4AD295]/30 dark:bg-[#2E9E6B]/12 dark:text-[#4AD295]'
+                  : 'border-[#E6DEC8]/90 bg-white/65 font-medium text-[#4A5E57] hover:border-[#D4AF37]/50 hover:bg-white dark:border-white/10 dark:bg-[#0A1815]/60 dark:hover:bg-white/10 dark:text-[#B4C5BF] dark:hover:border-[#E5C66F]/35'
               }`}
             >
               <span
@@ -449,7 +449,7 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
           </div>
 
           {duaExpanded && (
-            <div className="animate-panel-enter mt-3 space-y-3 rounded-2xl border border-[#E6DEC8]/80 bg-white/80 p-4 dark:border-white/10 dark:bg-[#081411]/75">
+            <div className="animate-panel-enter mt-3 space-y-3 rounded-2xl border border-[#E6DEC8]/80 bg-white/80 p-4 dark:border-white/10 dark:bg-[#081512]/75">
               <p className="font-quran text-center text-lg leading-[1.95] text-[#16221E] sm:text-xl dark:text-[#E9CE78]">
                 «{SHEIKH_OPENING_DUA}»
               </p>
@@ -464,7 +464,7 @@ export const DailyOverviewHeader: React.FC<DailyOverviewHeaderProps> = ({
                   value={todayLog.daily_dua_note ?? ''}
                   onChange={(e) => onUpdateDuaNote(e.target.value)}
                   placeholder="اكتب دعاءً خاصًا بك لهذا اليوم..."
-                  className="min-h-[44px] flex-1 rounded-xl border border-[#E6DEC8] bg-[#FAF7F0] px-3.5 text-sm text-[#16221E] placeholder:text-[#586A63]/75 focus-visible:outline-2 focus-visible:outline-[#D4AF37] dark:border-white/10 dark:bg-[#0C1C18] dark:text-[#F3EFE6] dark:placeholder:text-[#98ACA5]/70"
+                  className="min-h-[44px] flex-1 rounded-xl border border-[#E6DEC8] bg-[#FAF7F0] px-3.5 text-sm text-[#16221E] placeholder:text-[#586A63]/75 focus-visible:outline-2 focus-visible:outline-[#D4AF37] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6] dark:placeholder:text-[#98ACA5]/70"
                 />
                 <button
                   type="button"

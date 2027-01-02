@@ -440,7 +440,7 @@ export const SituationalAndTreasuresPanel: React.FC<
                         className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border transition ${
                           isSpeaking
                             ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                            : 'border-[#E6DEC8] bg-white text-[#15241F] hover:border-[#14533D]/40 dark:border-white/10 dark:bg-[#11231F] dark:text-[#F4EFE4]'
+                            : 'border-[#E6DEC8] bg-white text-[#15241F] hover:border-[#14533D]/40 dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]'
                         }`}
                       >
                         {isSpeaking ? (
@@ -456,7 +456,7 @@ export const SituationalAndTreasuresPanel: React.FC<
                           handleCopy(item.id, item.title, item.text, item.source)
                         }
                         aria-label="نسخ الذكر"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E6DEC8] bg-white text-[#15241F] transition hover:border-[#14533D]/40 dark:border-white/10 dark:bg-[#11231F] dark:text-[#F4EFE4]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E6DEC8] bg-white text-[#15241F] transition hover:border-[#14533D]/40 dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                       >
                         {isCopied ? (
                           <Check className="h-3.5 w-3.5 text-[#14533D] dark:text-[#4AD295]" />

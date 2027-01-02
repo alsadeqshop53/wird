@@ -327,7 +327,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
         {sessionActive && currentSessionPerson && (
           <div
             data-testid="beloved-guided-session"
-            className="mt-4 rounded-2xl border border-[#D4AF37]/50 bg-[#FBF7EC] p-5 dark:border-[#D4AF37]/35 dark:bg-[#0B1815]"
+            className="mt-4 rounded-2xl border border-[#D4AF37]/50 bg-[#FBF7EC] p-5 dark:border-[#D4AF37]/35 dark:bg-[#0A1815]"
           >
             <div className="flex items-center justify-between gap-2 text-xs">
               <span className="font-bold text-[#124E39] dark:text-[#E5C66F]">
@@ -362,7 +362,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                   </p>
                 )}
 
-              <p className="font-quran mt-4 rounded-2xl border border-[#E6DEC8] bg-white p-4 text-xl leading-[2.05] text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]">
+              <p className="font-quran mt-4 rounded-2xl border border-[#E6DEC8] bg-white p-4 text-xl leading-[2.05] text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]">
                 {currentSessionPerson.customDua}
               </p>
             </div>
@@ -420,7 +420,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                 onChange={(e) => setName(e.target.value)}
                 placeholder="اكتب اسم من تحب..."
                 maxLength={60}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
               />
             </label>
 
@@ -434,7 +434,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                 onChange={(e) =>
                   setRelation(e.target.value as BelovedDuaRelation)
                 }
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-sm font-semibold text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-sm font-semibold text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
               >
                 {(Object.keys(RELATION_META) as BelovedDuaRelation[]).map(
                   (key) => (
@@ -461,7 +461,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                   className={`min-h-[34px] rounded-xl border px-3 text-[11px] font-bold whitespace-nowrap transition-colors ${
                     situation === tpl.key
                       ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                      : 'border-[#E5DEC9] bg-[#FBF8F1] text-[#5B6B65] dark:border-white/10 dark:bg-[#0B1815] dark:text-[#9EB0AA]'
+                      : 'border-[#E5DEC9] bg-[#FBF8F1] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1815] dark:text-[#98ACA5]'
                   }`}
                 >
                   {tpl.label}
@@ -481,7 +481,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
               onChange={(e) => setCustomDua(e.target.value)}
               placeholder={RELATION_META[relation].defaultDua}
               maxLength={450}
-              className="mt-1 w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] p-3 text-sm leading-relaxed text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+              className="mt-1 w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] p-3 text-sm leading-relaxed text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
             />
           </label>
 
@@ -496,7 +496,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                 onChange={(e) => setNeedsInput(e.target.value)}
                 placeholder="مثال: شفاء عاجل، سعة رزق، هداية"
                 maxLength={180}
-                className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
               />
             </label>
 
@@ -511,7 +511,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                   onChange={(e) => setSadaqahNote(e.target.value)}
                   placeholder="مثال: سقيا ماء أو كفالة أو مصحف صدقة جارية"
                   maxLength={160}
-                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                 />
               </label>
             )}
@@ -554,7 +554,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
               {DECEASED_SADAQAH_IDEAS.map((idea) => (
                 <li
                   key={idea}
-                  className="rounded-xl border border-[#E6DEC8] bg-[#FBF8F1] px-3 py-2 text-xs leading-relaxed text-[#15241F] dark:border-white/10 dark:bg-[#0B1815] dark:text-[#E6E2D6]"
+                  className="rounded-xl border border-[#E6DEC8] bg-[#FBF8F1] px-3 py-2 text-xs leading-relaxed text-[#15241F] dark:border-white/10 dark:bg-[#0A1815] dark:text-[#E6E2D6]"
                 >
                   {idea}
                 </li>
@@ -593,7 +593,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                 onClick={() => setFilter(item.key)}
                 className={`min-h-[38px] rounded-xl border px-3 text-xs font-bold whitespace-nowrap transition-colors ${
                   active
-                    ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                    ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                     : 'btn-secondary'
                 }`}
               >
@@ -608,7 +608,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
       {visiblePeople.length === 0 ? (
         <div className="sanctuary-card rounded-3xl p-8 text-center">
           <Users
-            className="mx-auto h-8 w-8 text-[#98ACA5]"
+            className="mx-auto h-8 w-8 text-[#8A9A94] dark:text-[#98ACA5]"
             aria-hidden="true"
           />
           <p className="mt-3 text-sm font-bold text-[#15241F] dark:text-[#F4EFE4]">
@@ -647,14 +647,14 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
                         maxLength={60}
-                        className="min-h-[42px] rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-sm font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                        className="min-h-[42px] rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-sm font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                       />
                       <select
                         value={editRelation}
                         onChange={(e) =>
                           setEditRelation(e.target.value as BelovedDuaRelation)
                         }
-                        className="min-h-[42px] rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                        className="min-h-[42px] rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                       >
                         {(Object.keys(RELATION_META) as BelovedDuaRelation[]).map(
                           (k) => (
@@ -671,7 +671,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                       value={editDua}
                       onChange={(e) => setEditDua(e.target.value)}
                       maxLength={450}
-                      className="w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] p-3 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                      className="w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] p-3 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                     />
 
                     <input
@@ -680,7 +680,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                       onChange={(e) => setEditNeedsInput(e.target.value)}
                       placeholder="حاجات محددة مفصولة بفاصلة..."
                       maxLength={180}
-                      className="min-h-[40px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                      className="min-h-[40px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                     />
 
                     {editRelation === 'deceased' && (
@@ -690,7 +690,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                         onChange={(e) => setEditSadaqahNote(e.target.value)}
                         placeholder="ملاحظة الصدقة الجارية للمتوفى..."
                         maxLength={160}
-                        className="min-h-[40px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                        className="min-h-[40px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                       />
                     )}
 
@@ -797,7 +797,7 @@ export const BelovedDuasCard: React.FC<BelovedDuasCardProps> = ({
                       </p>
                     )}
 
-                    <p className="mt-2.5 rounded-2xl bg-[#FBF8F1] p-3.5 font-quran text-base leading-[1.95] text-[#15241F] dark:bg-[#0B1815] dark:text-[#F4EFE4]">
+                    <p className="mt-2.5 rounded-2xl bg-[#FBF8F1] p-3.5 font-quran text-base leading-[1.95] text-[#15241F] dark:bg-[#0A1815] dark:text-[#F4EFE4]">
                       {person.customDua}
                     </p>
 

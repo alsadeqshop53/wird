@@ -74,7 +74,7 @@ export const SmartRatingPrompt: React.FC<SmartRatingPromptProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="app-modal-sheet flex w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-[#E6DEC8] bg-[#FFFDF9] shadow-2xl sm:rounded-3xl dark:border-white/10 dark:bg-[#0D1A17]"
+        className="app-modal-sheet flex w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-[#E6DEC8] bg-[#FFFDF9] shadow-2xl sm:rounded-3xl dark:border-white/10 dark:bg-[#0D1C19]"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#E6DEC8]/80 px-4 py-3.5 dark:border-white/10">
@@ -148,7 +148,7 @@ export const SmartRatingPrompt: React.FC<SmartRatingPromptProps> = ({
                 type="button"
                 data-testid="rating-dismiss-forever-btn"
                 onClick={onDismissForever}
-                className="mt-1 text-[11px] font-medium text-[#8A9A94] underline-offset-2 hover:underline dark:text-[#6E837D]"
+                className="mt-1 text-[11px] font-medium text-[#8A9A94] underline-offset-2 hover:underline dark:text-[#98ACA5]"
               >
                 لا تعرض لي هذا مرة أخرى
               </button>
@@ -157,7 +157,7 @@ export const SmartRatingPrompt: React.FC<SmartRatingPromptProps> = ({
 
           {phase === 'share' && (
             <div className="flex flex-col items-center gap-3 pb-1">
-              <p className="text-center text-xs leading-relaxed text-[#42554E] dark:text-[#C8D6D0]">
+              <p className="text-center text-xs leading-relaxed text-[#42554E] dark:text-[#B4C5BF]">
                 تسعدنا أن وِرد وجد طريقه لقلبك. الدعوة أثبت من النجوم: من يخيره
                 صديقًا يرفع ميزاننا، ومن يكتبه أجره بلا حد.
               </p>
@@ -188,10 +188,10 @@ export const SmartRatingPrompt: React.FC<SmartRatingPromptProps> = ({
                 placeholder="اكتب ملاحظتك هنا — تُحفظ على جهازك وتصلنا إن شاركتها"
                 aria-label="ملاحظتك لتحسين التطبيق"
                 data-testid="rating-note-input"
-                className="w-full rounded-2xl border border-[#E5DEC9] bg-white px-3 py-2.5 text-sm leading-relaxed text-[#16221E] outline-none focus:ring-2 focus:ring-[#14533D]/25 dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
+                className="w-full rounded-2xl border border-[#E5DEC9] bg-white px-3 py-2.5 text-sm leading-relaxed text-[#16221E] placeholder:text-[#8A9A94] dark:placeholder:text-[#6B7D76] outline-none focus:ring-2 focus:ring-[#14533D]/25 dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6]"
               />
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-[#8A9A94] dark:text-[#6E837D]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-[#8A9A94] dark:text-[#98ACA5]">
                   <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
                   ملاحظتك تُحفظ على جهازك فقط — بلا رفع بيانات
                 </span>

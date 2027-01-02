@@ -255,7 +255,7 @@ export const NamesOfAllahMasterSection: React.FC<
     <div className="space-y-4">
       {/* Unified Quick Return to Duas Encyclopedia */}
       {onJumpToDuasSection && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E5DEC9] bg-white px-4 py-2.5 dark:border-white/10 dark:bg-[#111F1C]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E5DEC9] bg-white px-4 py-2.5 dark:border-white/10 dark:bg-[#0D1C19]">
           <span className="text-xs font-semibold text-[#586A63] dark:text-[#98ACA5]">
             أسماء الله الحسنى · «وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَى فَادْعُوهُ بِهَا»
           </span>
@@ -280,11 +280,11 @@ export const NamesOfAllahMasterSection: React.FC<
             >
               تأمّلت وتدبّرت {formatArabicNumber(reflectedNameNumbers.length)} من ٩٩ اسمًا ({formatArabicNumber(reflectedPct)}٪)
             </p>
-            <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
               «إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ» — متفق عليه
             </p>
           </div>
-          <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+          <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
             المفضلة: {formatArabicNumber(favoriteNameNumbers.length)}
           </span>
         </div>
@@ -331,7 +331,7 @@ export const NamesOfAllahMasterSection: React.FC<
               className={`inline-flex min-h-[38px] items-center gap-1 rounded-xl border px-3 text-xs font-bold ${
                 isDailyReflected
                   ? 'border-[#2E9E6B]/45 bg-[#2E9E6B]/15 text-[#14533D] dark:text-[#4AD295]'
-                  : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                  : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
               }`}
             >
               <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -342,7 +342,7 @@ export const NamesOfAllahMasterSection: React.FC<
               onClick={() => onToggleFavoriteName(dailyName.number)}
               aria-label={isDailyFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
               className={`flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5DEC9] dark:border-white/10 ${
-                isDailyFav ? 'text-[#D4AF37]' : 'text-[#5B6B65] dark:text-[#9EB0AA]'
+                isDailyFav ? 'text-[#D4AF37]' : 'text-[#5B6B65] dark:text-[#98ACA5]'
               }`}
             >
               <Star
@@ -405,7 +405,7 @@ export const NamesOfAllahMasterSection: React.FC<
         </p>
 
         <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-3.5 dark:bg-[#0B1815]">
+          <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-3.5 dark:bg-[#0A1815]">
             <p className="text-[11px] font-bold text-[#124E39] dark:text-[#E5C66F]">
               كيف أدعو الله بهذا الاسم؟
             </p>
@@ -413,8 +413,8 @@ export const NamesOfAllahMasterSection: React.FC<
               {dailyGuidance.howToDua}
             </p>
           </div>
-          <div className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0B1815]">
-            <p className="text-[11px] font-bold text-[#124E39] dark:text-[#6EE7A8]">
+          <div className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0A1815]">
+            <p className="text-[11px] font-bold text-[#124E39] dark:text-[#4AD295]">
               أثره العملي في حياتي
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[#15241F] dark:text-[#D5DFDB]">
@@ -471,7 +471,7 @@ export const NamesOfAllahMasterSection: React.FC<
                 </span>
               </div>
 
-              <p className="rounded-2xl bg-[#FBF8F1] p-4 text-sm font-semibold leading-relaxed text-[#15241F] dark:bg-[#0B1815] dark:text-[#F4EFE4]">
+              <p className="rounded-2xl bg-[#FBF8F1] p-4 text-sm font-semibold leading-relaxed text-[#15241F] dark:bg-[#0A1815] dark:text-[#F4EFE4]">
                 «{currentQuizQ.meaning}»
               </p>
 
@@ -491,7 +491,7 @@ export const NamesOfAllahMasterSection: React.FC<
                       }}
                       className={`font-quran min-h-[50px] rounded-2xl border px-3 py-2.5 text-lg font-bold transition-colors ${
                         showFeedback && isCorrect
-                          ? 'border-[#2E9E6B] bg-[#2E9E6B]/18 text-[#124E39] dark:text-[#6EE7A8]'
+                          ? 'border-[#2E9E6B] bg-[#2E9E6B]/18 text-[#124E39] dark:text-[#4AD295]'
                           : showFeedback && isSelected && !isCorrect
                             ? 'border-rose-500 bg-rose-500/15 text-rose-700 dark:text-rose-300'
                             : 'btn-secondary'
@@ -590,7 +590,7 @@ export const NamesOfAllahMasterSection: React.FC<
                 onChange={(e) => setBuilderNeed(e.target.value)}
                 placeholder="اكتب حاجتك هنا (مثال: أن تشرح صدري وتفتح لي أبواب الرزق)..."
                 maxLength={220}
-                className="min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3.5 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                className="min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3.5 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
               />
               <div className="flex flex-wrap gap-1.5">
                 {QUICK_NEEDS.map((need) => (
@@ -598,7 +598,7 @@ export const NamesOfAllahMasterSection: React.FC<
                     key={need}
                     type="button"
                     onClick={() => setBuilderNeed(need)}
-                    className="min-h-[32px] rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-[11px] font-semibold text-[#586A63] hover:border-[#14533D] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#98ACA5]"
+                    className="min-h-[32px] rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-[11px] font-semibold text-[#586A63] hover:border-[#14533D] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
                   >
                     {need}
                   </button>
@@ -607,7 +607,7 @@ export const NamesOfAllahMasterSection: React.FC<
             </div>
 
             {/* Composed Dua Box */}
-            <div className="rounded-2xl border border-[#D4AF37]/40 bg-[#FBF7EC] p-4 dark:border-[#D4AF37]/25 dark:bg-[#0B1815]">
+            <div className="rounded-2xl border border-[#D4AF37]/40 bg-[#FBF7EC] p-4 dark:border-[#D4AF37]/25 dark:bg-[#0A1815]">
               <p
                 data-testid="names-composed-dua-preview"
                 className="font-quran text-lg leading-[2.05] text-[#15241F] dark:text-[#F4EFE4]"
@@ -692,13 +692,13 @@ export const NamesOfAllahMasterSection: React.FC<
       </section>
 
       {/* Main 99 Names Explorer: Need-Based Themes + Grid vs Flashcards */}
-      <section className="rounded-3xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#D4AF37]/15 dark:bg-[#111F1C]">
+      <section className="rounded-3xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#D4AF37]/15 dark:bg-[#0D1C19]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-[#16221E] dark:text-[#F3EFE6]">
               أسماء الله الحسنى (٩٩ اسمًا)
             </h2>
-            <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
               صفّ الأسماء حسب حاجة قلبك الآن، أو تدرّب على حفظها ببطاقات الحفظ التفاعلية
             </p>
           </div>
@@ -746,7 +746,7 @@ export const NamesOfAllahMasterSection: React.FC<
             className={`min-h-[36px] rounded-xl border px-3 text-xs font-bold whitespace-nowrap transition-colors ${
               activeTheme === 'all'
                 ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
             }`}
           >
             كل الأسماء (٩٩)
@@ -764,7 +764,7 @@ export const NamesOfAllahMasterSection: React.FC<
               className={`min-h-[36px] rounded-xl border px-3 text-xs font-bold whitespace-nowrap transition-colors ${
                 activeTheme === theme.key
                   ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                  : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                  : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
               }`}
             >
               {theme.label} ({formatArabicNumber(theme.numbers.length)})
@@ -804,7 +804,7 @@ export const NamesOfAllahMasterSection: React.FC<
                 className={`min-h-[34px] rounded-xl border px-2.5 text-[11px] font-bold transition-colors ${
                   namesFilter === chip.key
                     ? 'border-[#124E39] bg-[#124E39]/12 text-[#124E39] dark:border-[#E5C66F] dark:text-[#E5C66F]'
-                    : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                    : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                 }`}
               >
                 {chip.label}
@@ -814,7 +814,7 @@ export const NamesOfAllahMasterSection: React.FC<
 
           <div className="relative w-full sm:w-64">
             <Search
-              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#9EB0AA]"
+              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#98ACA5]"
               aria-hidden="true"
             />
             <input
@@ -857,7 +857,7 @@ export const NamesOfAllahMasterSection: React.FC<
               type="button"
               data-testid="names-flashcard-flip-btn"
               onClick={() => setFlashcardFlipped((v) => !v)}
-              className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-3xl border-2 border-[#D4AF37]/40 bg-[#FBF7EC] p-6 text-center transition-colors hover:border-[#D4AF37] dark:bg-[#0B1815]"
+              className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-3xl border-2 border-[#D4AF37]/40 bg-[#FBF7EC] p-6 text-center transition-colors hover:border-[#D4AF37] dark:bg-[#0A1815]"
             >
               {!flashcardFlipped ? (
                 <>
@@ -880,7 +880,7 @@ export const NamesOfAllahMasterSection: React.FC<
                   <p className="text-sm font-semibold leading-relaxed text-[#15241F] dark:text-[#F4EFE4]">
                     {activeFlashcard.meaning}
                   </p>
-                  <p className="rounded-xl bg-white/80 p-3 text-xs leading-relaxed text-[#124E39] dark:bg-[#111F1C] dark:text-[#E9CE78]">
+                  <p className="rounded-xl bg-white/80 p-3 text-xs leading-relaxed text-[#124E39] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
                     <strong>كيف أدعو به: </strong>
                     {activeFlashcardGuidance.howToDua}
                   </p>
@@ -953,7 +953,7 @@ export const NamesOfAllahMasterSection: React.FC<
             </div>
           </div>
         ) : filteredNames.length === 0 ? (
-          <p className="mt-6 text-center text-sm text-[#5B6B65] dark:text-[#9EB0AA]">
+          <p className="mt-6 text-center text-sm text-[#5B6B65] dark:text-[#98ACA5]">
             لا توجد أسماء مطابقة لهذا التصفية حاليًا.
           </p>
         ) : (
@@ -980,7 +980,7 @@ export const NamesOfAllahMasterSection: React.FC<
                       <h3 className="font-quran text-2xl font-bold text-[#14533D] dark:text-[#E9CE78]">
                         {item.name}
                       </h3>
-                      <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                      <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                         {formatArabicNumber(item.number)}
                       </span>
                     </div>
@@ -994,7 +994,7 @@ export const NamesOfAllahMasterSection: React.FC<
                       <span className="font-bold">الدعاء به: </span>
                       {guidance.howToDua}
                     </p>
-                    <p className="text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <p className="text-[#5B6B65] dark:text-[#98ACA5]">
                       <span className="font-bold">أثره العملي: </span>
                       {guidance.lifeImpact}
                     </p>
@@ -1008,7 +1008,7 @@ export const NamesOfAllahMasterSection: React.FC<
                           className={`inline-flex min-h-[34px] items-center gap-1 rounded-lg px-2.5 text-[11px] font-bold transition-colors ${
                             isReflected
                               ? 'bg-[#2E9E6B]/20 text-[#14533D] dark:text-[#4AD295]'
-                              : 'border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                              : 'border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                           }`}
                         >
                           <Check className="h-3 w-3" aria-hidden="true" />
@@ -1025,7 +1025,7 @@ export const NamesOfAllahMasterSection: React.FC<
                           className={`inline-flex min-h-[34px] items-center gap-0.5 rounded-lg px-2 text-[11px] font-bold transition-colors ${
                             inBuilder
                               ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                              : 'border border-[#E5DEC9] bg-white text-[#124E39] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#E5C66F]'
+                              : 'border border-[#E5DEC9] bg-white text-[#124E39] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#E5C66F]'
                           }`}
                         >
                           <Plus className="h-3 w-3" aria-hidden="true" />
@@ -1042,7 +1042,7 @@ export const NamesOfAllahMasterSection: React.FC<
                           className={`flex h-8 w-8 items-center justify-center rounded-lg ${
                             isFav
                               ? 'text-[#D4AF37]'
-                              : 'text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA]'
+                              : 'text-[#5B6B65] hover:bg-black/5 dark:text-[#98ACA5]'
                           }`}
                         >
                           <Star
@@ -1063,7 +1063,7 @@ export const NamesOfAllahMasterSection: React.FC<
                           className={`flex h-8 w-8 items-center justify-center rounded-lg ${
                             speakingId === `name-${item.number}`
                               ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                              : 'text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA]'
+                              : 'text-[#5B6B65] hover:bg-black/5 dark:text-[#98ACA5]'
                           }`}
                         >
                           <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1080,7 +1080,7 @@ export const NamesOfAllahMasterSection: React.FC<
                             })
                           }
                           aria-label={`حفظ بطاقة ${item.name} كصورة`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA]"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#5B6B65] hover:bg-black/5 dark:text-[#98ACA5]"
                         >
                           <Download className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>

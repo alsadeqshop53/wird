@@ -46,7 +46,7 @@ export const MushafReaderReferenceModal: React.FC<
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-[#E6DEC8] bg-[#FAF6EC] shadow-2xl sm:rounded-3xl dark:border-[#E2C675]/20 dark:bg-[#0B1714]">
+      <div className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-[#E6DEC8] bg-[#FAF6EC] shadow-2xl sm:rounded-3xl dark:border-[#E5C66F]/20 dark:bg-[#0A1815]">
         {/* Header */}
         <div className="flex items-center justify-between gap-3 border-b border-[#E6DEC8] px-5 py-4 dark:border-white/10">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -117,7 +117,7 @@ export const MushafReaderReferenceModal: React.FC<
               {WAQF_SIGNS.map((sign) => (
                 <article
                   key={sign.id}
-                  className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#10211D]"
+                  className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]"
                 >
                   <div className="flex items-start gap-3">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/40 bg-[#D4AF37]/12 font-quran text-2xl font-bold text-[#124E39] dark:text-[#E9CE78]">
@@ -127,13 +127,13 @@ export const MushafReaderReferenceModal: React.FC<
                       <h3 className="text-sm font-bold text-[#15241F] dark:text-[#F4EFE4]">
                         {sign.name}
                       </h3>
-                      <p className="mt-1 text-xs font-semibold leading-relaxed text-[#124E39] dark:text-[#6EE7A8]">
+                      <p className="mt-1 text-xs font-semibold leading-relaxed text-[#124E39] dark:text-[#4AD295]">
                         {sign.rule}
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#98ACA5]">
                         {sign.meaning}
                       </p>
-                      <p className="mt-2 rounded-xl bg-[#FBF8F1] px-3 py-2 font-quran text-sm leading-[1.9] text-[#15241F] dark:bg-[#0B1714] dark:text-[#F4EFE4]">
+                      <p className="mt-2 rounded-xl bg-[#FBF8F1] px-3 py-2 font-quran text-sm leading-[1.9] text-[#15241F] dark:bg-[#0A1815] dark:text-[#F4EFE4]">
                         {sign.example}
                       </p>
                     </div>
@@ -148,7 +148,7 @@ export const MushafReaderReferenceModal: React.FC<
               {TAJWEED_ESSENTIALS.map((rule) => (
                 <article
                   key={rule.id}
-                  className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#10211D]"
+                  className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]"
                 >
                   <div className="flex items-center gap-2">
                     <Sparkles
@@ -170,7 +170,7 @@ export const MushafReaderReferenceModal: React.FC<
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-2.5 rounded-xl border border-[#D4AF37]/25 bg-[#FBF7EC] px-3 py-2 text-xs leading-relaxed text-[#124E39] dark:bg-[#0B1714] dark:text-[#E9CE78]">
+                  <div className="mt-2.5 rounded-xl border border-[#D4AF37]/25 bg-[#FBF7EC] px-3 py-2 text-xs leading-relaxed text-[#124E39] dark:bg-[#0A1815] dark:text-[#E9CE78]">
                     <span className="font-bold">تنبيه عملي: </span>
                     {rule.practicalTip}
                   </div>
@@ -195,7 +195,7 @@ export const MushafReaderReferenceModal: React.FC<
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="ابحث بكلمة قرآنية أو اسم سورة (مثل: الصمد، الكهف، الملك)..."
-                  className="min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-white pr-9 pl-16 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#10211D] dark:text-[#F4EFE4]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-white pr-9 pl-16 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                 />
                 {query.trim() && (
                   <button
@@ -217,7 +217,7 @@ export const MushafReaderReferenceModal: React.FC<
                 {filteredGharib.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-2xl border border-[#E6DEC8] bg-white p-3.5 dark:border-white/10 dark:bg-[#10211D]"
+                    className="rounded-2xl border border-[#E6DEC8] bg-white p-3.5 dark:border-white/10 dark:bg-[#0D1C19]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-quran text-base font-bold text-[#124E39] dark:text-[#E9CE78]">

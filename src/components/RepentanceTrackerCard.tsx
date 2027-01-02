@@ -299,7 +299,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                   if (formError) setFormError(null);
                 }}
                 placeholder="مثال: السهر المضيّع للفجر"
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
               />
             </div>
             <div>
@@ -317,7 +317,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                 value={altDraft}
                 onChange={(e) => setAltDraft(e.target.value)}
                 placeholder="مثال: ترك الهاتف وقراءة الملك"
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
               />
             </div>
             <div>
@@ -335,7 +335,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                 value={triggersDraft}
                 onChange={(e) => setTriggersDraft(e.target.value)}
                 placeholder="مثال: الخلوة بالهاتف ليلًا أو الفراغ"
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
               />
             </div>
           </div>
@@ -361,7 +361,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                     setTriggersDraft(preset.triggers);
                     setFormError(null);
                   }}
-                  className="rounded-xl border border-[#E5DEC9] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#586A63] hover:border-[#D4AF37] hover:text-[#14533D] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#98ACA5] dark:hover:text-[#E9CE78]"
+                  className="rounded-xl border border-[#E5DEC9] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#586A63] hover:border-[#D4AF37] hover:text-[#14533D] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5] dark:hover:text-[#E9CE78]"
                 >
                   + {preset.title}
                 </button>
@@ -421,7 +421,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
                         aria-label="تعديل العادة"
-                        className="min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]"
+                        className="min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                       />
                       <input
                         type="text"
@@ -430,7 +430,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                         onChange={(e) => setEditAlt(e.target.value)}
                         aria-label="تعديل البديل الصالح"
                         placeholder="البديل العملي الصالح"
-                        className="min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]"
+                        className="min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                       />
                       <input
                         type="text"
@@ -439,7 +439,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                         onChange={(e) => setEditTriggers(e.target.value)}
                         aria-label="تعديل مثيرات الضعف"
                         placeholder="مثيرات الضعف (اختياري)"
-                        className="min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]"
+                        className="min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                       />
                       <div className="flex items-center gap-2">
                         <button
@@ -514,7 +514,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                       </div>
 
                       {/* Milestone Progress */}
-                      <div className="mt-3 rounded-xl border border-[#E5DEC9]/80 bg-white/75 p-3 dark:border-white/10 dark:bg-[#111F1C]/80">
+                      <div className="mt-3 rounded-xl border border-[#E5DEC9]/80 bg-white/75 p-3 dark:border-white/10 dark:bg-[#0D1C19]/80">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                           <span className="inline-flex items-center gap-1 font-bold text-[#14533D] dark:text-[#E9CE78]">
                             <Sparkles className="h-3.5 w-3.5" />
@@ -611,13 +611,13 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                   {isSlipOpen && !isEditing && (
                     <div
                       data-testid="repentance-tawbah-drawer"
-                      className="mt-4 rounded-2xl border border-[#D4AF37]/45 bg-white p-4 dark:bg-[#111F1C]"
+                      className="mt-4 rounded-2xl border border-[#D4AF37]/45 bg-white p-4 dark:bg-[#0D1C19]"
                     >
                       <p className="font-quran text-lg leading-[1.9] text-[#14533D] dark:text-[#E9CE78]">
                         ﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ
                         الْمُتَطَهِّرِينَ﴾
                       </p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#586A63] dark:text-[#C5D1CC]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                         لا يغلبنّك الشيطان بالقنوط بعد الزلة؛ فالمؤمن أوّاب،
                         وكلما أذنبت فبادر بالتوبة والعمل الصالح:
                       </p>
@@ -667,7 +667,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
             data-testid="repentance-rescue-modal"
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           >
-            <div className="w-full max-w-md rounded-3xl border border-[#D4AF37]/40 bg-[#FAF8F5] p-5 shadow-2xl dark:bg-[#0D1A17]">
+            <div className="w-full max-w-md rounded-3xl border border-[#D4AF37]/40 bg-[#FAF8F5] p-5 shadow-2xl dark:bg-[#0D1C19]">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-[#14533D] dark:text-[#E9CE78]">
                   <ShieldAlert className="h-5 w-5" aria-hidden="true" />
@@ -689,7 +689,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                 </button>
               </div>
 
-              <p className="font-quran mt-3 rounded-2xl border border-[#D4AF37]/30 bg-white/80 p-3.5 text-center text-lg leading-[1.9] text-[#14533D] dark:bg-[#111F1C] dark:text-[#E9CE78]">
+              <p className="font-quran mt-3 rounded-2xl border border-[#D4AF37]/30 bg-white/80 p-3.5 text-center text-lg leading-[1.9] text-[#14533D] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
                 ﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا﴾
               </p>
 
@@ -713,7 +713,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between gap-2 rounded-2xl border border-[#E5DEC9] bg-white p-3 dark:border-white/10 dark:bg-[#111F1C]">
+              <div className="mt-4 flex items-center justify-between gap-2 rounded-2xl border border-[#E5DEC9] bg-white p-3 dark:border-white/10 dark:bg-[#0D1C19]">
                 <div>
                   <p className="text-xs font-bold text-[#15241F] dark:text-[#F4EFE4]">
                     أعوذ بالله من الشيطان الرجيم — أستغفر الله
@@ -732,7 +732,7 @@ export const RepentanceTrackerCard: React.FC<RepentanceTrackerCardProps> = ({
                 </button>
               </div>
 
-              <ul className="mt-4 space-y-1.5 text-xs text-[#344640] dark:text-[#C5D1CC]">
+              <ul className="mt-4 space-y-1.5 text-xs text-[#344640] dark:text-[#B4C5BF]">
                 {RESCUE_ACTIONS.map((action, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]">

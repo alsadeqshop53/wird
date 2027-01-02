@@ -142,7 +142,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
                     onClick={() => setEraFilter(era)}
                     className={`min-h-[36px] rounded-xl border px-3 text-xs font-bold ${
                       eraFilter === era
-                        ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                        ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                         : 'btn-secondary'
                     }`}
                   >
@@ -156,7 +156,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
               {visibleTimeline.map((item) => (
                 <article
                   key={item.id}
-                  className="relative rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 dark:border-white/10 dark:bg-[#0B1815]"
+                  className="relative rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 dark:border-white/10 dark:bg-[#0A1815]"
                 >
                   <span
                     aria-hidden="true"
@@ -173,7 +173,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
                   <p className="mt-1.5 text-xs leading-relaxed text-[#15241F] dark:text-[#E6E2D6]">
                     {item.summary}
                   </p>
-                  <p className="mt-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-medium text-[#124E39] dark:bg-[#10221E] dark:text-[#6EE7A8]">
+                  <p className="mt-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-medium text-[#124E39] dark:bg-[#0D1C19] dark:text-[#4AD295]">
                     العبرة العملية: {item.lesson}
                   </p>
                 </article>
@@ -201,7 +201,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
               {CALIPHS_AND_TEN_PROMISED.map((cmp) => (
                 <article
                   key={cmp.id}
-                  className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 dark:border-white/10 dark:bg-[#0B1815]"
+                  className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 dark:border-white/10 dark:bg-[#0A1815]"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="text-sm font-bold text-[#124E39] dark:text-[#E9CE78]">
@@ -211,7 +211,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
                       {cmp.role}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[11px] font-semibold text-[#2E9E6B] dark:text-[#6EE7A8]">
+                  <p className="mt-0.5 text-[11px] font-semibold text-[#2E9E6B] dark:text-[#4AD295]">
                     {cmp.title}
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-[#15241F] dark:text-[#E6E2D6]">
@@ -253,7 +253,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
             </div>
           </div>
 
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[#ECE5D5] dark:bg-[#081311]">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#ECE5D5] dark:bg-[#081512]">
             <div
               className="h-full rounded-full bg-gradient-to-l from-[#14533D] to-[#2E9E6B] transition-[width] duration-300 dark:from-[#E5C66F] dark:to-[#C9A033]"
               style={{
@@ -273,7 +273,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
                 onClick={() => setSunnahCat(cat)}
                 className={`min-h-[38px] rounded-xl border px-3 text-xs font-bold ${
                   sunnahCat === cat
-                    ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                    ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                     : 'btn-secondary'
                 }`}
               >
@@ -291,7 +291,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
                   className={`flex flex-col justify-between rounded-2xl border p-4 transition-colors ${
                     practiced
                       ? 'border-[#2E9E6B]/50 bg-[#2E9E6B]/10'
-                      : 'border-[#E6DEC8] bg-[#FBF8F1] dark:border-white/10 dark:bg-[#0B1815]'
+                      : 'border-[#E6DEC8] bg-[#FBF8F1] dark:border-white/10 dark:bg-[#0A1815]'
                   }`}
                 >
                   <div>
@@ -360,7 +360,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
             type="button"
             data-testid="flashcard-flip-surface"
             onClick={() => setCardFlipped((prev) => !prev)}
-            className="flex min-h-[220px] w-full cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-[#D4AF37]/40 bg-[#FBF7EC] p-6 text-center transition-all hover:border-[#D4AF37] dark:bg-[#0B1815]"
+            className="flex min-h-[220px] w-full cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-[#D4AF37]/40 bg-[#FBF7EC] p-6 text-center transition-all hover:border-[#D4AF37] dark:bg-[#0A1815]"
           >
             <span className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
               {currentCard.topic} · {cardFlipped ? 'الإجابة الميسّرة' : 'اضغط لكشف الإجابة'}
@@ -375,7 +375,7 @@ export const SeerahAndSunnahView: React.FC<SeerahAndSunnahViewProps> = ({
                 <p className="text-sm leading-[1.95] text-[#15241F] sm:text-base dark:text-[#F4EFE4]">
                   {currentCard.answer}
                 </p>
-                <p className="text-xs font-semibold text-[#2E9E6B] dark:text-[#6EE7A8]">
+                <p className="text-xs font-semibold text-[#2E9E6B] dark:text-[#4AD295]">
                   المرجع: {currentCard.reference}
                 </p>
               </div>

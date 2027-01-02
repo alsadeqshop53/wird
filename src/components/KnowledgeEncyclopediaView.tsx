@@ -161,7 +161,7 @@ export const KnowledgeEncyclopediaView: React.FC<
             <h2 className="text-lg font-bold text-[#16221E] sm:text-xl dark:text-[#F3EFE6]">
               الموسوعات والتنبيهات الشرعية الجامعة
             </h2>
-            <p className="mt-0.5 text-xs text-[#5B6B65] sm:text-sm dark:text-[#9EB0AA]">
+            <p className="mt-0.5 text-xs text-[#5B6B65] sm:text-sm dark:text-[#98ACA5]">
               تصحيح الأخطاء الشائعة · الفروق الشرعية · فضائل الأعمال · التحذير من الكبائر · مُبسِّط المواريث
             </p>
           </div>
@@ -211,7 +211,7 @@ export const KnowledgeEncyclopediaView: React.FC<
               className={`min-h-[42px] rounded-xl border px-3 text-xs font-bold whitespace-nowrap transition-colors ${
                 subTab === tab.key
                   ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                  : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                  : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
               }`}
             >
               {tab.label}
@@ -234,7 +234,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                   className={`min-h-[38px] rounded-xl px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
                     mistakeCat === cat.key
                       ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                      : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                      : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                   }`}
                 >
                   {cat.label}
@@ -250,7 +250,7 @@ export const KnowledgeEncyclopediaView: React.FC<
               / {formatArabicNumber(VIRTUES_OF_DEEDS.length)}
             </p>
           ) : (
-            <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
               {effectiveSubTab === 'distinctions'
                 ? 'مقارنات واضحة تُزيل اللبس بين المصطلحات الشرعية المتقاربة'
                 : 'تنبيه عملي موثّق بالآيات والأحاديث للوقاية والتوبة الصادقة'}
@@ -259,7 +259,7 @@ export const KnowledgeEncyclopediaView: React.FC<
 
           <div className="relative w-full sm:w-72">
             <Search
-              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#9EB0AA]"
+              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#98ACA5]"
               aria-hidden="true"
             />
             <input
@@ -281,7 +281,7 @@ export const KnowledgeEncyclopediaView: React.FC<
           className="grid grid-cols-1 gap-3.5 lg:grid-cols-2"
         >
           {filteredMistakes.length === 0 ? (
-            <div className="col-span-full rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
+            <div className="col-span-full rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#98ACA5]">
               لا توجد نتائج مطابقة للبحث.
             </div>
           ) : (
@@ -322,7 +322,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                       {item.correctPractice}
                     </div>
 
-                    <p className="text-xs leading-relaxed text-[#5B6B65] dark:text-[#C5D1CC]">
+                    <p className="text-xs leading-relaxed text-[#5B6B65] dark:text-[#B4C5BF]">
                       <strong className="text-[#14533D] dark:text-[#E9CE78]">
                         الدليل:{' '}
                       </strong>
@@ -369,7 +369,7 @@ export const KnowledgeEncyclopediaView: React.FC<
           className="space-y-3.5"
         >
           {filteredDistinctions.length === 0 ? (
-            <div className="rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
+            <div className="rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#98ACA5]">
               لا توجد نتائج مطابقة للبحث.
             </div>
           ) : (
@@ -387,7 +387,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                 </h3>
 
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                  <div className="rounded-xl border border-[#D4AF37]/30 bg-white p-3.5 dark:bg-[#111F1C]">
+                  <div className="rounded-xl border border-[#D4AF37]/30 bg-white p-3.5 dark:bg-[#0D1C19]">
                     <p className="text-xs font-bold text-[#14533D] dark:text-[#E9CE78]">
                       {item.termA}
                     </p>
@@ -395,7 +395,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                       {item.definitionA}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#14533D]/25 bg-white p-3.5 dark:border-white/15 dark:bg-[#111F1C]">
+                  <div className="rounded-xl border border-[#14533D]/25 bg-white p-3.5 dark:border-white/15 dark:bg-[#0D1C19]">
                     <p className="text-xs font-bold text-[#14533D] dark:text-[#4AD295]">
                       {item.termB}
                     </p>
@@ -405,7 +405,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-1 text-xs text-[#5B6B65] sm:flex-row sm:items-center sm:justify-between dark:text-[#9EB0AA]">
+                <div className="flex flex-col gap-1 text-xs text-[#5B6B65] sm:flex-row sm:items-center sm:justify-between dark:text-[#98ACA5]">
                   <p>
                     <strong className="text-[#16221E] dark:text-[#F3EFE6]">
                       مثال عملي:{' '}
@@ -429,7 +429,7 @@ export const KnowledgeEncyclopediaView: React.FC<
           className="grid grid-cols-1 gap-3.5 lg:grid-cols-2"
         >
           {filteredVirtues.length === 0 ? (
-            <div className="col-span-full rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
+            <div className="col-span-full rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#98ACA5]">
               لا توجد نتائج مطابقة للبحث.
             </div>
           ) : (
@@ -440,7 +440,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                   key={item.id}
                   className={`flex flex-col justify-between space-y-3 rounded-2xl border p-4 transition-colors ${
                     isPracticed
-                      ? 'border-[#2E9E6B]/45 bg-[#2E9E6B]/6 dark:bg-[#10261E]'
+                      ? 'border-[#2E9E6B]/45 bg-[#2E9E6B]/6 dark:bg-[#0D1C19]'
                       : 'border-[#E5DEC9] bg-[#FAF8F5] dark:border-white/10 dark:bg-[#0A1412]/75'
                   }`}
                 >
@@ -457,10 +457,10 @@ export const KnowledgeEncyclopediaView: React.FC<
                     <p className="text-xs font-bold leading-relaxed text-[#14533D] sm:text-sm dark:text-[#4AD295]">
                       الأجر والثمرة: {item.reward}
                     </p>
-                    <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                       الوقت المناسب: {item.timing} · {item.source}
                     </p>
-                    <p className="rounded-xl border border-[#D4AF37]/25 bg-white px-3 py-2 text-xs leading-relaxed text-[#16221E] dark:bg-[#111F1C] dark:text-[#E9CE78]">
+                    <p className="rounded-xl border border-[#D4AF37]/25 bg-white px-3 py-2 text-xs leading-relaxed text-[#16221E] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
                       {item.evidence}
                     </p>
                   </div>
@@ -473,7 +473,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                       className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 text-xs font-bold transition-colors ${
                         isPracticed
                           ? 'border border-[#2E9E6B] bg-[#2E9E6B] text-white dark:border-[#4AD295]/70 dark:bg-[#1E7A52] dark:text-[#F4EFE4]'
-                          : 'border border-[#E5DEC9] bg-white text-[#16221E] hover:border-[#D4AF37]/60 dark:border-white/15 dark:bg-[#111F1C] dark:text-[#F3EFE6]'
+                          : 'border border-[#E5DEC9] bg-white text-[#16221E] hover:border-[#D4AF37]/60 dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F3EFE6]'
                       }`}
                     >
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
@@ -498,7 +498,7 @@ export const KnowledgeEncyclopediaView: React.FC<
           className="grid grid-cols-1 gap-3.5 lg:grid-cols-2"
         >
           {filteredMajorSins.length === 0 ? (
-            <div className="col-span-full rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
+            <div className="col-span-full rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#98ACA5]">
               لا توجد نتائج مطابقة للبحث.
             </div>
           ) : (
@@ -519,13 +519,13 @@ export const KnowledgeEncyclopediaView: React.FC<
                       />
                       <span>{item.title}</span>
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#586A63] sm:text-sm dark:text-[#C5D1CC]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#586A63] sm:text-sm dark:text-[#B4C5BF]">
                       {item.definition}
                     </p>
                   </div>
                 </div>
 
-                <p className="rounded-xl border border-[#D4AF37]/25 bg-white px-3 py-2 text-xs leading-relaxed text-[#14533D] dark:bg-[#111F1C] dark:text-[#E9CE78]">
+                <p className="rounded-xl border border-[#D4AF37]/25 bg-white px-3 py-2 text-xs leading-relaxed text-[#14533D] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
                   {item.evidence}
                 </p>
 
@@ -554,12 +554,12 @@ export const KnowledgeEncyclopediaView: React.FC<
               {SIX_QURANIC_SHARES.map((row) => (
                 <div
                   key={row.fraction}
-                  className="flex flex-col justify-between gap-1 bg-white px-4 py-2.5 text-xs sm:flex-row sm:items-center sm:text-sm dark:bg-[#0D1A17]"
+                  className="flex flex-col justify-between gap-1 bg-white px-4 py-2.5 text-xs sm:flex-row sm:items-center sm:text-sm dark:bg-[#0D1C19]"
                 >
                   <span className="font-bold text-[#14533D] dark:text-[#E9CE78]">
                     {row.fraction}
                   </span>
-                  <span className="text-[#586A63] dark:text-[#C5D1CC]">
+                  <span className="text-[#586A63] dark:text-[#B4C5BF]">
                     {row.heirs}
                   </span>
                 </div>
@@ -578,7 +578,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                 مُبسِّط الأنصبة الأساسية للميراث (للأسرة المباشرة)
               </h3>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
               أداة تعليمية توضح الحقوق المرتّبة (التجهيز والديون ثم الوصية بحد أقصى الثلث ثم قسمة الورثة المباشرين). في القضايا الواقعية المعقدة (الإخوة والأجداد والجدات والحجب) يُرجع للمحكمة الشرعية أو دار الإفتاء.
             </p>
 
@@ -597,7 +597,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                       totalEstate: Math.max(0, Number(e.target.value) || 0),
                     }))
                   }
-                  className="min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-sm font-bold tabular-nums text-[#16221E] dark:border-white/15 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-sm font-bold tabular-nums text-[#16221E] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                 />
               </label>
 
@@ -614,7 +614,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                       funeralAndDebts: Math.max(0, Number(e.target.value) || 0),
                     }))
                   }
-                  className="min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-sm font-bold tabular-nums text-[#16221E] dark:border-white/15 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-sm font-bold tabular-nums text-[#16221E] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                 />
               </label>
 
@@ -631,7 +631,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                       wasiyyahAmount: Math.max(0, Number(e.target.value) || 0),
                     }))
                   }
-                  className="min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-sm font-bold tabular-nums text-[#16221E] dark:border-white/15 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-sm font-bold tabular-nums text-[#16221E] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                 />
               </label>
             </div>
@@ -661,7 +661,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                       className={`min-h-[42px] rounded-xl border text-xs font-bold transition-colors ${
                         mirathInput.spouse === opt.key
                           ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                          : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                          : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                       }`}
                     >
                       {opt.label}
@@ -688,7 +688,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                     className={`min-h-[42px] rounded-xl border text-xs font-bold transition-colors ${
                       mirathInput.hasFather
                         ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                        : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                        : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                     }`}
                   >
                     الأب {mirathInput.hasFather ? '✓' : ''}
@@ -705,7 +705,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                     className={`min-h-[42px] rounded-xl border text-xs font-bold transition-colors ${
                       mirathInput.hasMother
                         ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                        : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                        : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                     }`}
                   >
                     الأم {mirathInput.hasMother ? '✓' : ''}
@@ -714,7 +714,7 @@ export const KnowledgeEncyclopediaView: React.FC<
               </div>
 
               {/* Sons & Daughters Counters */}
-              <div className="flex items-center justify-between rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-2 dark:border-white/10 dark:bg-[#111F1C]">
+              <div className="flex items-center justify-between rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-2 dark:border-white/10 dark:bg-[#0D1C19]">
                 <span className="text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   عدد الأبناء الذكور
                 </span>
@@ -754,7 +754,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                 </div>
               </div>
 
-              <div className="flex items-center justify-between rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-2 dark:border-white/10 dark:bg-[#111F1C]">
+              <div className="flex items-center justify-between rounded-xl border border-[#E5DEC9] bg-white px-3.5 py-2 dark:border-white/10 dark:bg-[#0D1C19]">
                 <span className="text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   عدد البنات
                 </span>
@@ -798,7 +798,7 @@ export const KnowledgeEncyclopediaView: React.FC<
             {/* Calculation Results */}
             <div
               data-testid="mirath-result-box"
-              className="mt-5 space-y-3 rounded-2xl border border-[#D4AF37]/30 bg-white p-4 dark:bg-[#111F1C]"
+              className="mt-5 space-y-3 rounded-2xl border border-[#D4AF37]/30 bg-white p-4 dark:bg-[#0D1C19]"
             >
               {!mirathResult.valid ? (
                 <p className="text-xs font-semibold text-amber-700 dark:text-amber-300">
@@ -807,14 +807,14 @@ export const KnowledgeEncyclopediaView: React.FC<
               ) : (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5DEC9]/70 pb-3 text-xs tabular-nums dark:border-white/10">
-                    <span className="text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <span className="text-[#5B6B65] dark:text-[#98ACA5]">
                       صافي التركة القابلة للقسمة:{' '}
                       <strong className="text-sm text-[#14533D] dark:text-[#E9CE78]">
                         {formatMoneyAr(mirathResult.distributableEstate)}
                       </strong>
                     </span>
                     {mirathResult.appliedWasiyyah > 0 && (
-                      <span className="text-[#5B6B65] dark:text-[#9EB0AA]">
+                      <span className="text-[#5B6B65] dark:text-[#98ACA5]">
                         الوصية المنفّذة:{' '}
                         <strong>{formatMoneyAr(mirathResult.appliedWasiyyah)}</strong>
                       </span>
@@ -835,7 +835,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                                 — {row.fractionLabel}
                               </span>
                             </p>
-                            <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                            <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                               {row.reason}
                             </p>
                           </div>
@@ -845,7 +845,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                               {formatMoneyAr(row.amount)} ({formatMoneyAr(row.percentage)}٪)
                             </p>
                             {row.perPersonAmount !== undefined && (
-                              <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                              <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                                 لكل فرد: {formatMoneyAr(row.perPersonAmount)}
                               </p>
                             )}
@@ -865,7 +865,7 @@ export const KnowledgeEncyclopediaView: React.FC<
                   {mirathResult.notes.map((n, i) => (
                     <p
                       key={i}
-                      className="text-xs leading-relaxed text-[#586A63] dark:text-[#9EB0AA]"
+                      className="text-xs leading-relaxed text-[#586A63] dark:text-[#98ACA5]"
                     >
                       • {n}
                     </p>

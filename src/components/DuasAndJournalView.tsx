@@ -686,7 +686,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
                 {activeFocusDua.title}
               </h3>
 
-              <p className="font-quran mt-4 rounded-3xl border border-[#D4AF37]/30 bg-[#FBF7EC] px-5 py-7 text-2xl leading-[2.2] text-[#15241F] sm:text-3xl dark:bg-[#0B1815] dark:text-[#F4EFE4]">
+              <p className="font-quran mt-4 rounded-3xl border border-[#D4AF37]/30 bg-[#FBF7EC] px-5 py-7 text-2xl leading-[2.2] text-[#15241F] sm:text-3xl dark:bg-[#0A1815] dark:text-[#F4EFE4]">
                 {activeFocusDua.text}
               </p>
 
@@ -780,7 +780,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
                       className={`min-h-[38px] rounded-xl border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
                         duaFilter === cat.key
                           ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                          : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                          : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                       }`}
                     >
                       {cat.label}
@@ -801,7 +801,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
               {/* Search Duas */}
               <div className="relative">
                 <Search
-                  className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#9EB0AA]"
+                  className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#98ACA5]"
                   aria-hidden="true"
                 />
                 <input
@@ -810,19 +810,19 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
                   onChange={(e) => setDuaSearch(e.target.value)}
                   placeholder="ابحث في ١٢٠+ دعاءً وأدعية ربّنا الأربعين..."
                   aria-label="ابحث في الأدعية"
-                  className="min-h-[44px] w-full rounded-2xl border border-[#E5DEC9] bg-white pr-10 pl-4 text-sm text-[#16221E] placeholder:text-[#5B6B65]/75 focus-visible:outline-2 focus-visible:outline-[#D4AF37] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6] dark:placeholder:text-[#9EB0AA]/70"
+                  className="min-h-[44px] w-full rounded-2xl border border-[#E5DEC9] bg-white pr-10 pl-4 text-sm text-[#16221E] placeholder:text-[#5B6B65]/75 focus-visible:outline-2 focus-visible:outline-[#D4AF37] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6] dark:placeholder:text-[#98ACA5]/70"
                 />
               </div>
 
               {showAddDua && (
                 <form
                   onSubmit={handleSaveCustomDua}
-                  className="space-y-3 rounded-3xl border border-[#D4AF37]/30 bg-white p-5 dark:bg-[#111F1C]"
+                  className="space-y-3 rounded-3xl border border-[#D4AF37]/30 bg-white p-5 dark:bg-[#0D1C19]"
                 >
                   <div>
                     <label
                       htmlFor="custom-dua-title"
-                      className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                      className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                     >
                       عنوان الدعاء
                     </label>
@@ -839,7 +839,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
                   <div>
                     <label
                       htmlFor="custom-dua-text"
-                      className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                      className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                     >
                       نص الدعاء
                     </label>
@@ -858,7 +858,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowAddDua(false)}
-                      className="min-h-[44px] rounded-xl px-4 py-2 text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                      className="min-h-[44px] rounded-xl px-4 py-2 text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                     >
                       إلغاء
                     </button>
@@ -873,7 +873,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
               )}
 
               {filteredDuas.length === 0 ? (
-                <div className="rounded-3xl border border-[#E5DEC9] bg-white p-8 text-center text-sm text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]">
+                <div className="rounded-3xl border border-[#E5DEC9] bg-white p-8 text-center text-sm text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]">
                   لا توجد أدعية مطابقة حاليًا.
                 </div>
               ) : (
@@ -957,7 +957,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
                                 className={`flex h-8 w-8 items-center justify-center rounded-xl transition-colors ${
                                   isFav
                                     ? 'text-[#D4AF37]'
-                                    : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#9EB0AA]'
+                                    : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#98ACA5]'
                                 }`}
                               >
                                 <Star
@@ -972,7 +972,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
                                   type="button"
                                   onClick={() => onDeleteCustomDua(dua.id)}
                                   aria-label={`حذف ${dua.title}`}
-                                  className="flex h-8 w-8 items-center justify-center rounded-xl text-[#5B6B65] hover:text-red-500 dark:text-[#9EB0AA]"
+                                  className="flex h-8 w-8 items-center justify-center rounded-xl text-[#5B6B65] hover:text-red-500 dark:text-[#98ACA5]"
                                 >
                                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                                 </button>
@@ -986,7 +986,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
                         </div>
 
                         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5DEC9]/60 pt-2.5 dark:border-white/10">
-                          <span className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                          <span className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                             {dua.source ?? 'دعاء مأثور'}
                           </span>
                           {onToggleDuaInWird && (
@@ -997,7 +997,7 @@ export const DuasAndJournalView: React.FC<DuasAndJournalViewProps> = ({
                               className={`inline-flex min-h-[34px] items-center gap-1 rounded-xl px-2.5 text-[11px] font-bold transition-colors ${
                                 inWird
                                   ? 'bg-[#14533D]/15 text-[#14533D] dark:bg-[#D4AF37]/20 dark:text-[#E5C66F]'
-                                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#586A63] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#586A63] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                               }`}
                             >
                               {inWird ? (

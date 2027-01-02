@@ -299,7 +299,7 @@ export const DailyReflectionShareCard: React.FC<
       {/* Main Card Body */}
       <div
         key={`${filter}-${card.id}`}
-        className="animate-panel-enter mt-2.5 rounded-2xl border border-[#D4AF37]/25 bg-[#FAF7F0] px-4 py-3.5 text-center sm:px-5 sm:py-4 dark:bg-[#081311]"
+        className="animate-panel-enter mt-2.5 rounded-2xl border border-[#D4AF37]/25 bg-[#FAF7F0] px-4 py-3.5 text-center sm:px-5 sm:py-4 dark:bg-[#081512]"
       >
         <p
           data-testid="daily-card-text"
@@ -310,7 +310,7 @@ export const DailyReflectionShareCard: React.FC<
         <p className="mt-1.5 text-xs font-semibold text-[#124E39] dark:text-[#E5C66F]">
           {card.source}
         </p>
-        <p className="mt-2.5 border-t border-[#E6DEC8]/75 pt-2.5 text-xs leading-relaxed text-[#586A63] dark:border-white/10 dark:text-[#C5D1CC]">
+        <p className="mt-2.5 border-t border-[#E6DEC8]/75 pt-2.5 text-xs leading-relaxed text-[#586A63] dark:border-white/10 dark:text-[#B4C5BF]">
           {card.reflection}
         </p>
       </div>

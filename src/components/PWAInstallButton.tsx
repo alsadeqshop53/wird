@@ -125,7 +125,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             onClick={() => setShowGuide(false)}
           >
             <div
-              className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-[#E5DEC9] bg-white p-5 shadow-2xl sm:p-6 dark:border-[#D4AF37]/25 dark:bg-[#111F1C]"
+              className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-[#E5DEC9] bg-white p-5 shadow-2xl sm:p-6 dark:border-[#D4AF37]/25 dark:bg-[#0D1C19]"
               onClick={(event) => event.stopPropagation()}
             >
             <div className="flex items-start justify-between gap-3">
@@ -144,7 +144,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   >
                     تثبيت «وِرد» على هاتفك
                   </h3>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                     يعمل بأيقونته المستقلة ودون إنترنت مع حفظ بياناتك محليًا
                   </p>
                 </div>
@@ -153,7 +153,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 type="button"
                 onClick={() => setShowGuide(false)}
                 aria-label="إغلاق نافذة التثبيت"
-                className="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-xl text-[#5B6B65] transition-colors hover:bg-[#F2EEE7] dark:text-[#9EB0AA] dark:hover:bg-white/10"
+                className="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-xl text-[#5B6B65] transition-colors hover:bg-[#F2EEE7] dark:text-[#98ACA5] dark:hover:bg-white/10"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -173,7 +173,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 className={`min-h-[40px] rounded-xl text-xs font-semibold transition-colors ${
                   activePlatform === 'android'
                     ? 'bg-[#14533D] text-white shadow-xs dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#9EB0AA] dark:hover:text-[#F3EFE6]'
+                    : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#98ACA5] dark:hover:text-[#F3EFE6]'
                 }`}
               >
                 أندرويد (Chrome)
@@ -186,7 +186,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 className={`min-h-[40px] rounded-xl text-xs font-semibold transition-colors ${
                   activePlatform === 'ios'
                     ? 'bg-[#14533D] text-white shadow-xs dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#9EB0AA] dark:hover:text-[#F3EFE6]'
+                    : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#98ACA5] dark:hover:text-[#F3EFE6]'
                 }`}
               >
                 آيفون (Safari)
@@ -194,8 +194,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             </div>
 
             {activePlatform === 'android' ? (
-              <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#2C3C36] dark:text-[#D9E3DF]">
-                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0C1714]">
+              <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#2C3C36] dark:text-[#B4C5BF]">
+                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0A1815]">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#14533D]/12 text-xs font-bold text-[#14533D] dark:bg-[#D4AF37]/15 dark:text-[#E5C66F]">
                     ١
                   </span>
@@ -203,7 +203,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                     افتح رابط التطبيق المنشور في متصفح <strong>Google Chrome</strong> على هاتفك.
                   </span>
                 </li>
-                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0C1714]">
+                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0A1815]">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#14533D]/12 text-xs font-bold text-[#14533D] dark:bg-[#D4AF37]/15 dark:text-[#E5C66F]">
                     ٢
                   </span>
@@ -216,7 +216,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                     أعلى المتصفح، ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.
                   </span>
                 </li>
-                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0C1714]">
+                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0A1815]">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#14533D]/12 text-xs font-bold text-[#14533D] dark:bg-[#D4AF37]/15 dark:text-[#E5C66F]">
                     ٣
                   </span>
@@ -226,8 +226,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 </li>
               </ol>
             ) : (
-              <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#2C3C36] dark:text-[#D9E3DF]">
-                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0C1714]">
+              <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#2C3C36] dark:text-[#B4C5BF]">
+                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0A1815]">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#14533D]/12 text-xs font-bold text-[#14533D] dark:bg-[#D4AF37]/15 dark:text-[#E5C66F]">
                     ١
                   </span>
@@ -235,7 +235,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                     افتح رابط التطبيق المنشور في متصفح <strong>Safari</strong> على الآيفون.
                   </span>
                 </li>
-                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0C1714]">
+                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0A1815]">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#14533D]/12 text-xs font-bold text-[#14533D] dark:bg-[#D4AF37]/15 dark:text-[#E5C66F]">
                     ٢
                   </span>
@@ -253,7 +253,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                     <strong>«إضافة إلى الشاشة الرئيسية»</strong>.
                   </span>
                 </li>
-                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0C1714]">
+                <li className="flex items-start gap-2.5 rounded-2xl border border-[#ECE5D5] bg-[#FAF8F4] p-3 dark:border-white/8 dark:bg-[#0A1815]">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#14533D]/12 text-xs font-bold text-[#14533D] dark:bg-[#D4AF37]/15 dark:text-[#E5C66F]">
                     ٣
                   </span>

@@ -184,7 +184,7 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
           <div className="min-w-0">
             <p
               data-testid="prayer-city-summary"
-              className="text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+              className="text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
             >
               مواقيت {shortCityLabel}
               {prayerTimeOffsetMinutes !== 0
@@ -203,18 +203,18 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
               <span>متبقي {nextInfo.formattedCountdown}</span>
               <span
                 aria-hidden="true"
-                className="hidden text-[#5B6B65]/60 sm:inline dark:text-[#9EB0AA]/60"
+                className="hidden text-[#5B6B65]/60 sm:inline dark:text-[#98ACA5]/60"
               >
                 ·
               </span>
-              <span className="text-xs font-medium text-[#5B6B65] dark:text-[#9EB0AA]">
+              <span className="text-xs font-medium text-[#5B6B65] dark:text-[#98ACA5]">
                 فروض اليوم {formatArabicNumber(completedFardCount)} / ٥
               </span>
             </div>
           </div>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#5B6B65] dark:text-[#9EB0AA]">
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#5B6B65] dark:text-[#98ACA5]">
           <span>{expanded ? 'إخفاء' : 'المواقيت والصلوات'}</span>
           {expanded ? (
             <ChevronUp className="h-4 w-4" aria-hidden="true" />
@@ -245,7 +245,7 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
                   className="min-h-[40px] w-full bg-transparent text-xs font-bold text-[#16221E] focus:outline-none dark:text-[#F3EFE6]"
                 >
                   {prayerLocation.isCustomGps && (
-                    <option value="custom-gps" className="bg-white dark:bg-[#111F1C]">
+                    <option value="custom-gps" className="bg-white dark:bg-[#0D1C19]">
                       {prayerLocation.nameAr}
                     </option>
                   )}
@@ -253,7 +253,7 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
                     <option
                       key={city.id}
                       value={city.id}
-                      className="bg-white dark:bg-[#111F1C]"
+                      className="bg-white dark:bg-[#0D1C19]"
                     >
                       {city.nameAr}
                     </option>
@@ -281,7 +281,7 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
                   className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors ${
                     prayerAlertEnabled
                       ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                      : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                      : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                   }`}
                 >
                   {prayerAlertEnabled ? (
@@ -316,7 +316,7 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
                 >
                   <p
                     className={`text-[11px] font-semibold ${
-                      isNext ? 'opacity-90' : 'text-[#5B6B65] dark:text-[#9EB0AA]'
+                      isNext ? 'opacity-90' : 'text-[#5B6B65] dark:text-[#98ACA5]'
                     }`}
                   >
                     {prayer.nameAr}
@@ -330,14 +330,14 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
           </div>
 
           {/* Live Blessed Dua Window + Spiritual Windows + 30-Day Offline Imsakiyah */}
-          <div className="space-y-2 rounded-2xl bg-[#FAF8F5] px-3.5 py-2.5 text-xs text-[#5B6B65] tabular-nums dark:bg-[#0A1412]/80 dark:text-[#9EB0AA]">
+          <div className="space-y-2 rounded-2xl bg-[#FAF8F5] px-3.5 py-2.5 text-xs text-[#5B6B65] tabular-nums dark:bg-[#0A1412]/80 dark:text-[#98ACA5]">
             {/* Live Blessed Window Banner */}
             <div
               data-testid="live-blessed-window-banner"
               className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
                 blessedWindow.isBlessedNow
                   ? 'border-[#D4AF37]/45 bg-[#D4AF37]/12 text-[#15241F] dark:text-[#F4EFE4]'
-                  : 'border-[#E5DEC9]/80 bg-white/70 text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#C5D1CC]'
+                  : 'border-[#E5DEC9]/80 bg-white/70 text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#B4C5BF]'
               }`}
             >
               <div className="flex min-w-0 items-start gap-2">
@@ -403,7 +403,7 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
                 <span>{showForbiddenTimes ? 'إخفاء' : 'عرض الأوقات الثلاثة'}</span>
               </button>
               {showForbiddenTimes && (
-                <ul className="mt-2 space-y-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#C5D1CC]">
+                <ul className="mt-2 space-y-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#B4C5BF]">
                   <li>• بعد الفجر: {sacredWindows.forbiddenAfterFajr}</li>
                   <li>• قبل الظهر (الاستواء): {sacredWindows.forbiddenBeforeDhuhr}</li>
                   <li>• بعد العصر: {sacredWindows.forbiddenAfterAsr}</li>
@@ -439,7 +439,7 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
                       className={`flex min-h-[42px] flex-col items-center justify-center gap-0.5 rounded-xl border text-[11px] font-semibold transition-colors ${
                         done
                           ? 'border-[#2E9E6B]/40 bg-[#2E9E6B]/15 text-[#14533D] dark:text-[#4AD295]'
-                          : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                          : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                       }`}
                     >
                       <span>{prayer.label}</span>
@@ -454,7 +454,7 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
           {/* Interactive Daily Sunnah Prayers */}
           {onToggleSunnahPrayer && (
             <div>
-              <p className="text-xs font-bold text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="text-xs font-bold text-[#5B6B65] dark:text-[#98ACA5]">
                 النوافل والسنن اليومية
               </p>
               <div className="mt-2 grid grid-cols-2 gap-1.5">
@@ -470,7 +470,7 @@ export const CairoPrayerCard: React.FC<CairoPrayerCardProps> = ({
                       className={`flex min-h-[40px] items-center justify-between rounded-xl border px-3 text-xs font-semibold transition-colors ${
                         done
                           ? 'border-[#D4AF37]/45 bg-[#D4AF37]/12 text-[#14533D] dark:text-[#E9CE78]'
-                          : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                          : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                       }`}
                     >
                       <span>{item.label}</span>

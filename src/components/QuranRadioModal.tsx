@@ -127,7 +127,7 @@ export const QuranRadioModal: React.FC<QuranRadioModalProps> = ({
             onClick={onClose}
             aria-label="إغلاق نافذة الإذاعة"
             data-testid="quran-radio-close-btn"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF8F5] text-[#586A63] transition hover:text-[#15241F] dark:border-white/10 dark:bg-[#11231F] dark:text-[#98ACA5] dark:hover:text-[#F4EFE4]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF8F5] text-[#586A63] transition hover:text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5] dark:hover:text-[#F4EFE4]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -235,7 +235,7 @@ export const QuranRadioModal: React.FC<QuranRadioModalProps> = ({
                     className={`min-h-[34px] rounded-xl px-2 py-1 text-xs font-semibold transition ${
                       active
                         ? 'bg-[#14533D] text-white shadow-sm dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                        : 'border border-[#E6DEC8] bg-white text-[#586A63] hover:text-[#15241F] dark:border-white/10 dark:bg-[#11231F] dark:text-[#98ACA5]'
+                        : 'border border-[#E6DEC8] bg-white text-[#586A63] hover:text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                     }`}
                   >
                     {opt.label}
@@ -294,7 +294,7 @@ export const QuranRadioModal: React.FC<QuranRadioModalProps> = ({
                     className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition ${
                       selected
                         ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                        : 'border border-[#E6DEC8] bg-white text-[#14533D] dark:border-white/10 dark:bg-[#11231F] dark:text-[#E9CE78]'
+                        : 'border border-[#E6DEC8] bg-white text-[#14533D] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#E9CE78]'
                     }`}
                   >
                     {selected && isLoading ? (

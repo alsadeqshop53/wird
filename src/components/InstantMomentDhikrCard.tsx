@@ -89,7 +89,7 @@ export const InstantMomentDhikrCard: React.FC = () => {
       {/* Active Moment Dhikr Panel */}
       <div
         key={active.id}
-        className="animate-panel-enter mt-3 rounded-2xl border border-[#D4AF37]/25 bg-[#FAF7F0] p-3.5 sm:p-4 dark:bg-[#081311]"
+        className="animate-panel-enter mt-3 rounded-2xl border border-[#D4AF37]/25 bg-[#FAF7F0] p-3.5 sm:p-4 dark:bg-[#081512]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-bold text-[#14533D] dark:text-[#E9CE78]">
@@ -104,7 +104,7 @@ export const InstantMomentDhikrCard: React.FC = () => {
           {active.text}
         </p>
 
-        <p className="mt-2 border-t border-[#E6DEC8]/70 pt-2 text-xs text-[#586A63] dark:border-white/10 dark:text-[#C5D1CC]">
+        <p className="mt-2 border-t border-[#E6DEC8]/70 pt-2 text-xs text-[#586A63] dark:border-white/10 dark:text-[#B4C5BF]">
           {active.virtue}
         </p>
 

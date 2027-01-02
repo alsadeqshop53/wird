@@ -37,7 +37,7 @@ interface RamadanKhatmahViewProps {
 const STATUS_META: Record<KhatmahJuzStatus, { label: string; chipClass: string }> = {
   idle: {
     label: 'لم يبدأ',
-    chipClass: 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]',
+    chipClass: 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]',
   },
   active: {
     label: 'جارٍ',
@@ -127,7 +127,7 @@ export const RamadanKhatmahView: React.FC<RamadanKhatmahViewProps> = ({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           <span>عودة إلى بوابة رمضان</span>
         </button>
-        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
           {todayKey.replace(/-/g, '/')}
         </span>
       </div>
@@ -148,7 +148,7 @@ export const RamadanKhatmahView: React.FC<RamadanKhatmahViewProps> = ({
             <h1 id="ramadan-khatmah-heading" className="text-base font-bold text-[#16221E] dark:text-[#F3EFE6]">
               الختمة الرمضانية
             </h1>
-            <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
               ٣٠ جزءًا على مصحف المدينة المعتاد ({formatArabicNumber(TOTAL_MUSHAF_PAGES)} صفة تقريبًا) — بقراءة ٢٠ صفحة يوميًا تصل للختمة في الشهر.
             </p>
           </div>
@@ -156,19 +156,19 @@ export const RamadanKhatmahView: React.FC<RamadanKhatmahViewProps> = ({
 
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-2.5 dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">أجزاء مكتملة</p>
+            <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">أجزاء مكتملة</p>
             <p data-testid="ramadan-khatmah-done-count" className="mt-0.5 text-lg font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]">
               {formatArabicNumber(summary.completedJuz)} / ٣٠
             </p>
           </div>
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-2.5 dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">صفحات مقروءة</p>
+            <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">صفحات مقروءة</p>
             <p className="mt-0.5 text-lg font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
               {formatArabicNumber(summary.pagesRead)}
             </p>
           </div>
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-2.5 dark:border-white/10 dark:bg-[#0A1412]/70">
-            <p className="text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">النسبة الكلية</p>
+            <p className="text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">النسبة الكلية</p>
             <p data-testid="ramadan-khatmah-percent" className="mt-0.5 text-lg font-bold text-[#2E9E6B] tabular-nums dark:text-[#4AD295]">
               {toArabicDigits(summary.percent)}٪
             </p>
@@ -212,14 +212,14 @@ export const RamadanKhatmahView: React.FC<RamadanKhatmahViewProps> = ({
               className={`min-h-[42px] rounded-xl px-3.5 text-xs font-bold transition-colors ${
                 planId === p.id
                   ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
               }`}
             >
               {p.label}
             </button>
           ))}
         </div>
-        <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
           {plan.id === 'two_juz_a_day'
             ? 'جزءان يوميًا (نحو ٤٠ صفحة) تُختم بهما الختمة في نحو ١٥ يومًا — لبعض الناس ختمتان في الشهر، وبعضهم يكمل واحدة بوقت أوسع. وزِّع الصفحات كما يسرُّك: بعد الفرج أو قبل النوم.'
             : 'جزء واحد يوميًا (نحو ٢٠ صفحة): أربعة أقرار من خمس صفحات — بعد الفجر، وبعد الظهر، وبعد العصر، وبعد المغرب مثلًا. وزِّعها كما يسرُّك.'}
@@ -257,7 +257,7 @@ export const RamadanKhatmahView: React.FC<RamadanKhatmahViewProps> = ({
                 <span className="font-quran text-xl font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   {formatArabicNumber(juz)}
                 </span>
-                <span className="text-[10px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                <span className="text-[10px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                   ص {toArabicDigits(start)}–{toArabicDigits(start + length - 1)}
                 </span>
                 <span
@@ -266,7 +266,7 @@ export const RamadanKhatmahView: React.FC<RamadanKhatmahViewProps> = ({
                       ? 'bg-[#2E9E6B]/15 text-[#14533D] dark:bg-[#4AD295]/15 dark:text-[#4AD295]'
                       : status === 'active'
                         ? 'bg-[#D4AF37]/15 text-[#B0891B] dark:bg-[#D4AF37]/18 dark:text-[#E9CE78]'
-                        : 'bg-[#5B6B65]/8 text-[#5B6B65] dark:bg-white/8 dark:text-[#9EB0AA]'
+                        : 'bg-[#5B6B65]/8 text-[#5B6B65] dark:bg-white/8 dark:text-[#98ACA5]'
                   }`}
                 >
                   {status === 'done' && <Check className="h-2.5 w-2.5" aria-hidden="true" />}
@@ -286,7 +286,7 @@ export const RamadanKhatmahView: React.FC<RamadanKhatmahViewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">
                 الجزء {formatArabicNumber(selectedJuz)}
-                <span className="ms-2 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                <span className="ms-2 text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                   (نحو {formatArabicNumber(JUZ_PAGE_LENGTHS[selectedJuz - 1] ?? 20)} صفحة)
                 </span>
               </p>
@@ -296,7 +296,7 @@ export const RamadanKhatmahView: React.FC<RamadanKhatmahViewProps> = ({
                   data-testid="ramadan-khatmah-pages-minus"
                   aria-label={`إزاحة صفحة من الجزء ${selectedJuz}`}
                   onClick={() => adjustPages(selectedJuz, -1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
                 >
                   <Minus className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -315,7 +315,7 @@ export const RamadanKhatmahView: React.FC<RamadanKhatmahViewProps> = ({
                 </button>
               </div>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-2 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
               علامات الصفحات اختيارية — عدّد ما قرأته من هذا الجزء صفحةً صفحة، أو أتمّ الجزء كله بالزر التالي:
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -373,7 +373,7 @@ export const RamadanKhatmahView: React.FC<RamadanKhatmahViewProps> = ({
         </motion.section>
       )}
 
-      <p className="px-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+      <p className="px-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
         أرقام بدايات الأجزاء تقديرية شائعة في مصحف المدينة المعتاد؛ إن اختلفت نسخة مصحفك فاحفظ ترتيب الأجزاء، وعدّ الصفحات على نسختك.
       </p>
     </div>

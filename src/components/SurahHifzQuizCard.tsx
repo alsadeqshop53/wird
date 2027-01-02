@@ -29,7 +29,7 @@ export const SurahHifzQuizCard: React.FC<SurahHifzQuizCardProps> = ({
 
   if (questions.length === 0) {
     return (
-      <div className="animate-panel-enter mt-3 rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 text-xs text-[#586A63] dark:bg-[#0B1916] dark:text-[#98ACA5]">
+      <div className="animate-panel-enter mt-3 rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 text-xs text-[#586A63] dark:bg-[#0A1815] dark:text-[#98ACA5]">
         تحتاج السورة إلى ٤ آيات على الأقل لتشغيل اختبار «أكمل الآية التالية».
       </div>
     );
@@ -64,7 +64,7 @@ export const SurahHifzQuizCard: React.FC<SurahHifzQuizCardProps> = ({
   return (
     <div
       data-testid="surah-hifz-quiz-card"
-      className="animate-panel-enter mt-3.5 rounded-2xl border border-[#D4AF37]/40 bg-[#FBF7EC] p-4 sm:p-5 dark:bg-[#0B1916]"
+      className="animate-panel-enter mt-3.5 rounded-2xl border border-[#D4AF37]/40 bg-[#FBF7EC] p-4 sm:p-5 dark:bg-[#0A1815]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ export const SurahHifzQuizCard: React.FC<SurahHifzQuizCardProps> = ({
       {finished ? (
         <div
           data-testid="hifz-quiz-summary"
-          className="mt-4 rounded-2xl border border-[#D4AF37]/30 bg-white p-5 text-center dark:bg-[#10211D]"
+          className="mt-4 rounded-2xl border border-[#D4AF37]/30 bg-white p-5 text-center dark:bg-[#0D1C19]"
         >
           <Award
             className="mx-auto h-9 w-9 text-[#C9A033]"
@@ -132,7 +132,7 @@ export const SurahHifzQuizCard: React.FC<SurahHifzQuizCardProps> = ({
             <span>الرصيد: {formatArabicNumber(score)}</span>
           </div>
 
-          <div className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#10211D]">
+          <div className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]">
             <p className="text-[11px] font-bold text-[#124E39] dark:text-[#E5C66F]">
               ما الآية التي تلي الآية رقم {formatArabicNumber(q.promptAyahNumber)} مباشرة؟
             </p>
@@ -149,17 +149,17 @@ export const SurahHifzQuizCard: React.FC<SurahHifzQuizCardProps> = ({
               const isPicked = selectedIdx === idx;
               const isRight = idx === q.correctOptionIndex;
               let stateStyle =
-                'border-[#E4DAC2] bg-white hover:border-[#D4AF37] dark:border-white/10 dark:bg-[#10211D]';
+                'border-[#E4DAC2] bg-white hover:border-[#D4AF37] dark:border-white/10 dark:bg-[#0D1C19]';
               if (selectedIdx !== null) {
                 if (isRight) {
                   stateStyle =
-                    'border-[#2E9E6B] bg-[#2E9E6B]/14 text-[#124E39] dark:text-[#6EE7A8]';
+                    'border-[#2E9E6B] bg-[#2E9E6B]/14 text-[#124E39] dark:text-[#4AD295]';
                 } else if (isPicked) {
                   stateStyle =
                     'border-rose-500 bg-rose-500/12 text-rose-800 dark:text-rose-200';
                 } else {
                   stateStyle =
-                    'border-[#E4DAC2]/60 bg-white/60 opacity-65 dark:border-white/10 dark:bg-[#10211D]/60';
+                    'border-[#E4DAC2]/60 bg-white/60 opacity-65 dark:border-white/10 dark:bg-[#0D1C19]/60';
                 }
               }
 
@@ -198,7 +198,7 @@ export const SurahHifzQuizCard: React.FC<SurahHifzQuizCardProps> = ({
                 <span
                   className={
                     selectedIdx === q.correctOptionIndex
-                      ? 'text-[#124E39] dark:text-[#6EE7A8]'
+                      ? 'text-[#124E39] dark:text-[#4AD295]'
                       : 'text-rose-700 dark:text-rose-300'
                   }
                 >

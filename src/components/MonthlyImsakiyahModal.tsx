@@ -75,7 +75,7 @@ export const MonthlyImsakiyahModal: React.FC<MonthlyImsakiyahModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-[#E6DEC8] bg-[#FFFDF9] shadow-2xl sm:rounded-3xl dark:border-white/10 dark:bg-[#0D1A17]"
+        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-[#E6DEC8] bg-[#FFFDF9] shadow-2xl sm:rounded-3xl dark:border-white/10 dark:bg-[#0D1C19]"
       >
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#E6DEC8]/80 px-4 py-3.5 sm:px-5 dark:border-white/10">
@@ -159,7 +159,7 @@ export const MonthlyImsakiyahModal: React.FC<MonthlyImsakiyahModalProps> = ({
         {/* Scrollable Clean Tabular Schedule */}
         <div className="flex-1 overflow-auto px-2 py-2 sm:px-4">
           <table className="w-full border-collapse text-right text-[11px] tabular-nums sm:text-xs">
-            <thead className="sticky top-0 z-10 bg-[#FFFDF9] text-[#586A63] dark:bg-[#0D1A17] dark:text-[#98ACA5]">
+            <thead className="sticky top-0 z-10 bg-[#FFFDF9] text-[#586A63] dark:bg-[#0D1C19] dark:text-[#98ACA5]">
               <tr className="border-b border-[#E6DEC8] dark:border-white/10">
                 <th className="py-2 pr-2 font-bold">اليوم والتاريخ</th>
                 <th className="px-1.5 py-2 font-bold text-[#9A7214] dark:text-[#E9CE78]">

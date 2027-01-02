@@ -167,7 +167,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
             onClick={() => setOpen(false)}
           >
             <div
-              className="animate-panel-enter max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-[#E5DEC9] bg-white p-5 shadow-2xl dark:border-[#D4AF37]/25 dark:bg-[#111F1C]"
+              className="animate-panel-enter max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-[#E5DEC9] bg-white p-5 shadow-2xl dark:border-[#D4AF37]/25 dark:bg-[#0D1C19]"
               onClick={(event) => event.stopPropagation()}
             >
               {/* Header */}
@@ -187,7 +187,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
                     >
                       أهدِ تطبيق «وِرد» لمن تحب
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                       الدالّ على الخير كفاعله — صدقة جارية بضغطة زر
                     </p>
                   </div>
@@ -196,7 +196,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="إغلاق نافذة مشاركة التطبيق"
-                  className="flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-[#F2EEE7] dark:text-[#9EB0AA] dark:hover:bg-white/10"
+                  className="flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-[#F2EEE7] dark:text-[#98ACA5] dark:hover:bg-white/10"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -207,7 +207,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
                 <div>
                   <label
                     htmlFor="share-recipient-input"
-                    className="block text-xs font-semibold text-[#2E4039] dark:text-[#D1DDD8]"
+                    className="block text-xs font-semibold text-[#2E4039] dark:text-[#B4C5BF]"
                   >
                     اسم الشخص العزيز (اختياري)
                   </label>
@@ -219,14 +219,14 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
                     value={recipientName}
                     onChange={(e) => setRecipientName(e.target.value)}
                     placeholder="مثال: أمي الغالية، أخي أحمد، صديقي..."
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-[#FAF8F4] px-3 text-sm text-[#16221E] placeholder:text-[#5B6B65]/70 dark:border-white/10 dark:bg-[#0A1613] dark:text-[#F3EFE6]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-[#FAF8F4] px-3 text-sm text-[#16221E] placeholder:text-[#8A9A94] dark:placeholder:text-[#6B7D76] dark:border-white/10 dark:bg-[#0A1815] dark:text-[#F3EFE6]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="share-note-input"
-                    className="block text-xs font-semibold text-[#2E4039] dark:text-[#D1DDD8]"
+                    className="block text-xs font-semibold text-[#2E4039] dark:text-[#B4C5BF]"
                   >
                     دعاء أو كلمة دافئة من قلبك (اختياري)
                   </label>
@@ -237,7 +237,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
                     value={personalNote}
                     onChange={(e) => setPersonalNote(e.target.value)}
                     placeholder="مثال: أحببتُ لك هذا الخير، لا تنسني من صالح دعائك"
-                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-[#FAF8F4] px-3 text-sm text-[#16221E] placeholder:text-[#5B6B65]/70 dark:border-white/10 dark:bg-[#0A1613] dark:text-[#F3EFE6]"
+                    className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-[#FAF8F4] px-3 text-sm text-[#16221E] placeholder:text-[#8A9A94] dark:placeholder:text-[#6B7D76] dark:border-white/10 dark:bg-[#0A1815] dark:text-[#F3EFE6]"
                   />
                 </div>
               </div>
@@ -280,7 +280,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
                       }}
                       placeholder="https://wird.vercel.app"
                       aria-label="رابط النشر المخصّص للتطبيق"
-                      className="min-h-[36px] flex-1 rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-xs text-[#16221E] placeholder:text-[#5B6B65]/70 dark:border-white/10 dark:bg-[#0A1613] dark:text-[#F3EFE6]"
+                      className="min-h-[36px] flex-1 rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-xs text-[#16221E] placeholder:text-[#8A9A94] dark:placeholder:text-[#6B7D76] dark:border-white/10 dark:bg-[#0A1815] dark:text-[#F3EFE6]"
                     />
                     {customUrl && (
                       <button
@@ -292,7 +292,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
                         }}
                         aria-label="استعادة الرابط التلقائي"
                         title="استعادة الرابط التلقائي"
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1613] dark:text-[#9EB0AA]"
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1815] dark:text-[#98ACA5]"
                       >
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -304,7 +304,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
               {/* Live Message Preview */}
               <div
                 data-testid="share-app-message-preview"
-                className="mt-3 rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF8F4] p-3 text-xs leading-relaxed whitespace-pre-line text-[#2B3B35] dark:border-white/10 dark:bg-[#0A1613] dark:text-[#D6E1DD]"
+                className="mt-3 rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF8F4] p-3 text-xs leading-relaxed whitespace-pre-line text-[#2B3B35] dark:border-white/10 dark:bg-[#0A1815] dark:text-[#B4C5BF]"
               >
                 {shareMessage}
               </div>
@@ -364,7 +364,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
                 </button>
               )}
 
-              <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
                 <Heart
                   className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]"
                   aria-hidden="true"

@@ -99,14 +99,14 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
       </div>
 
       {/* Live Specimen Preview */}
-      <div className="mt-3 rounded-2xl border border-[#E5DEC9] bg-[#FAF6EC] px-4 py-3 text-center dark:border-[#E2C675]/18 dark:bg-[#0A1714]">
+      <div className="mt-3 rounded-2xl border border-[#E5DEC9] bg-[#FAF6EC] px-4 py-3 text-center dark:border-[#E5C66F]/18 dark:bg-[#0A1815]">
         <p
           style={{
             fontFamily: activeOption.cssStack,
             fontSize: `${Math.min(28, Math.max(20, quranFontSize))}px`,
             lineHeight: 1.9,
           }}
-          className="text-[#124E39] dark:text-[#F2D98A]"
+          className="text-[#124E39] dark:text-[#E9CE78]"
         >
           {activeOption.sampleAyah}
         </p>
@@ -114,7 +114,7 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
           style={{
             fontFamily: activeOption.cssStack,
           }}
-          className="mt-1 text-sm text-[#42554E] dark:text-[#C8D6D0]"
+          className="mt-1 text-sm text-[#42554E] dark:text-[#B4C5BF]"
         >
           {activeOption.sampleDhikr}
         </p>
@@ -134,7 +134,7 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
               className={`flex min-h-[76px] flex-col justify-between rounded-2xl border p-3 text-right transition-all ${
                 selected
                   ? 'border-[#124E39] bg-[#124E39]/8 ring-1 ring-[#124E39]/25 dark:border-[#E5C66F] dark:bg-[#E5C66F]/12 dark:ring-[#E5C66F]/30'
-                  : 'border-[#E6DEC8] bg-white hover:border-[#124E39]/35 dark:border-white/10 dark:bg-[#11231F] dark:hover:border-[#E5C66F]/35'
+                  : 'border-[#E6DEC8] bg-white hover:border-[#124E39]/35 dark:border-white/10 dark:bg-[#0D1C19] dark:hover:border-[#E5C66F]/35'
               }`}
             >
               <div className="flex items-start justify-between gap-1.5">
@@ -161,8 +161,8 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
 
       {/* Reading Font Size + UI Scale Row */}
       <div className="mt-3 grid grid-cols-1 gap-2.5 border-t border-[#E8E0CB] pt-3 sm:grid-cols-[1.15fr_0.85fr] dark:border-white/10">
-        <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#E6DEC8] bg-white px-3 py-2 dark:border-white/10 dark:bg-[#11231F]">
-          <span className="text-[11px] font-bold whitespace-nowrap text-[#4F625B] dark:text-[#A9BCB5]">
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#E6DEC8] bg-white px-3 py-2 dark:border-white/10 dark:bg-[#0D1C19]">
+          <span className="text-[11px] font-bold whitespace-nowrap text-[#4F625B] dark:text-[#98ACA5]">
             حجم الآيات
           </span>
           <div className="flex items-center gap-1">
@@ -196,7 +196,7 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-1 rounded-2xl border border-[#E6DEC8] bg-white p-1 dark:border-white/10 dark:bg-[#11231F]">
+        <div className="flex items-center justify-between gap-1 rounded-2xl border border-[#E6DEC8] bg-white p-1 dark:border-white/10 dark:bg-[#0D1C19]">
           {(
             [
               { id: 'normal', label: 'عادي' },
@@ -213,8 +213,8 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
                 onClick={() => onChangeUiFontScale(item.id)}
                 className={`min-h-[34px] flex-1 rounded-xl px-2 text-[11px] font-bold whitespace-nowrap ${
                   active
-                    ? 'bg-[#14533D] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                    : 'text-[#586A63] hover:bg-black/5 dark:text-[#9EB0AA] dark:hover:bg-white/5'
+                    ? 'bg-[#14533D] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                    : 'text-[#586A63] hover:bg-black/5 dark:text-[#98ACA5] dark:hover:bg-white/5'
                 }`}
               >
                 {item.label}
@@ -264,7 +264,7 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
             aria-label="تخصيص خط القراءة والحجم"
             data-testid="typography-popover-dialog"
             onClick={(e) => e.stopPropagation()}
-            className="app-modal-sheet animate-panel-enter fixed inset-x-3 top-[68px] z-[110] mx-auto max-w-md overflow-y-auto rounded-3xl border border-[#DFD5BC] bg-[#FFFDF8] p-4 shadow-2xl dark:border-[#E2C675]/28 dark:bg-[#0D1E1A]"
+            className="app-modal-sheet animate-panel-enter fixed inset-x-3 top-[68px] z-[110] mx-auto max-w-md overflow-y-auto rounded-3xl border border-[#DFD5BC] bg-[#FFFDF8] p-4 shadow-2xl dark:border-[#E5C66F]/28 dark:bg-[#0D1C19]"
           >
             {panelBody}
           </div>
@@ -277,7 +277,7 @@ export const ReadingTypographyPopover: React.FC<ReadingTypographyPopoverProps> =
           role="dialog"
           aria-label="تخصيص خط القراءة والحجم"
           data-testid="typography-popover-dialog"
-          className="animate-panel-enter absolute inset-x-auto top-full left-0 z-50 mt-2.5 w-[444px] rounded-3xl border border-[#DFD5BC] bg-[#FFFDF8] p-4 shadow-2xl dark:border-[#E2C675]/28 dark:bg-[#0D1E1A]"
+          className="animate-panel-enter absolute inset-x-auto top-full left-0 z-50 mt-2.5 w-[444px] rounded-3xl border border-[#DFD5BC] bg-[#FFFDF8] p-4 shadow-2xl dark:border-[#E5C66F]/28 dark:bg-[#0D1C19]"
         >
           {panelBody}
         </div>

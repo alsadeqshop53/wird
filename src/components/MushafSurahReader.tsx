@@ -165,13 +165,13 @@ const SLEEP_TIMER_OPTIONS: Array<{ value: SleepTimerMode; label: string }> = [
 ];
 const TAJWEED_TAG_STYLES: Record<SimpleTajweedTag, string> = {
   normal:
-    'border-[#E4DAC2] bg-white text-[#15241F] dark:border-white/10 dark:bg-[#10211D] dark:text-[#F4EFE4]',
+    'border-[#E4DAC2] bg-white text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]',
   allah:
-    'border-[#D4AF37] bg-[#D4AF37]/16 text-[#8C6A10] dark:border-[#E5C66F] dark:bg-[#D4AF37]/20 dark:text-[#F4D983]',
+    'border-[#D4AF37] bg-[#D4AF37]/16 text-[#8C6A10] dark:border-[#E5C66F] dark:bg-[#D4AF37]/20 dark:text-[#E9CE78]',
   madd:
     'border-rose-400/60 bg-rose-500/10 text-rose-800 dark:border-rose-400/50 dark:bg-rose-500/15 dark:text-rose-200',
   ghunnah:
-    'border-emerald-500/55 bg-emerald-500/12 text-[#124E39] dark:border-emerald-400/50 dark:bg-emerald-500/15 dark:text-[#6EE7A8]',
+    'border-emerald-500/55 bg-emerald-500/12 text-[#124E39] dark:border-emerald-400/50 dark:bg-emerald-500/15 dark:text-[#4AD295]',
   qalqalah:
     'border-sky-500/55 bg-sky-500/12 text-sky-900 dark:border-sky-400/50 dark:bg-sky-500/15 dark:text-sky-200',
 };
@@ -688,7 +688,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
             onClick={() => setCleanReadingMode((prev) => !prev)}
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-bold transition-colors ${
               cleanReadingMode
-                ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                 : 'btn-secondary'
             }`}
           >
@@ -758,7 +758,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
               onClick={handleToggleBeginnerCoach}
               className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
                 beginnerCoachActive
-                  ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                  ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                   : 'border-[#D4AF37]/50 bg-[#D4AF37]/12 text-[#124E39] hover:bg-[#D4AF37]/20 dark:text-[#E9CE78]'
               }`}
             >
@@ -774,7 +774,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                 onClick={() => setHifzQuizOpen((prev) => !prev)}
                 className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
                   hifzQuizOpen
-                    ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                    ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                     : 'btn-secondary'
                 }`}
               >
@@ -809,7 +809,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
               onClick={() => setSearchBarOpen((prev) => !prev)}
               className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold ${
                 searchBarOpen
-                  ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                  ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                   : 'btn-secondary'
               }`}
             >
@@ -827,7 +827,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                 }}
                 className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors disabled:opacity-60 ${
                   surahOfflineStatus?.isComplete
-                    ? 'border-[#2E9E6B]/45 bg-[#2E9E6B]/14 text-[#124E39] dark:text-[#6EE7A8]'
+                    ? 'border-[#2E9E6B]/45 bg-[#2E9E6B]/14 text-[#124E39] dark:text-[#4AD295]'
                     : 'btn-secondary'
                 }`}
               >
@@ -901,13 +901,13 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
         {maqasidOpen && (
           <div
             data-testid="surah-maqasid-panel"
-            className="animate-panel-enter mt-3.5 space-y-2.5 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-4 dark:bg-[#0B1916]"
+            className="animate-panel-enter mt-3.5 space-y-2.5 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-4 dark:bg-[#0A1815]"
           >
             <div>
               <span className="text-[11px] font-bold text-[#124E39] dark:text-[#E5C66F]">
                 المقصد العام للسورة:
               </span>
-              <p className="mt-0.5 text-sm leading-[1.85] text-[#15241F] dark:text-[#EFEAE0]">
+              <p className="mt-0.5 text-sm leading-[1.85] text-[#15241F] dark:text-[#F4EFE4]">
                 {maqasid.theme}
               </p>
             </div>
@@ -915,11 +915,11 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
               <span className="text-[11px] font-bold text-[#124E39] dark:text-[#E5C66F]">
                 فضلها ومكانتها:
               </span>
-              <p className="mt-0.5 text-xs leading-[1.85] text-[#4E6059] dark:text-[#B4C4BE]">
+              <p className="mt-0.5 text-xs leading-[1.85] text-[#4E6059] dark:text-[#B4C5BF]">
                 {maqasid.virtue}
               </p>
             </div>
-            <div className="rounded-xl border border-[#D4AF37]/25 bg-white/75 px-3 py-2 text-xs leading-[1.8] text-[#15241F] dark:bg-[#10221E] dark:text-[#E9CE78]">
+            <div className="rounded-xl border border-[#D4AF37]/25 bg-white/75 px-3 py-2 text-xs leading-[1.8] text-[#15241F] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
               <span className="font-bold">لفتة تدبّر: </span>
               {maqasid.reflection}
             </div>
@@ -943,7 +943,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
         {beginnerCoachActive && surahPassage && coachVerse && (
           <div
             data-testid="beginner-coach-panel"
-            className="animate-panel-enter mt-3.5 space-y-3 rounded-2xl border border-[#D4AF37]/45 bg-[#FBF7EC] p-4 dark:bg-[#0B1916]"
+            className="animate-panel-enter mt-3.5 space-y-3 rounded-2xl border border-[#D4AF37]/45 bg-[#FBF7EC] p-4 dark:bg-[#0A1815]"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -1020,7 +1020,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
 
         {/* Personal Hifz & Revision Status Strip (hidden in Clean Reading Mode) */}
         {!cleanReadingMode && (
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#0B1815]">
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#0A1815]">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="ml-1 text-xs font-bold text-[#586A63] dark:text-[#98ACA5]">
                 حالة حفظ السورة:
@@ -1057,8 +1057,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                   }
                   className={`min-h-[34px] rounded-lg px-2.5 text-xs font-bold transition-colors ${
                     hifzStatus === opt.key
-                      ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                      : 'bg-white text-[#586A63] hover:text-[#15241F] dark:bg-[#11231F] dark:text-[#98ACA5]'
+                      ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                      : 'bg-white text-[#586A63] hover:text-[#15241F] dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                   }`}
                 >
                   {opt.label}
@@ -1069,7 +1069,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
               {hifzStatus === 'in_progress' && (
                 <div
                   data-testid="exact-hifz-ayah-stepper"
-                  className="mr-1 inline-flex items-center gap-1 rounded-xl border border-[#D4AF37]/40 bg-white px-2 py-1 dark:bg-[#10211D]"
+                  className="mr-1 inline-flex items-center gap-1 rounded-xl border border-[#D4AF37]/40 bg-white px-2 py-1 dark:bg-[#0D1C19]"
                 >
                   <span className="text-[11px] font-semibold text-[#586A63] dark:text-[#98ACA5]">
                     حفظت:
@@ -1084,7 +1084,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                         memorizedAyahs: Math.max(1, cur - 1),
                       });
                     }}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FBF8F1] text-xs font-bold text-[#15241F] dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                    className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FBF8F1] text-xs font-bold text-[#15241F] dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                   >
                     −
                   </button>
@@ -1106,7 +1106,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                         memorizedAyahs: next,
                       });
                     }}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FBF8F1] text-xs font-bold text-[#15241F] dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                    className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FBF8F1] text-xs font-bold text-[#15241F] dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                   >
                     +
                   </button>
@@ -1126,7 +1126,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                 }
                 className={`min-h-[34px] rounded-lg border px-3 text-xs font-bold ${
                   reviewedToday
-                    ? 'border-[#2E9E6B]/50 bg-[#2E9E6B]/15 text-[#124E39] dark:text-[#6EE7A8]'
+                    ? 'border-[#2E9E6B]/50 bg-[#2E9E6B]/15 text-[#124E39] dark:text-[#4AD295]'
                     : 'border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#124E39] dark:text-[#E9CE78]'
                 }`}
               >
@@ -1140,7 +1140,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
         {!cleanReadingMode && (
         <div
           data-testid="mushaf-full-toolbar"
-          className="mt-3.5 space-y-2.5 rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] p-3 dark:border-white/10 dark:bg-[#0B1815]"
+          className="mt-3.5 space-y-2.5 rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] p-3 dark:border-white/10 dark:bg-[#0A1815]"
         >
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             {/* Segmented View Toggle (Collision-Proof) */}
@@ -1190,7 +1190,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                       meta.swatchStyle
                     } ${
                       active
-                        ? 'scale-105 ring-2 ring-[#D4AF37] ring-offset-2 ring-offset-[#FBF8F1] dark:ring-offset-[#0B1815]'
+                        ? 'scale-105 ring-2 ring-[#D4AF37] ring-offset-2 ring-offset-[#FBF8F1] dark:ring-offset-[#0A1815]'
                         : 'opacity-80 hover:opacity-100'
                     }`}
                   >
@@ -1249,7 +1249,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                 data-testid="mushaf-reciter-select"
                 value={reciter}
                 onChange={(e) => onChangeReciter(e.target.value as ReciterId)}
-                className="min-h-[38px] w-full min-w-0 rounded-xl border border-[#E4DAC2] bg-white px-2.5 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#11231F] dark:text-[#F4EFE4]"
+                className="min-h-[38px] w-full min-w-0 rounded-xl border border-[#E4DAC2] bg-white px-2.5 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
               >
                 {RECITER_OPTIONS.map((opt) => (
                   <option key={opt.id} value={opt.id}>
@@ -1280,8 +1280,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                       style={{ fontFamily: fontOpt.cssStack }}
                       className={`min-h-[36px] rounded-xl border px-3 text-xs font-bold whitespace-nowrap transition-colors ${
                         active
-                          ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
-                          : 'border-[#E4DAC2] bg-white text-[#4E615A] hover:border-[#D4AF37]/55 dark:border-white/10 dark:bg-[#11231F] dark:text-[#C5D3CE]'
+                          ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
+                          : 'border-[#E4DAC2] bg-white text-[#4E615A] hover:border-[#D4AF37]/55 dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#B4C5BF]'
                       }`}
                     >
                       {fontOpt.shortLabelAr}
@@ -1302,7 +1302,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                 onClick={() => setAutoScrollActive((prev) => !prev)}
                 className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
                   autoScrollActive
-                    ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                    ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                     : 'btn-secondary'
                 }`}
               >
@@ -1338,8 +1338,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                   onClick={() => setAutoScrollSpeed(sp.id)}
                   className={`min-h-[34px] rounded-lg px-2.5 text-xs font-bold transition-colors ${
                     autoScrollSpeed === sp.id
-                      ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                      : 'bg-white text-[#586A63] hover:text-[#15241F] dark:bg-[#11231F] dark:text-[#98ACA5]'
+                      ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                      : 'bg-white text-[#586A63] hover:text-[#15241F] dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                   }`}
                 >
                   {sp.label}
@@ -1352,7 +1352,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
 
         {/* In-Surah Word Search Panel */}
         {searchBarOpen && surahPassage && (
-          <div className="animate-panel-enter mt-3 rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3 dark:border-white/10 dark:bg-[#0B1815]">
+          <div className="animate-panel-enter mt-3 rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3 dark:border-white/10 dark:bg-[#0A1815]">
             <div className="relative">
               <Search
                 className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#586A63] dark:text-[#98ACA5]"
@@ -1406,7 +1406,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
 
         {/* Loading / Error states */}
         {loading && !surahPassage && (
-          <div className="mt-6 flex items-center justify-center gap-2 rounded-2xl bg-[#FBF8F1] p-10 text-sm text-[#586A63] dark:bg-[#0B1815] dark:text-[#98ACA5]">
+          <div className="mt-6 flex items-center justify-center gap-2 rounded-2xl bg-[#FBF8F1] p-10 text-sm text-[#586A63] dark:bg-[#0A1815] dark:text-[#98ACA5]">
             <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
             <span>جاري تحميل سورة {surahMeta.name} وحفظها على جهازك...</span>
           </div>
@@ -1421,7 +1421,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
         {surahPassage && (
           <>
             {/* Audio Playback, Speed, Sleep Timer, A-B Repeat & Memorization Controls */}
-            <div className="mt-3.5 space-y-2.5 rounded-2xl bg-[#FBF8F1] p-3 dark:bg-[#0B1815]">
+            <div className="mt-3.5 space-y-2.5 rounded-2xl bg-[#FBF8F1] p-3 dark:bg-[#0A1815]">
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -1545,8 +1545,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                           onClick={() => onSetPlaybackRate(rate)}
                           className={`min-h-[32px] rounded-lg px-2 text-xs font-bold tabular-nums transition-colors ${
                             active
-                              ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                              : 'bg-white text-[#586A63] hover:text-[#15241F] dark:bg-[#11231F] dark:text-[#98ACA5]'
+                              ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                              : 'bg-white text-[#586A63] hover:text-[#15241F] dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                           }`}
                         >
                           {rate}×
@@ -1572,7 +1572,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                           onSetSleepTimer(Number(raw) as SleepTimerMode);
                         }
                       }}
-                      className="min-h-[34px] rounded-xl border border-[#E4DAC2] bg-white px-2.5 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#11231F] dark:text-[#F4EFE4]"
+                      className="min-h-[34px] rounded-xl border border-[#E4DAC2] bg-white px-2.5 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                     >
                       {SLEEP_TIMER_OPTIONS.map((opt) => (
                         <option key={String(opt.value)} value={String(opt.value)}>
@@ -1607,7 +1607,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                     تكرار مقطع محدد للحفظ المتقن (من آية إلى آية)
                   </span>
                   {activeRange && (
-                    <span className="rounded-lg bg-[#124E39] px-2.5 py-1 text-[11px] font-bold text-white tabular-nums dark:bg-[#E5C66F] dark:text-[#081311]">
+                    <span className="rounded-lg bg-[#124E39] px-2.5 py-1 text-[11px] font-bold text-white tabular-nums dark:bg-[#E5C66F] dark:text-[#081512]">
                       الدورة {formatArabicNumber(activeRange.currentLoop)}
                       {activeRange.totalLoops > 0
                         ? ` من ${formatArabicNumber(activeRange.totalLoops)}`
@@ -1637,7 +1637,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                         setRangeStartAyah(v);
                         if (v > rangeEndAyah) setRangeEndAyah(v);
                       }}
-                      className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E4DAC2] bg-white px-3 text-sm font-bold tabular-nums text-[#15241F] dark:border-white/15 dark:bg-[#11231F] dark:text-[#F4EFE4]"
+                      className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E4DAC2] bg-white px-3 text-sm font-bold tabular-nums text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                     />
                   </label>
 
@@ -1660,7 +1660,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                         );
                         setRangeEndAyah(v);
                       }}
-                      className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E4DAC2] bg-white px-3 text-sm font-bold tabular-nums text-[#15241F] dark:border-white/15 dark:bg-[#11231F] dark:text-[#F4EFE4]"
+                      className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E4DAC2] bg-white px-3 text-sm font-bold tabular-nums text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                     />
                   </label>
 
@@ -1671,7 +1671,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                     <select
                       value={rangeLoops}
                       onChange={(e) => setRangeLoops(Number(e.target.value))}
-                      className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E4DAC2] bg-white px-2.5 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#11231F] dark:text-[#F4EFE4]"
+                      className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E4DAC2] bg-white px-2.5 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                     >
                       {LOOP_COUNT_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -1725,8 +1725,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                     }}
                     className={`min-h-[34px] rounded-lg px-2.5 text-xs font-bold ${
                       memMode === 'partial'
-                        ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                        : 'bg-white/80 text-[#586A63] dark:bg-[#11231F] dark:text-[#98ACA5]'
+                        ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                        : 'bg-white/80 text-[#586A63] dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                     }`}
                   >
                     إخفاء جزئي
@@ -1740,8 +1740,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                     }}
                     className={`min-h-[34px] rounded-lg px-2.5 text-xs font-bold ${
                       memMode === 'full'
-                        ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                        : 'bg-white/80 text-[#586A63] dark:bg-[#11231F] dark:text-[#98ACA5]'
+                        ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                        : 'bg-white/80 text-[#586A63] dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                     }`}
                   >
                     إخفاء كامل للتسميع
@@ -1749,7 +1749,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="text-[#586A63] dark:text-[#C5D1CC]">
+                  <span className="text-[#586A63] dark:text-[#B4C5BF]">
                     هدف التكرار:
                   </span>
                   {[3, 5, 10].map((target) => (
@@ -1759,8 +1759,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                       onClick={() => setRepeatTarget(target)}
                       className={`min-h-[32px] rounded-lg px-2 font-bold tabular-nums ${
                         repeatTarget === target
-                          ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                          : 'bg-white/70 text-[#586A63] dark:bg-[#11231F] dark:text-[#98ACA5]'
+                          ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                          : 'bg-white/70 text-[#586A63] dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                       }`}
                     >
                       {formatArabicNumber(target)}×
@@ -1956,7 +1956,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                                   : verse.numberInSurah
                               );
                             }}
-                            className="mr-1 inline-flex items-center rounded-lg border border-[#D4AF37]/60 bg-[#D4AF37]/18 px-1.5 py-0.5 align-middle font-sans text-[11px] font-bold text-[#8C6A10] dark:text-[#F4D983]"
+                            className="mr-1 inline-flex items-center rounded-lg border border-[#D4AF37]/60 bg-[#D4AF37]/18 px-1.5 py-0.5 align-middle font-sans text-[11px] font-bold text-[#8C6A10] dark:text-[#E9CE78]"
                           >
                             ۩ سجدة تلاوة
                           </button>
@@ -1978,7 +1978,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                 {openSajdahAyah !== null && (
                   <div
                     data-testid="sajdah-inline-dua-panel"
-                    className="animate-panel-enter mt-5 rounded-2xl border border-[#D4AF37]/50 bg-[#FBF7EC] p-4 text-right dark:bg-[#0B1916]"
+                    className="animate-panel-enter mt-5 rounded-2xl border border-[#D4AF37]/50 bg-[#FBF7EC] p-4 text-right dark:bg-[#0A1815]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
@@ -1997,7 +1997,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                     <p className="font-quran mt-2 text-base leading-[2] text-[#15241F] dark:text-[#F4EFE4]">
                       «{SAJDAH_DUA_AND_RULING.dua}»
                     </p>
-                    <p className="mt-2 text-xs leading-[1.8] text-[#4E6059] dark:text-[#C5D1CC]">
+                    <p className="mt-2 text-xs leading-[1.8] text-[#4E6059] dark:text-[#B4C5BF]">
                       {SAJDAH_DUA_AND_RULING.ruling}
                     </p>
                   </div>
@@ -2139,7 +2139,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                             className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-2.5 text-[11px] font-bold transition-all ${
                               isPicked
                                 ? `${meta.tintClass} ${meta.badgeClass}`
-                                : 'border-[#E4DAC2] bg-[#FAF7F0] text-[#586A63] dark:border-white/10 dark:bg-[#11231F] dark:text-[#98ACA5]'
+                                : 'border-[#E4DAC2] bg-[#FAF7F0] text-[#586A63] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                             }`}
                           >
                             <span
@@ -2156,7 +2156,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                       `${surahMeta.number}:${selectedVerse.numberInSurah}`
                     ]?.note &&
                       editingNoteAyah !== selectedVerse.numberInSurah && (
-                        <div className="mt-3 rounded-xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-3 text-xs leading-[1.85] text-[#15241F] dark:bg-[#10221E] dark:text-[#EFEAE0]">
+                        <div className="mt-3 rounded-xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-3 text-xs leading-[1.85] text-[#15241F] dark:bg-[#0D1C19] dark:text-[#F4EFE4]">
                           <p className="font-bold text-[#124E39] dark:text-[#E5C66F]">
                             خاطرتي على هذه الآية:
                           </p>
@@ -2179,7 +2179,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                           value={noteDraft}
                           onChange={(e) => setNoteDraft(e.target.value)}
                           placeholder="اكتب خاطرة تدبّر أو معنى استوقفك في هذه الآية..."
-                          className="w-full rounded-xl border border-[#E4DAC2] bg-[#FAF7F0] p-3 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0A1613] dark:text-[#F4EFE4]"
+                          className="w-full rounded-xl border border-[#E4DAC2] bg-[#FAF7F0] p-3 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                         />
                         <div className="flex flex-wrap items-center gap-2">
                           <button
@@ -2231,7 +2231,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                     {openTafsirAyah === selectedVerse.numberInSurah && (
                       <div
                         data-testid={`tafsir-panel-${selectedVerse.numberInSurah}`}
-                        className="mt-3 rounded-xl border border-[#D4AF37]/30 bg-[#FBF8F1] p-3.5 dark:bg-[#0A1613]"
+                        className="mt-3 rounded-xl border border-[#D4AF37]/30 bg-[#FBF8F1] p-3.5 dark:bg-[#0A1815]"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <p className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
@@ -2252,8 +2252,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                               }
                               className={`min-h-[30px] rounded-lg px-2.5 text-[11px] font-bold ${
                                 tafsirEdition === 'muyassar'
-                                  ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                                  : 'bg-white text-[#586A63] dark:bg-[#11231F] dark:text-[#98ACA5]'
+                                  ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                                  : 'bg-white text-[#586A63] dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                               }`}
                             >
                               الميسّر
@@ -2269,8 +2269,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                               }
                               className={`min-h-[30px] rounded-lg px-2.5 text-[11px] font-bold ${
                                 tafsirEdition === 'jalalayn'
-                                  ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                                  : 'bg-white text-[#586A63] dark:bg-[#11231F] dark:text-[#98ACA5]'
+                                  ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                                  : 'bg-white text-[#586A63] dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                               }`}
                             >
                               الجلالين
@@ -2397,7 +2397,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                                     : verse.numberInSurah
                                 );
                               }}
-                              className="mt-1.5 inline-flex items-center rounded-lg border border-[#D4AF37]/60 bg-[#D4AF37]/16 px-2 py-0.5 text-[11px] font-bold text-[#8C6A10] dark:text-[#F4D983]"
+                              className="mt-1.5 inline-flex items-center rounded-lg border border-[#D4AF37]/60 bg-[#D4AF37]/16 px-2 py-0.5 text-[11px] font-bold text-[#8C6A10] dark:text-[#E9CE78]"
                             >
                               ۩ سجدة تلاوة — اضغط للدعاء والحكم
                             </span>
@@ -2430,7 +2430,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                             aria-label={`التفسير الميسّر للآية ${verse.numberInSurah}`}
                             className={`flex min-h-[38px] min-w-[42px] flex-1 items-center justify-center rounded-xl border transition-colors ${
                               isTafsirOpen
-                                ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                                ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                                 : 'btn-secondary'
                             }`}
                           >
@@ -2503,7 +2503,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
 
                       {/* Inline Tadabbur Note + Color Bookmark Editor */}
                       {editingNoteAyah === verse.numberInSurah && (
-                        <div className="animate-panel-enter space-y-2.5 rounded-2xl border border-[#D4AF37]/35 bg-white p-3.5 dark:bg-[#0D1A17]">
+                        <div className="animate-panel-enter space-y-2.5 rounded-2xl border border-[#D4AF37]/35 bg-white p-3.5 dark:bg-[#0D1C19]">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="text-[11px] font-bold text-[#586A63] dark:text-[#98ACA5]">
                               لون العلامة:
@@ -2521,7 +2521,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                                   className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2 text-[11px] font-bold ${
                                     active
                                       ? `${meta.tintClass} ${meta.badgeClass}`
-                                      : 'border-[#E4DAC2] bg-[#FAF7F0] text-[#586A63] dark:border-white/10 dark:bg-[#11231F] dark:text-[#98ACA5]'
+                                      : 'border-[#E4DAC2] bg-[#FAF7F0] text-[#586A63] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                                   }`}
                                 >
                                   <span
@@ -2538,7 +2538,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                             value={noteDraft}
                             onChange={(e) => setNoteDraft(e.target.value)}
                             placeholder="اكتب خاطرة تدبّر على هذه الآية..."
-                            className="w-full rounded-xl border border-[#E4DAC2] bg-[#FAF7F0] p-2.5 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0A1613] dark:text-[#F4EFE4]"
+                            className="w-full rounded-xl border border-[#E4DAC2] bg-[#FAF7F0] p-2.5 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                           />
                           <div className="flex items-center gap-2">
                             <button
@@ -2563,7 +2563,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                       {openSajdahAyah === verse.numberInSurah && (
                         <div
                           data-testid="sajdah-inline-dua-panel"
-                          className="animate-panel-enter rounded-2xl border border-[#D4AF37]/50 bg-[#FBF7EC] p-4 text-right dark:bg-[#0B1916]"
+                          className="animate-panel-enter rounded-2xl border border-[#D4AF37]/50 bg-[#FBF7EC] p-4 text-right dark:bg-[#0A1815]"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
@@ -2580,7 +2580,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                           <p className="font-quran mt-2 text-base leading-[2] text-[#15241F] dark:text-[#F4EFE4]">
                             «{SAJDAH_DUA_AND_RULING.dua}»
                           </p>
-                          <p className="mt-1.5 text-xs leading-[1.8] text-[#4E6059] dark:text-[#C5D1CC]">
+                          <p className="mt-1.5 text-xs leading-[1.8] text-[#4E6059] dark:text-[#B4C5BF]">
                             {SAJDAH_DUA_AND_RULING.ruling}
                           </p>
                         </div>
@@ -2590,7 +2590,7 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                       {isTafsirOpen && (
                         <div
                           data-testid={`tafsir-panel-${verse.numberInSurah}`}
-                          className="animate-panel-enter rounded-2xl border border-[#D4AF37]/30 bg-white px-4 py-3.5 text-right dark:bg-[#0D1A17]"
+                          className="animate-panel-enter rounded-2xl border border-[#D4AF37]/30 bg-white px-4 py-3.5 text-right dark:bg-[#0D1C19]"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-2">
@@ -2612,8 +2612,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                                   }
                                   className={`min-h-[28px] rounded-lg px-2 text-[11px] font-bold ${
                                     tafsirEdition === 'muyassar'
-                                      ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                                      : 'bg-[#FBF8F1] text-[#586A63] dark:bg-[#11231F] dark:text-[#98ACA5]'
+                                      ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                                      : 'bg-[#FBF8F1] text-[#586A63] dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                                   }`}
                                 >
                                   الميسّر
@@ -2629,8 +2629,8 @@ export const MushafSurahReader: React.FC<MushafSurahReaderProps> = ({
                                   }
                                   className={`min-h-[28px] rounded-lg px-2 text-[11px] font-bold ${
                                     tafsirEdition === 'jalalayn'
-                                      ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081311]'
-                                      : 'bg-[#FBF8F1] text-[#586A63] dark:bg-[#11231F] dark:text-[#98ACA5]'
+                                      ? 'bg-[#124E39] text-white dark:bg-[#E5C66F] dark:text-[#081512]'
+                                      : 'bg-[#FBF8F1] text-[#586A63] dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                                   }`}
                                 >
                                   الجلالين

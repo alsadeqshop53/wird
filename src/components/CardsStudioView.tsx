@@ -365,7 +365,7 @@ export const CardsStudioView: React.FC<CardsStudioViewProps> = ({
                   className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-2.5 text-[11px] font-bold transition-colors whitespace-nowrap ${
                     active
                       ? 'border-[#D4AF37] bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                      : 'border-[#E5DEC9] bg-white text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]'
+                      : 'border-[#E5DEC9] bg-white text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]'
                   }`}
                 >
                   <span
@@ -388,7 +388,7 @@ export const CardsStudioView: React.FC<CardsStudioViewProps> = ({
               className={`min-h-[34px] rounded-xl border px-3 text-[11px] font-bold whitespace-nowrap ${
                 aspect === 'square'
                   ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                  : 'border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#98ACA5]'
+                  : 'border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
               }`}
             >
               مربع ١:١
@@ -401,7 +401,7 @@ export const CardsStudioView: React.FC<CardsStudioViewProps> = ({
               className={`min-h-[34px] rounded-xl border px-3 text-[11px] font-bold whitespace-nowrap ${
                 aspect === 'story'
                   ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                  : 'border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#98ACA5]'
+                  : 'border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
               }`}
             >
               حالة ٩:١٦
@@ -517,7 +517,7 @@ export const CardsStudioView: React.FC<CardsStudioViewProps> = ({
                         </button>
                       </div>
 
-                      <div className="mt-3 rounded-2xl border border-[#D4AF37]/25 bg-[#FAF8F5] px-4 py-4 text-center dark:bg-[#081311]">
+                      <div className="mt-3 rounded-2xl border border-[#D4AF37]/25 bg-[#FAF8F5] px-4 py-4 text-center dark:bg-[#081512]">
                         <p className="font-quran text-lg leading-[1.95] text-[#15241F] dark:text-[#F4EFE4]">
                           {resolvedCat === 'ayah'
                             ? `﴿${card.text}﴾`
@@ -530,7 +530,7 @@ export const CardsStudioView: React.FC<CardsStudioViewProps> = ({
                         </p>
                       </div>
 
-                      <p className="mt-2.5 text-xs leading-relaxed text-[#586A63] dark:text-[#C5D1CC]">
+                      <p className="mt-2.5 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                         {card.reflection}
                       </p>
                     </div>

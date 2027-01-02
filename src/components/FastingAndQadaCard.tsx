@@ -305,11 +305,11 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                 متابع الصيام وقضاء رمضان
               </h2>
             </div>
-            <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
               سجّل صيام التطوع (الاثنين والخميس والأيام البيض) وتابع قضاء رمضان والست من شوال
             </p>
           </div>
-          <div className="text-left text-xs text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+          <div className="text-left text-xs text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
             <p className="font-bold text-[#14533D] dark:text-[#E9CE78]">
               {formatArabicNumber(fastingSummary.totalFastedDays)} يوم صيام
             </p>
@@ -327,7 +327,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
               type="button"
               data-testid="toggle-custom-fast-date"
               onClick={() => setShowCustomDateLog((v) => !v)}
-              className="inline-flex min-h-[34px] items-center gap-1 rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-[11px] font-bold text-[#14533D] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#E9CE78]"
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-[11px] font-bold text-[#14533D] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#E9CE78]"
             >
               <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>تسجيل يوم سابق</span>
@@ -343,7 +343,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                 className={`min-h-[36px] rounded-xl border px-3 text-xs font-semibold transition-colors ${
                   selectedFastKind === kind
                     ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                    : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                 }`}
               >
                 {FASTING_KIND_META[kind].shortLabel}
@@ -354,7 +354,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
           {showCustomDateLog && (
             <form
               onSubmit={handleLogCustomDateFast}
-              className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-[#D4AF37]/30 bg-white p-2.5 dark:bg-[#111F1C]"
+              className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-[#D4AF37]/30 bg-white p-2.5 dark:bg-[#0D1C19]"
             >
               <input
                 type="date"
@@ -395,7 +395,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
 
         {/* Fasting Kind Breakdown Strip (clean unboxed text) */}
         {fastingSummary.totalFastedDays > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
             {FASTING_KINDS.filter((k) => fastingBreakdown[k] > 0).map((k, idx) => (
               <React.Fragment key={k}>
                 {idx > 0 && <span aria-hidden="true">·</span>}
@@ -437,7 +437,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
 
             <div className="mt-3 space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#5B6B65] dark:text-[#9EB0AA]">
+                <span className="text-[#5B6B65] dark:text-[#98ACA5]">
                   أيام القضاء الكلية
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -445,7 +445,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                     type="button"
                     aria-label="إنقاص إجمالي أيام قضاء رمضان"
                     onClick={() => handleUpdateRamadanQada('ramadanQadaTotal', -1)}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
@@ -457,7 +457,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                     data-testid="ramadan-qada-total-plus"
                     aria-label="زيادة إجمالي أيام قضاء رمضان"
                     onClick={() => handleUpdateRamadanQada('ramadanQadaTotal', 1)}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -465,7 +465,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-[#5B6B65] dark:text-[#9EB0AA]">
+                <span className="text-[#5B6B65] dark:text-[#98ACA5]">
                   تم قضاؤها بحمد الله
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -475,7 +475,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                     onClick={() =>
                       handleUpdateRamadanQada('ramadanQadaCompleted', -1)
                     }
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
@@ -489,7 +489,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                     onClick={() =>
                       handleUpdateRamadanQada('ramadanQadaCompleted', 1)
                     }
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -521,7 +521,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                     className={`flex min-h-[40px] items-center justify-center rounded-xl border text-xs font-bold tabular-nums transition-colors ${
                       done
                         ? 'border-[#2E9E6B]/50 bg-[#2E9E6B]/20 text-[#14533D] dark:text-[#4AD295]'
-                        : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                        : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                     }`}
                   >
                     {done ? (
@@ -553,7 +553,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
             )}
           </button>
           {showFidyahNote && (
-            <p className="mt-2 rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF8F5] p-3 text-xs leading-relaxed text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412]/70 dark:text-[#C5D1CC]">
+            <p className="mt-2 rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF8F5] p-3 text-xs leading-relaxed text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412]/70 dark:text-[#B4C5BF]">
               يُستحب تعجيل قضاء رمضان قبل دخول رمضان التالي (ويصح متفرقًا أو متتابعًا). أما الكبير العاجز والمريض مرضًا لا يُرجى برؤه فيُطعم عن كل يوم مسكينًا (نصف صاع ≈ ١٫٥ كجم من قوت البلد أو وجبة مشبعة).
             </p>
           )}
@@ -562,7 +562,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
         {/* Recent Fasted Days */}
         {recentFastedDates.length > 0 && (
           <div className="mt-4 border-t border-[#E5DEC9]/70 pt-3.5 dark:border-white/10">
-            <p className="text-xs font-bold text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-xs font-bold text-[#5B6B65] dark:text-[#98ACA5]">
               أحدث أيام الصيام المسجّلة
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -578,7 +578,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                     type="button"
                     onClick={() => handleRemoveFastedDate(dateKey)}
                     aria-label={`إزالة صيام ${dateKey}`}
-                    className="text-[#5B6B65] hover:text-red-500 dark:text-[#9EB0AA]"
+                    className="text-[#5B6B65] hover:text-red-500 dark:text-[#98ACA5]"
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>
@@ -606,7 +606,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                 متابع قضاء الصلوات الفائتة (الفوائت)
               </h2>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
               خطة رحيمة ومنظّمة لإبراء ذمتك بهدوء — صلِّ فرضًا فائتًا مع كل فرض حاضر حتى تنتهي بإذن الله
             </p>
           </div>
@@ -634,7 +634,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
               <div>
                 <label
                   htmlFor="qada-est-years"
-                  className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                  className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                 >
                   سنوات
                 </label>
@@ -645,13 +645,13 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                   max={80}
                   value={estYears}
                   onChange={(e) => setEstYears(e.target.value)}
-                  className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-center text-sm font-bold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                  className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-center text-sm font-bold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                 />
               </div>
               <div>
                 <label
                   htmlFor="qada-est-months"
-                  className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                  className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                 >
                   أشهر
                 </label>
@@ -662,13 +662,13 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                   max={11}
                   value={estMonths}
                   onChange={(e) => setEstMonths(e.target.value)}
-                  className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-center text-sm font-bold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                  className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-center text-sm font-bold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                 />
               </div>
               <div>
                 <label
                   htmlFor="qada-estimate-days"
-                  className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                  className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                 >
                   أيام إضافية
                 </label>
@@ -680,7 +680,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                   max={365}
                   value={estimateDays}
                   onChange={(e) => setEstimateDays(e.target.value)}
-                  className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-center text-sm font-bold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                  className="mt-1 min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-center text-sm font-bold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                 />
               </div>
             </div>
@@ -705,7 +705,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
         {/* Summary Strip & Progress Bar */}
         <div className="mt-4 rounded-2xl border border-[#D4AF37]/25 bg-[#FAF8F5] px-4 py-3 text-xs tabular-nums dark:bg-[#0A1412]/80">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[#5B6B65] dark:text-[#9EB0AA]">
+            <span className="text-[#5B6B65] dark:text-[#98ACA5]">
               المتبقي:{' '}
               <strong
                 data-testid="qada-total-remaining"
@@ -714,7 +714,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                 {formatArabicNumber(qadaSummary.totalRemaining)} فرض
               </strong>
             </span>
-            <span className="text-[#5B6B65] dark:text-[#9EB0AA]">
+            <span className="text-[#5B6B65] dark:text-[#98ACA5]">
               تم قضاؤه:{' '}
               <strong
                 data-testid="qada-total-completed"
@@ -741,7 +741,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
 
         {/* Pace & 1-Tap Full Day Qada */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+          <div className="flex items-center gap-1.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
             <span>الوتيرة:</span>
             {[1, 2, 3].map((pace) => (
               <button
@@ -753,7 +753,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                 className={`min-h-[34px] rounded-lg px-2.5 text-xs font-bold tabular-nums ${
                   qadaPrayers.dailyPacePerFard === pace
                     ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                 }`}
               >
                 {formatArabicNumber(pace)}× مع كل فرض
@@ -782,7 +782,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                 key={key}
                 className="flex flex-col items-center justify-between rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]"
               >
-                <span className="text-xs font-bold text-[#5B6B65] dark:text-[#9EB0AA]">
+                <span className="text-xs font-bold text-[#5B6B65] dark:text-[#98ACA5]">
                   {label}
                 </span>
                 <span
@@ -808,7 +808,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                       disabled={rem === 0}
                       onClick={() => handleAdjustPrayerRemaining(key, -1)}
                       aria-label={`إنقاص فوائت ${label}`}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#5B6B65] disabled:opacity-40 dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#5B6B65] disabled:opacity-40 dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
                     >
                       <Minus className="h-3 w-3" />
                     </button>
@@ -816,7 +816,7 @@ export const FastingAndQadaCard: React.FC<FastingAndQadaCardProps> = ({
                       type="button"
                       onClick={() => handleAdjustPrayerRemaining(key, 1)}
                       aria-label={`زيادة فوائت ${label}`}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
                     >
                       <Plus className="h-3 w-3" />
                     </button>

@@ -42,7 +42,7 @@ export const KaffarahGuideAndCalcCard: React.FC = () => {
       </div>
 
       {/* Interactive Calculator */}
-      <div className="rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 space-y-4 dark:border-[#E2C675]/20 dark:bg-[#0B1815]">
+      <div className="rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 space-y-4 dark:border-[#E5C66F]/20 dark:bg-[#0A1815]">
         <div className="flex items-center gap-2 text-xs font-bold text-[#124E39] dark:text-[#E9CE78]">
           <Calculator className="h-4 w-4" aria-hidden="true" />
           <span>حاسبة تقدير الكفارة والفدية</span>
@@ -63,7 +63,7 @@ export const KaffarahGuideAndCalcCard: React.FC = () => {
               onClick={() => setKind(opt.key)}
               className={`min-h-[42px] rounded-xl border px-3 text-xs font-bold transition-colors ${
                 kind === opt.key
-                  ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                  ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                   : 'btn-secondary'
               }`}
             >
@@ -88,7 +88,7 @@ export const KaffarahGuideAndCalcCard: React.FC = () => {
               onChange={(e) =>
                 setCount(Math.max(1, Math.min(365, Number(e.target.value) || 1)))
               }
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-white px-3 text-sm font-bold tabular-nums text-[#15241F] dark:border-white/15 dark:bg-[#10211D] dark:text-[#F4EFE4]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-white px-3 text-sm font-bold tabular-nums text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
             />
           </label>
 
@@ -105,7 +105,7 @@ export const KaffarahGuideAndCalcCard: React.FC = () => {
               onChange={(e) =>
                 setMealCost(Math.max(0, Number(e.target.value) || 0))
               }
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-white px-3 text-sm font-bold tabular-nums text-[#15241F] dark:border-white/15 dark:bg-[#10211D] dark:text-[#F4EFE4]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-white px-3 text-sm font-bold tabular-nums text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
             />
           </label>
         </div>
@@ -115,7 +115,7 @@ export const KaffarahGuideAndCalcCard: React.FC = () => {
           data-testid="kaffarah-result-summary"
           className="grid grid-cols-1 gap-2.5 sm:grid-cols-3"
         >
-          <div className="rounded-xl bg-white p-3 dark:bg-[#10211D]">
+          <div className="rounded-xl bg-white p-3 dark:bg-[#0D1C19]">
             <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
               عدد المساكين للإطعام
             </p>
@@ -124,7 +124,7 @@ export const KaffarahGuideAndCalcCard: React.FC = () => {
             </p>
           </div>
 
-          <div className="rounded-xl bg-white p-3 dark:bg-[#10211D]">
+          <div className="rounded-xl bg-white p-3 dark:bg-[#0D1C19]">
             <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
               مقدار الطعام الأساسي (≈ ١٫٥ كجم/فرد)
             </p>
@@ -133,11 +133,11 @@ export const KaffarahGuideAndCalcCard: React.FC = () => {
             </p>
           </div>
 
-          <div className="rounded-xl bg-white p-3 dark:bg-[#10211D]">
+          <div className="rounded-xl bg-white p-3 dark:bg-[#0D1C19]">
             <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
               التكلفة التقديرية للإطعام
             </p>
-            <p className="mt-0.5 text-lg font-bold text-[#2E9E6B] tabular-nums dark:text-[#6EE7A8]">
+            <p className="mt-0.5 text-lg font-bold text-[#2E9E6B] tabular-nums dark:text-[#4AD295]">
               {formatArabicNumber(estimate.totalCost)}
             </p>
           </div>
@@ -163,12 +163,12 @@ export const KaffarahGuideAndCalcCard: React.FC = () => {
         {KAFFARAH_GUIDES.map((g) => (
           <article
             key={g.id}
-            className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 space-y-2 dark:border-white/10 dark:bg-[#0B1815]"
+            className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 space-y-2 dark:border-white/10 dark:bg-[#0A1815]"
           >
             <h4 className="text-sm font-bold text-[#124E39] dark:text-[#E9CE78]">
               {g.title}
             </h4>
-            <p className="text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+            <p className="text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
               {g.trigger}
             </p>
             <ul className="space-y-1 text-xs leading-relaxed text-[#15241F] dark:text-[#E6E2D6]">

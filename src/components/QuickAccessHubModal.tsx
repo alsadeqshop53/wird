@@ -517,7 +517,7 @@ const TodayRingView = memo(function TodayRingView({
   const valueClass =
     variant === 'onHero'
       ? 'text-[#F4DC90]'
-      : 'text-[#124E39] dark:text-[#F4DC90]';
+      : 'text-[#124E39] dark:text-[#E9CE78]';
 
   return (
     <div
@@ -701,7 +701,7 @@ const DiwanLedgerCard = memo(function DiwanLedgerCard({
       variants={GROUP_VARIANTS}
       initial={reducedMotion ? false : 'hidden'}
       animate="show"
-      className="relative flex flex-col justify-between gap-3 overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#F8F3E3] via-[#FBF8F0] to-[#F1E9D4] p-4 dark:from-[#101F19] dark:via-[#0C1814] dark:to-[#14241D] sm:col-span-2 xl:col-span-1"
+      className="relative flex flex-col justify-between gap-3 overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#F8F3E3] via-[#FBF8F0] to-[#F1E9D4] p-4 dark:from-[#0D1C19] dark:via-[#0A1815] dark:to-[#0D1C19] sm:col-span-2 xl:col-span-1"
     >
       <DiwanSeal className="pointer-events-none absolute -bottom-7 -left-7 h-28 w-28 text-[#D4AF37]/[0.14] dark:text-[#E5C66F]/[0.1]" />
       <div className="relative z-10">
@@ -709,13 +709,13 @@ const DiwanLedgerCard = memo(function DiwanLedgerCard({
           محضر الديوان
         </p>
         <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span className="text-xl font-extrabold tabular-nums text-[#124E39] dark:text-[#F4DC90]">
+          <span className="text-xl font-extrabold tabular-nums text-[#124E39] dark:text-[#E9CE78]">
             {toArabicDigits(destinationsCount)}
           </span>
           <span className="text-xs font-semibold text-[#586A63] dark:text-[#98ACA5]">
             مقصدًا مباشرًا في
           </span>
-          <span className="text-xl font-extrabold tabular-nums text-[#124E39] dark:text-[#F4DC90]">
+          <span className="text-xl font-extrabold tabular-nums text-[#124E39] dark:text-[#E9CE78]">
             {toArabicDigits(groupsCount)}
           </span>
           <span className="text-xs font-semibold text-[#586A63] dark:text-[#98ACA5]">
@@ -815,7 +815,7 @@ const HeroArea = memo(function HeroArea({
         variants={HERO_VARIANTS}
         initial={reducedMotion ? false : 'hidden'}
         animate="show"
-        className="relative flex items-center gap-4 overflow-hidden rounded-3xl border border-[#D4AF37]/35 bg-gradient-to-l from-[#F8F3E3] via-[#FDFBF4] to-[#F3EDDD] p-4 dark:border-[#D4AF37]/25 dark:from-[#101F19] dark:via-[#0D1915] dark:to-[#12211B] sm:p-5"
+        className="relative flex items-center gap-4 overflow-hidden rounded-3xl border border-[#D4AF37]/35 bg-gradient-to-l from-[#F8F3E3] via-[#FDFBF4] to-[#F3EDDD] p-4 dark:border-[#D4AF37]/25 dark:from-[#0D1C19] dark:via-[#0A1815] dark:to-[#0D1C19] sm:p-5"
       >
         <DiwanSeal className="pointer-events-none absolute -top-8 -left-8 h-28 w-28 text-[#D4AF37]/[0.12] dark:text-[#E5C66F]/[0.08]" />
         <div className="relative z-10 flex min-w-0 flex-1 items-center gap-4">
@@ -948,7 +948,7 @@ export const QuickAccessHubModal: React.FC<QuickAccessHubModalProps> = ({
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-gradient-to-b from-[#F7F2E5] via-[#F2ECDC] to-[#EAE1CB] px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] dark:from-[#0B1512] dark:via-[#0F1C17] dark:to-[#15241F] sm:p-5 md:p-6"
+      className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-gradient-to-b from-[#F7F2E5] via-[#F2ECDC] to-[#EAE1CB] px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] dark:from-[#081512] dark:via-[#0A1815] dark:to-[#15241F] sm:p-5 md:p-6"
     >
       {/* هالتان ساكنتان: وهج ذهبي أعلى اللوحة وزمرد أسفلها */}
       <div
@@ -965,10 +965,10 @@ export const QuickAccessHubModal: React.FC<QuickAccessHubModalProps> = ({
         variants={PANEL_VARIANTS}
         initial={reducedMotion ? false : 'hidden'}
         animate="show"
-        className="relative z-10 my-auto flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-y-auto overscroll-contain rounded-[28px] bg-[#FBF8F0]/95 shadow-[0_24px_80px_-24px_rgba(10,30,22,0.5)] ring-1 ring-[#D4AF37]/35 dark:bg-[#0C1814]/95"
+        className="relative z-10 my-auto flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-y-auto overscroll-contain rounded-[28px] bg-[#FBF8F0]/95 shadow-[0_24px_80px_-24px_rgba(10,30,22,0.5)] ring-1 ring-[#D4AF37]/35 dark:bg-[#0A1815]/95"
       >
         {/* ── رأس الديوان: مثبت أعلى اللوحة ── */}
-        <header className="sticky top-0 z-20 border-b border-[#D4AF37]/25 bg-[#FBF8F0]/85 backdrop-blur-sm dark:bg-[#0C1814]/85">
+        <header className="sticky top-0 z-20 border-b border-[#D4AF37]/25 bg-[#FBF8F0]/85 backdrop-blur-sm dark:bg-[#0A1815]/85">
           {/* زر الإغلاق أول عناصر التبويب في DOM — يُثبَّت بصريًا في الطرف */}
           <div className="flex flex-row-reverse items-start gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
             <button

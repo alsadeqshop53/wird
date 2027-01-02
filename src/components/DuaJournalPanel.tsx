@@ -146,7 +146,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
           data-testid="dua-journal-stats"
           className="sanctuary-card grid grid-cols-2 gap-3 rounded-3xl p-4 sm:grid-cols-4"
         >
-          <div className="rounded-2xl bg-[#FBF8F1] p-3 text-center dark:bg-[#0B1815]">
+          <div className="rounded-2xl bg-[#FBF8F1] p-3 text-center dark:bg-[#0A1815]">
             <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
               إجمالي الأدعية
             </p>
@@ -154,15 +154,15 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
               {formatArabicNumber(stats.total)}
             </p>
           </div>
-          <div className="rounded-2xl bg-[#FBF8F1] p-3 text-center dark:bg-[#0B1815]">
+          <div className="rounded-2xl bg-[#FBF8F1] p-3 text-center dark:bg-[#0A1815]">
             <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
               استُجيب بحمد الله
             </p>
-            <p className="mt-1 text-lg font-bold text-[#1E7A52] tabular-nums dark:text-[#6EE7A8]">
+            <p className="mt-1 text-lg font-bold text-[#1E7A52] tabular-nums dark:text-[#4AD295]">
               {formatArabicNumber(stats.answeredCount)} ({formatArabicNumber(stats.answeredRatePct)}٪)
             </p>
           </div>
-          <div className="rounded-2xl bg-[#FBF8F1] p-3 text-center dark:bg-[#0B1815]">
+          <div className="rounded-2xl bg-[#FBF8F1] p-3 text-center dark:bg-[#0A1815]">
             <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
               أدعية مُلحّة مثبّتة
             </p>
@@ -170,7 +170,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
               {formatArabicNumber(stats.pinnedCount)}
             </p>
           </div>
-          <div className="rounded-2xl bg-[#FBF8F1] p-3 text-center dark:bg-[#0B1815]">
+          <div className="rounded-2xl bg-[#FBF8F1] p-3 text-center dark:bg-[#0A1815]">
             <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
               أطول إلحاح
             </p>
@@ -192,7 +192,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
             دفتر الأدعية والخواطر اليومية
           </h2>
         </div>
-        <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
           دوّن حاجاتك بالتاريخ الهجري والميلادي، ثبّت أدعية الإلحاح، ووثّق قصص استجابة الله وفضله لتتذكر نعمته دائمًا.
         </p>
 
@@ -221,7 +221,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                 onChange={(e) =>
                   setDraftCategory(e.target.value as DuaJournalCategory)
                 }
-                className="min-h-[40px] rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-2.5 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                className="min-h-[40px] rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-2.5 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
               >
                 {DUA_JOURNAL_CATEGORIES.map((cat) => (
                   <option key={cat.key} value={cat.key}>
@@ -231,7 +231,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
               </select>
             </label>
 
-            <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs font-semibold text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]">
+            <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs font-semibold text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]">
               <input
                 type="checkbox"
                 checked={draftPinned}
@@ -273,7 +273,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                   className={`min-h-[38px] rounded-xl border px-3 text-xs font-bold whitespace-nowrap transition-colors ${
                     statusFilter === tab.key
                       ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                      : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                      : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                   }`}
                 >
                   {tab.label}
@@ -283,7 +283,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
 
             <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
               <Search
-                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#98ACA5]"
                 aria-hidden="true"
               />
               <input
@@ -292,7 +292,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="بحث في الدفتر وقصص الشكر..."
                 aria-label="بحث في دفتر الأدعية"
-                className="min-h-[38px] w-full rounded-xl border border-[#E5DEC9] bg-white pr-9 pl-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                className="min-h-[38px] w-full rounded-xl border border-[#E5DEC9] bg-white pr-9 pl-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
               />
             </div>
           </div>
@@ -304,7 +304,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
               className={`min-h-[34px] rounded-xl border px-2.5 text-[11px] font-bold whitespace-nowrap ${
                 categoryFilter === 'all'
                   ? 'border-[#124E39] bg-[#124E39]/10 text-[#124E39] dark:border-[#E5C66F] dark:text-[#E5C66F]'
-                  : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                  : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
               }`}
             >
               كل التصنيفات
@@ -317,7 +317,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                 className={`min-h-[34px] rounded-xl border px-2.5 text-[11px] font-bold whitespace-nowrap ${
                   categoryFilter === cat.key
                     ? 'border-[#124E39] bg-[#124E39]/10 text-[#124E39] dark:border-[#E5C66F] dark:text-[#E5C66F]'
-                    : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                    : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                 }`}
               >
                 {cat.label}
@@ -329,7 +329,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
 
       {/* Journal Entries */}
       {visibleEntries.length === 0 ? (
-        <div className="sanctuary-card rounded-3xl p-8 text-center text-sm text-[#5B6B65] dark:text-[#9EB0AA]">
+        <div className="sanctuary-card rounded-3xl p-8 text-center text-sm text-[#5B6B65] dark:text-[#98ACA5]">
           {entries.length === 0
             ? 'دفتر أدعيتك فارغ حاليًا — اكتب أول دعاء لك اليوم ليُحفظ بتاريخه.'
             : 'لا توجد نتائج مطابقة لهذا الفلتر في الدفتر.'}
@@ -351,14 +351,14 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                 data-testid={`journal-entry-${entry.id}`}
                 className={`rounded-3xl border p-5 transition-colors ${
                   entry.answered
-                    ? 'border-[#2E9E6B]/45 bg-[#2E9E6B]/6 dark:border-[#2E9E6B]/35 dark:bg-[#0F241D]'
+                    ? 'border-[#2E9E6B]/45 bg-[#2E9E6B]/6 dark:border-[#2E9E6B]/35 dark:bg-[#0D1C19]'
                     : entry.pinned
-                      ? 'border-[#D4AF37]/50 bg-[#FBF7EC] dark:border-[#D4AF37]/35 dark:bg-[#13221D]'
-                      : 'border-[#E5DEC9] bg-white dark:border-[#D4AF37]/15 dark:bg-[#111F1C]'
+                      ? 'border-[#D4AF37]/50 bg-[#FBF7EC] dark:border-[#D4AF37]/35 dark:bg-[#0D1C19]'
+                      : 'border-[#E5DEC9] bg-white dark:border-[#D4AF37]/15 dark:bg-[#0D1C19]'
                 }`}
               >
                 {/* Meta & Quick Icons */}
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {entry.pinned && (
                       <span className="font-bold text-[#8C6D1F] dark:text-[#E5C66F]">
@@ -381,7 +381,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                       className={`flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
                         entry.pinned
                           ? 'bg-[#D4AF37]/20 text-[#8C6D1F] dark:text-[#E5C66F]'
-                          : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#9EB0AA]'
+                          : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#98ACA5]'
                       }`}
                     >
                       <Pin className="h-4 w-4" aria-hidden="true" />
@@ -408,7 +408,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                         setEditCategory(entry.category ?? 'general');
                       }}
                       aria-label="تعديل الدعاء"
-                      className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:text-[#16221E] dark:text-[#9EB0AA]"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:text-[#16221E] dark:text-[#98ACA5]"
                     >
                       <Pencil className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -419,7 +419,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                         void handleCopy(entry.id, entry.text);
                       }}
                       aria-label="نسخ الدعاء"
-                      className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:text-[#16221E] dark:text-[#9EB0AA]"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:text-[#16221E] dark:text-[#98ACA5]"
                     >
                       {isCopied ? (
                         <Check
@@ -435,7 +435,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                       type="button"
                       onClick={() => onDeleteEntry(entry.id)}
                       aria-label="حذف هذا الدعاء من الدفتر"
-                      className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:text-rose-500 dark:text-[#9EB0AA]"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:text-rose-500 dark:text-[#98ACA5]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -458,7 +458,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                         onChange={(e) =>
                           setEditCategory(e.target.value as DuaJournalCategory)
                         }
-                        className="min-h-[38px] rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-2.5 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                        className="min-h-[38px] rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-2.5 text-xs font-bold text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                       >
                         {DUA_JOURNAL_CATEGORIES.map((cat) => (
                           <option key={cat.key} value={cat.key}>
@@ -505,7 +505,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                     className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-colors ${
                       persistedToday
                         ? 'border border-[#D4AF37] bg-[#D4AF37]/20 text-[#8C6D1F] dark:text-[#E5C66F]'
-                        : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                        : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                     }`}
                   >
                     <Flame className="h-3.5 w-3.5" aria-hidden="true" />
@@ -526,8 +526,8 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                       data-testid={`journal-answered-${entry.id}`}
                       className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-colors ${
                         entry.answered
-                          ? 'bg-[#2E9E6B]/20 text-[#14533D] dark:text-[#6EE7A8]'
-                          : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                          ? 'bg-[#2E9E6B]/20 text-[#14533D] dark:text-[#4AD295]'
+                          : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                       }`}
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -565,9 +565,9 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
 
                 {/* Answered Gratitude Story Section */}
                 {entry.answered && (
-                  <div className="mt-3 rounded-2xl border border-[#2E9E6B]/30 bg-white/75 p-3.5 dark:border-[#4AD295]/25 dark:bg-[#0B1815]">
+                  <div className="mt-3 rounded-2xl border border-[#2E9E6B]/30 bg-white/75 p-3.5 dark:border-[#4AD295]/25 dark:bg-[#0A1815]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="flex items-center gap-1.5 text-xs font-bold text-[#14533D] dark:text-[#6EE7A8]">
+                      <p className="flex items-center gap-1.5 text-xs font-bold text-[#14533D] dark:text-[#4AD295]">
                         <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>
                           الحمد لله على فضله
@@ -608,7 +608,7 @@ export const DuaJournalPanel: React.FC<DuaJournalPanelProps> = ({
                           onChange={(e) => setGratitudeDraft(e.target.value)}
                           placeholder="كيف استجاب الله لك؟ دوّنها لتشكره وتقوّي يقينك..."
                           maxLength={400}
-                          className="min-h-[40px] flex-1 rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#111F1C] dark:text-[#F4EFE4]"
+                          className="min-h-[40px] flex-1 rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                         />
                         <button
                           type="button"

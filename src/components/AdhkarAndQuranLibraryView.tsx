@@ -507,7 +507,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                   >
                     {timeGuidance.headline}
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                     {timeGuidance.subline}
                   </p>
                 </div>
@@ -564,7 +564,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                         className={`text-[11px] font-bold tabular-nums ${
                           isComplete
                             ? 'text-[#2E9E6B]'
-                            : 'text-[#5B6B65] dark:text-[#9EB0AA]'
+                            : 'text-[#5B6B65] dark:text-[#98ACA5]'
                         }`}
                       >
                         {formatArabicNumber(pillar.done)}/{formatArabicNumber(pillar.total)}
@@ -591,7 +591,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="relative min-w-[220px] flex-1 sm:max-w-sm">
               <Search
-                className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#98ACA5]"
                 aria-hidden="true"
               />
               <input
@@ -604,7 +604,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                 }}
                 placeholder="ابحث في ١٣٤ ذكرًا (الاستخارة، الكرب، السفر، المطر...)"
                 aria-label="ابحث في جميع أذكار حصن المسلم"
-                className="min-h-[44px] w-full rounded-2xl border border-[#E5DEC9] bg-white pr-10 pl-4 text-sm text-[#16221E] focus-visible:outline-2 focus-visible:outline-[#D4AF37] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                className="min-h-[44px] w-full rounded-2xl border border-[#E5DEC9] bg-white pr-10 pl-4 text-sm text-[#16221E] focus-visible:outline-2 focus-visible:outline-[#D4AF37] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
               />
             </div>
 
@@ -649,7 +649,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                 className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
                   hideCompleted
                     ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                    : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                 }`}
               >
                 <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
@@ -667,7 +667,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                 className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
                   favoritesOnly
                     ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#14533D] dark:text-[#E9CE78]'
-                    : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                    : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                 }`}
               >
                 <Star
@@ -697,7 +697,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
             <form
               onSubmit={handleSubmitCustomDhikr}
               data-testid="custom-dhikr-form"
-              className="animate-panel-enter space-y-3 rounded-3xl border border-[#D4AF37]/35 bg-white p-5 dark:bg-[#111F1C]"
+              className="animate-panel-enter space-y-3 rounded-3xl border border-[#D4AF37]/35 bg-white p-5 dark:bg-[#0D1C19]"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-[#14533D] dark:text-[#E9CE78]">
@@ -709,7 +709,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="custom-dhikr-title"
-                    className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                    className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                   >
                     عنوان الذكر
                   </label>
@@ -727,7 +727,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                 <div>
                   <label
                     htmlFor="custom-dhikr-count"
-                    className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                    className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                   >
                     عدد التكرار
                   </label>
@@ -748,7 +748,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
               <div>
                 <label
                   htmlFor="custom-dhikr-text"
-                  className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                  className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                 >
                   نص الذكر
                 </label>
@@ -768,7 +768,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                 <button
                   type="button"
                   onClick={() => setShowAddCustomDhikr(false)}
-                  className="min-h-[40px] rounded-xl px-4 text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                  className="min-h-[40px] rounded-xl px-4 text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                 >
                   إلغاء
                 </button>
@@ -801,7 +801,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                   className={`min-h-[42px] shrink-0 rounded-2xl border px-3.5 py-2 text-center text-xs font-semibold whitespace-nowrap transition-colors lg:flex-1 lg:px-2.5 ${
                     active
                       ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                      : 'border-[#E5DEC9] bg-white text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                      : 'border-[#E5DEC9] bg-white text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                   }`}
                 >
                   {cat.label}
@@ -812,13 +812,13 @@ export const AdhkarAndQuranLibraryView: React.FC<
 
           {/* Category Progress Header */}
           {!adhkarSearch.trim() && !favoritesOnly && (
-            <div className="rounded-3xl border border-[#E5DEC9] bg-white p-5 dark:border-[#D4AF37]/15 dark:bg-[#111F1C]">
+            <div className="rounded-3xl border border-[#E5DEC9] bg-white p-5 dark:border-[#D4AF37]/15 dark:bg-[#0D1C19]">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold text-[#16221E] dark:text-[#F3EFE6]">
                     {ADHKAR_CATEGORIES.find((c) => c.key === adhkarCategory)?.label}
                   </h2>
-                  <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     أتممت {formatArabicNumber(completedCategoryItems)} من{' '}
                     {formatArabicNumber(categoryItems.length)} أذكار · اضغط على كل ذكر للعدّ
                   </p>
@@ -826,7 +826,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                 <button
                   type="button"
                   onClick={() => onResetAdhkarCategory(adhkarCategory)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium text-[#5B6B65] hover:bg-[#F2EEE7] dark:text-[#9EB0AA] dark:hover:bg-white/5"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium text-[#5B6B65] hover:bg-[#F2EEE7] dark:text-[#98ACA5] dark:hover:bg-white/5"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>إعادة القسم</span>
@@ -852,7 +852,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
 
           {/* Interactive Dhikr Display: Focus Card-by-Card OR List Grid */}
           {displayedAdhkarItems.length === 0 ? (
-            <div className="rounded-3xl border border-[#E5DEC9] bg-white p-8 text-center text-sm text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]">
+            <div className="rounded-3xl border border-[#E5DEC9] bg-white p-8 text-center text-sm text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]">
               {hideCompleted
                 ? 'أتممت جميع الأذكار في هذا العرض بحمد الله ✓ — يمكنك إغلاق خيار «المتبقي فقط» لاستعراضها.'
                 : favoritesOnly
@@ -882,7 +882,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                     </span>
 
                     <div className="flex items-center gap-1.5">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                         <input
                           type="checkbox"
                           checked={autoAdvanceFocus}
@@ -898,7 +898,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                         className={`flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
                           speakingId === item.id
                             ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                            : 'text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA] dark:hover:bg-white/10'
+                            : 'text-[#5B6B65] hover:bg-black/5 dark:text-[#98ACA5] dark:hover:bg-white/10'
                         }`}
                       >
                         <Volume2 className="h-4 w-4" aria-hidden="true" />
@@ -910,7 +910,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                         className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                           isFav
                             ? 'text-[#D4AF37]'
-                            : 'text-[#5B6B65] dark:text-[#9EB0AA]'
+                            : 'text-[#5B6B65] dark:text-[#98ACA5]'
                         }`}
                       >
                         <Star
@@ -997,7 +997,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                           type="button"
                           onClick={() => onResetSingleDhikr(item.id)}
                           aria-label="إعادة عدّاد هذا الذكر"
-                          className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA] dark:hover:bg-white/10"
+                          className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-black/5 dark:text-[#98ACA5] dark:hover:bg-white/10"
                         >
                           <RotateCcw className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -1008,7 +1008,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                           void handleCopyText(item.id, item.text);
                         }}
                         aria-label="نسخ الذكر"
-                        className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA] dark:hover:bg-white/10"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-black/5 dark:text-[#98ACA5] dark:hover:bg-white/10"
                       >
                         {copiedId === item.id ? (
                           <Check className="h-4 w-4 text-[#2E9E6B]" aria-hidden="true" />
@@ -1028,7 +1028,7 @@ export const AdhkarAndQuranLibraryView: React.FC<
                           })
                         }
                         aria-label="حفظ الذكر كصورة PNG"
-                        className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA] dark:hover:bg-white/10"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-black/5 dark:text-[#98ACA5] dark:hover:bg-white/10"
                       >
                         <Download className="h-4 w-4" aria-hidden="true" />
                       </button>

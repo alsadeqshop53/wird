@@ -99,7 +99,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           <span>عودة إلى بوابة رمضان</span>
         </button>
-        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+        <span className="text-[11px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
           {todayKey.replace(/-/g, '/')}
         </span>
       </div>
@@ -120,7 +120,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
             زكاة الفطر — موجز ما يُعتمد
           </h1>
         </div>
-        <p className="mt-2.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
           {FITR_RULING_TEXT}
         </p>
       </motion.section>
@@ -152,7 +152,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
                 data-testid="ramadan-fitr-members-minus"
                 aria-label="إنقاص عدد الأفراد"
                 onClick={() => persist({ members: Math.max(1, state.members - 1) })}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
               >
                 <Minus className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -192,7 +192,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
                 className={`min-h-[40px] rounded-xl px-3.5 text-xs font-bold transition-colors ${
                   state.foodKey === food.id
                     ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                 }`}
               >
                 {food.label}
@@ -214,7 +214,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
           </label>
 
           <div className="mt-3 flex items-center gap-2">
-            <label htmlFor="ramadan-fitr-kg" className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+            <label htmlFor="ramadan-fitr-kg" className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
               كيلوغرامات الصاع عندك (قابل للتعديل):
             </label>
             <input
@@ -234,7 +234,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
 
         {/* النتيجة بالوزن */}
         <div className="mt-3 rounded-2xl border border-[#D4AF37]/45 bg-[#D4AF37]/8 p-4 text-center dark:bg-[#D4AF37]/10">
-          <p className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+          <p className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
             الوزن التقديري الإجمالي ({selectedFood.label}
             {state.halfSa ? ' — نصف صاع' : ''})
           </p>
@@ -245,7 +245,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
             {formatArabicNumber(totals.totalKg)}
             <span className="ms-2 text-base font-semibold">كغ</span>
           </p>
-          <p className="mt-2 text-[10px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+          <p className="mt-2 text-[10px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
             {FITR_ESTIMATE_NOTE}
           </p>
         </div>
@@ -259,7 +259,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
             </p>
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
-            <label htmlFor="ramadan-fitr-price" className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+            <label htmlFor="ramadan-fitr-price" className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
               سعر الكيلوغرام:
             </label>
             <input
@@ -333,7 +333,7 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
           </span>
           <h2 className="text-sm font-bold text-[#16221E] dark:text-[#F3EFE6]">تذكير وقتها</h2>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
           {FITR_TIMING_REMINDER}
         </p>
         <button
@@ -345,11 +345,11 @@ export const RamadanZakatFitrView: React.FC<RamadanZakatFitrViewProps> = ({
           <HandHeart className="h-4 w-4" aria-hidden="true" />
           <span>الصدقة اليومية والجارية في عُدّة اليوم</span>
         </button>
-        <p className="mt-2 flex items-center gap-1.5 text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2 flex items-center gap-1.5 text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
           <Coins className="h-3 w-3" aria-hidden="true" />
           <span>الصاع الشرعي يُقاس بالمِكيال لا بالمِزَان؛ والكيلوغرامات هنا تقريبٌ عمليٌّ مألوف.</span>
         </p>
-        <p className="mt-2 text-[10px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+        <p className="mt-2 text-[10px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
           كل ما تُدخله هنا يُحفَظ على جهازك وحده، وتُبنى الحسابات على تقديراتك أنت.
         </p>
       </motion.section>

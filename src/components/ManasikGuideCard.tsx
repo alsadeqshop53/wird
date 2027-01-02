@@ -416,7 +416,7 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
               return (
                 <div
                   key={pillar.key}
-                  className="rounded-xl border border-[#E5DEC9] bg-white p-3 dark:border-white/10 dark:bg-[#111F1C]"
+                  className="rounded-xl border border-[#E5DEC9] bg-white p-3 dark:border-white/10 dark:bg-[#0D1C19]"
                 >
                   <p className="text-xs font-bold text-[#15241F] dark:text-[#F4EFE4]">
                     {pillar.label}
@@ -563,7 +563,7 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
           <p className="text-xs font-bold text-amber-900 dark:text-amber-300">
             محظورات الإحرام الستة (يجب تجنبها بعد الدخول في النية)
           </p>
-          <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#15241F] dark:text-[#E6E2D8]">
+          <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#15241F] dark:text-[#F4EFE4]">
             {IHRAM_PROHIBITIONS.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span className="font-bold text-amber-700 tabular-nums dark:text-amber-300">
@@ -585,7 +585,7 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
             {MIQATS_CATALOG.map((m) => (
               <div
                 key={m.name}
-                className="rounded-xl border border-[#E5DEC9] bg-white p-3 dark:border-white/10 dark:bg-[#111F1C]"
+                className="rounded-xl border border-[#E5DEC9] bg-white p-3 dark:border-white/10 dark:bg-[#0D1C19]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-bold text-[#15241F] dark:text-[#F4EFE4]">
@@ -613,7 +613,7 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
             {HAJJ_TYPES_COMPARISON.map((ht) => (
               <div
                 key={ht.type}
-                className="rounded-xl border border-[#E5DEC9] bg-white p-3 dark:border-white/10 dark:bg-[#111F1C]"
+                className="rounded-xl border border-[#E5DEC9] bg-white p-3 dark:border-white/10 dark:bg-[#0D1C19]"
               >
                 <p className="text-xs font-bold text-[#15241F] dark:text-[#F4EFE4]">
                   {ht.type}
@@ -651,7 +651,7 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
                   className={`flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-right text-xs transition-colors ${
                     checked
                       ? 'border-[#2E9E6B]/40 bg-[#2E9E6B]/12 text-[#14533D] dark:text-[#4AD295]'
-                      : 'border-[#E5DEC9] bg-white text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]'
+                      : 'border-[#E5DEC9] bg-white text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]'
                   }`}
                 >
                   <span className={checked ? 'line-through opacity-85' : ''}>
@@ -739,7 +739,7 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
                     className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
                       done
                         ? 'border-[#2E9E6B] bg-[#2E9E6B] text-white'
-                        : 'border-[#E5DEC9] bg-white text-[#15241F] dark:border-white/15 dark:bg-[#111F1C] dark:text-[#F4EFE4]'
+                        : 'border-[#E5DEC9] bg-white text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]'
                     }`}
                   >
                     <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -747,12 +747,12 @@ export const ManasikGuideCard: React.FC<ManasikGuideCardProps> = ({
                   </button>
                 </div>
 
-                <p className="mt-3 text-xs leading-relaxed text-[#344640] dark:text-[#C5D1CC]">
+                <p className="mt-3 text-xs leading-relaxed text-[#344640] dark:text-[#B4C5BF]">
                   {step.details}
                 </p>
 
                 {step.duaOrDhikr && (
-                  <div className="mt-3 rounded-xl border border-[#D4AF37]/25 bg-white/80 p-3 dark:bg-[#111F1C]/80">
+                  <div className="mt-3 rounded-xl border border-[#D4AF37]/25 bg-white/80 p-3 dark:bg-[#0D1C19]/80">
                     <div className="flex items-start justify-between gap-2">
                       <p className="font-quran flex-1 text-base leading-[1.9] text-[#14533D] dark:text-[#E9CE78]">
                         {step.duaOrDhikr}

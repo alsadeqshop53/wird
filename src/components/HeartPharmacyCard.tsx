@@ -71,7 +71,7 @@ export const HeartPharmacyCard: React.FC<HeartPharmacyCardProps> = ({
               صيدلية القلوب — كيف حال قلبك الآن؟
             </h2>
           </div>
-          <p className="mt-1 text-[11px] leading-relaxed text-[#5B6B65] sm:text-xs dark:text-[#9EB0AA]">
+          <p className="mt-1 text-[11px] leading-relaxed text-[#5B6B65] sm:text-xs dark:text-[#98ACA5]">
             اختر ما يشعر به قلبك لتجد وصفة إيمانية فورية من القرآن والسنة والدعاء.
           </p>
         </div>
@@ -142,38 +142,38 @@ export const HeartPharmacyCard: React.FC<HeartPharmacyCardProps> = ({
 
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {/* Quranic Ayah */}
-          <div className="rounded-2xl border border-[#D4AF37]/30 bg-white p-4 dark:bg-[#111F1C]">
+          <div className="rounded-2xl border border-[#D4AF37]/30 bg-white p-4 dark:bg-[#0D1C19]">
             <p className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
               آية تُحيي قلبك
             </p>
             <p className="font-quran mt-1.5 text-lg leading-[2] text-[#16221E] dark:text-[#E9CE78]">
               {active.ayah}
             </p>
-            <p className="mt-1 text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1 text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
               {active.ayahSource}
             </p>
           </div>
 
           {/* Hadith & Name of Allah */}
           <div className="space-y-3">
-            <div className="rounded-2xl border border-[#E5DEC9] bg-white p-4 dark:border-white/10 dark:bg-[#111F1C]">
+            <div className="rounded-2xl border border-[#E5DEC9] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]">
               <p className="text-xs font-bold text-[#124E39] dark:text-[#4AD295]">
                 تسلية نبوية
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#16221E] sm:text-sm dark:text-[#E6EAE8]">
                 {active.hadith}
               </p>
-              <p className="mt-1 text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="mt-1 text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
                 {active.hadithSource}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E5DEC9] bg-white px-4 py-3 dark:border-white/10 dark:bg-[#111F1C]">
+            <div className="rounded-2xl border border-[#E5DEC9] bg-white px-4 py-3 dark:border-white/10 dark:bg-[#0D1C19]">
               <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#14533D] dark:text-[#E9CE78]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>ادعُ الله باسمه: {active.allahName}</span>
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#C5D1CC]">
+              <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#B4C5BF]">
                 {active.allahNameMeaning}
               </p>
             </div>
@@ -181,7 +181,7 @@ export const HeartPharmacyCard: React.FC<HeartPharmacyCardProps> = ({
         </div>
 
         {/* Prophetic Dua */}
-        <div className="rounded-2xl border border-[#D4AF37]/30 bg-white p-4 dark:bg-[#111F1C]">
+        <div className="rounded-2xl border border-[#D4AF37]/30 bg-white p-4 dark:bg-[#0D1C19]">
           <p className="text-xs font-bold text-[#14533D] dark:text-[#E5C66F]">
             دعاء لهذه اللحظة
           </p>
@@ -199,7 +199,7 @@ export const HeartPharmacyCard: React.FC<HeartPharmacyCardProps> = ({
             {active.steps.map((step, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2.5 rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-xs leading-relaxed text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#DCE4E0]"
+                className="flex items-start gap-2.5 rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-xs leading-relaxed text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#DCE4E0]"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#14533D]/12 text-[11px] font-bold text-[#14533D] tabular-nums dark:bg-[#D4AF37]/15 dark:text-[#E9CE78]">
                   {formatArabicNumber(idx + 1)}

@@ -88,7 +88,7 @@ export const MushafTopicsAndSajdahView: React.FC<
                   onClick={() => setActiveTopic(cat.key)}
                   className={`min-h-[38px] rounded-xl border px-3 text-xs font-bold transition-colors ${
                     active
-                      ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                      ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                       : 'btn-secondary'
                   }`}
                 >
@@ -98,9 +98,9 @@ export const MushafTopicsAndSajdahView: React.FC<
             })}
           </div>
 
-          <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] px-4 py-3 text-xs text-[#124E39] dark:bg-[#0B1916] dark:text-[#E9CE78]">
+          <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] px-4 py-3 text-xs text-[#124E39] dark:bg-[#0A1815] dark:text-[#E9CE78]">
             <span className="font-bold">{activeCategoryMeta.label}: </span>
-            <span className="text-[#4E6059] dark:text-[#C5D1CC]">
+            <span className="text-[#4E6059] dark:text-[#B4C5BF]">
               {activeCategoryMeta.description}
             </span>
           </div>
@@ -110,7 +110,7 @@ export const MushafTopicsAndSajdahView: React.FC<
               <article
                 key={item.id}
                 data-testid={`topic-verse-${item.id}`}
-                className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 dark:border-white/10 dark:bg-[#0B1815]"
+                className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 dark:border-white/10 dark:bg-[#0A1815]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#124E39] dark:text-[#E5C66F]">
@@ -122,7 +122,7 @@ export const MushafTopicsAndSajdahView: React.FC<
                   <p className="font-quran mt-2.5 text-lg leading-[2.05] text-[#15241F] dark:text-[#F4EFE4]">
                     ﴿{item.verseText}﴾
                   </p>
-                  <p className="mt-2.5 rounded-xl border border-[#D4AF37]/20 bg-white px-3 py-2 text-xs leading-[1.8] text-[#4E6059] dark:bg-[#10211D] dark:text-[#C5D1CC]">
+                  <p className="mt-2.5 rounded-xl border border-[#D4AF37]/20 bg-white px-3 py-2 text-xs leading-[1.8] text-[#4E6059] dark:bg-[#0D1C19] dark:text-[#B4C5BF]">
                     {item.reflection}
                   </p>
                 </div>
@@ -154,13 +154,13 @@ export const MushafTopicsAndSajdahView: React.FC<
             <h2 className="text-lg font-bold text-[#124E39] dark:text-[#E5C66F]">
               ۩ {SAJDAH_DUA_AND_RULING.title}
             </h2>
-            <p className="font-quran mt-3 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-4 text-lg leading-[2.1] text-[#15241F] dark:bg-[#0B1916] dark:text-[#F4EFE4]">
+            <p className="font-quran mt-3 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-4 text-lg leading-[2.1] text-[#15241F] dark:bg-[#0A1815] dark:text-[#F4EFE4]">
               «{SAJDAH_DUA_AND_RULING.dua}»
             </p>
             <p className="mt-2.5 text-xs font-semibold text-[#124E39] dark:text-[#E9CE78]">
               أو يقول في سجوده: {SAJDAH_DUA_AND_RULING.shortTasbih}
             </p>
-            <p className="mt-2 text-xs leading-[1.85] text-[#4E6059] dark:text-[#C5D1CC]">
+            <p className="mt-2 text-xs leading-[1.85] text-[#4E6059] dark:text-[#B4C5BF]">
               {SAJDAH_DUA_AND_RULING.ruling}
             </p>
           </div>
@@ -183,7 +183,7 @@ export const MushafTopicsAndSajdahView: React.FC<
                   type="button"
                   data-testid={`sajdah-place-${item.surahNumber}-${item.ayahNumber}`}
                   onClick={() => onOpenSurah(item.surahNumber, item.ayahNumber)}
-                  className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 text-right transition-all hover:border-[#D4AF37]/70 hover:bg-[#F3EDE0] dark:border-white/10 dark:bg-[#0B1815] dark:hover:bg-[#11241F]"
+                  className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 text-right transition-all hover:border-[#D4AF37]/70 hover:bg-[#F3EDE0] dark:border-white/10 dark:bg-[#0A1815] dark:hover:bg-[#11241F]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

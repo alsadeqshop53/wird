@@ -104,11 +104,11 @@ export const SectionSanctuaryHero: React.FC<SectionSanctuaryHeroProps> = ({
               {eyebrow}
             </p>
 
-            <h1 className="heading-balance font-quran text-xl leading-snug font-bold text-[#122620] sm:text-2xl lg:text-[1.85rem] dark:text-[#FAF6EC]">
+            <h1 className="heading-balance font-quran text-xl leading-snug font-bold text-[#122620] sm:text-2xl lg:text-[1.85rem] dark:text-[#F4EFE4]">
               {title}
             </h1>
 
-            <p className="line-clamp-2 max-w-2xl text-xs leading-relaxed text-[#4E615A] sm:line-clamp-none sm:text-[13px] dark:text-[#B3C4BD]">
+            <p className="line-clamp-2 max-w-2xl text-xs leading-relaxed text-[#4E615A] sm:line-clamp-none sm:text-[13px] dark:text-[#B4C5BF]">
               {subtitle}
             </p>
 
@@ -164,7 +164,7 @@ export const SectionSanctuaryHero: React.FC<SectionSanctuaryHeroProps> = ({
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-xs font-extrabold text-[#124E39] tabular-nums sm:text-sm dark:text-[#F4DC90]">
+                    <span className="text-xs font-extrabold text-[#124E39] tabular-nums sm:text-sm dark:text-[#E9CE78]">
                       {ring.valueLabel || `${formatArabicNumber(safePct)}٪`}
                     </span>
                   </div>

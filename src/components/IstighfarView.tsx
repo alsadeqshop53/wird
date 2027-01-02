@@ -198,7 +198,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
                   className={`min-h-[44px] rounded-xl border px-2.5 py-1.5 text-right text-xs font-semibold transition-colors ${orphanSpanClass} ${
                     active
                       ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                      : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#16221E] hover:bg-[#F2EEE7] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6] dark:hover:bg-[#162824]'
+                      : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#16221E] hover:bg-[#F2EEE7] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6] dark:hover:bg-[#0D1C19]'
                   }`}
                 >
                   <span className="block truncate text-[10px] opacity-80">
@@ -216,7 +216,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
             data-testid="istighfar-tap-button"
             onClick={() => handleTap(1)}
             aria-label={`تسبيح الاستغفار: ${activeFormula.text} — عدد اليوم ${todayCount}`}
-            className="touch-manipulation mt-3 flex min-h-[144px] w-full flex-col items-center justify-center rounded-2xl border border-[#DFD5BC]/90 bg-[#FAF7F0] px-4 py-4 text-center transition-transform duration-150 hover:border-[#C9A033]/55 hover:bg-[#F4EFE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] active:scale-[0.985] dark:border-[#E5C66F]/18 dark:bg-[#0B1916] dark:hover:bg-[#0F211D]"
+            className="touch-manipulation mt-3 flex min-h-[144px] w-full flex-col items-center justify-center rounded-2xl border border-[#DFD5BC]/90 bg-[#FAF7F0] px-4 py-4 text-center transition-transform duration-150 hover:border-[#C9A033]/55 hover:bg-[#F4EFE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] active:scale-[0.985] dark:border-[#E5C66F]/18 dark:bg-[#0A1815] dark:hover:bg-[#0F211D]"
           >
             <p className="font-quran max-w-xl text-lg leading-[1.9] text-[#14533D] sm:text-xl dark:text-[#E9CE78]">
               {activeFormula.text}
@@ -229,7 +229,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
               >
                 {formatArabicNumber(todayCount)}
               </span>
-              <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+              <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                 / {formatArabicNumber(dailyGoal)}
               </span>
             </div>
@@ -245,7 +245,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
               />
             </div>
 
-            <span className="mt-2 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+            <span className="mt-2 text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
               {goalReached
                 ? 'تجاوزت هدف اليوم بحمد الله — واصل الذكر'
                 : 'اضغط في أي مكان للاستغفار'}
@@ -260,21 +260,21 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
                 disabled={todayCount === 0}
                 onClick={() => onIncrement(-1)}
                 aria-label="تراجع بمقدار واحد عن الاستغفار"
-                className="min-h-[38px] rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-[#5B6B65] tabular-nums hover:bg-[#F2EEE7] disabled:opacity-40 dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA] dark:hover:bg-[#162824]"
+                className="min-h-[38px] rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-[#5B6B65] tabular-nums hover:bg-[#F2EEE7] disabled:opacity-40 dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5] dark:hover:bg-[#0D1C19]"
               >
                 - ١
               </button>
               <button
                 type="button"
                 onClick={() => handleTap(10)}
-                className="min-h-[38px] rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-semibold text-[#16221E] tabular-nums hover:bg-[#F2EEE7] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6] dark:hover:bg-[#162824]"
+                className="min-h-[38px] rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-semibold text-[#16221E] tabular-nums hover:bg-[#F2EEE7] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6] dark:hover:bg-[#0D1C19]"
               >
                 + ١٠
               </button>
               <button
                 type="button"
                 onClick={() => handleTap(33)}
-                className="min-h-[38px] rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-semibold text-[#16221E] tabular-nums hover:bg-[#F2EEE7] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6] dark:hover:bg-[#162824]"
+                className="min-h-[38px] rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-semibold text-[#16221E] tabular-nums hover:bg-[#F2EEE7] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#F3EFE6] dark:hover:bg-[#0D1C19]"
               >
                 + ٣٣
               </button>
@@ -284,7 +284,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
               type="button"
               disabled={todayCount === 0}
               onClick={() => setShowResetConfirm(true)}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium text-[#5B6B65] hover:bg-[#F2EEE7] hover:text-[#16221E] disabled:opacity-40 dark:text-[#9EB0AA] dark:hover:bg-white/5 dark:hover:text-[#F3EFE6]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium text-[#5B6B65] hover:bg-[#F2EEE7] hover:text-[#16221E] disabled:opacity-40 dark:text-[#98ACA5] dark:hover:bg-white/5 dark:hover:text-[#F3EFE6]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>تصفير</span>
@@ -298,7 +298,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
           <section className="sanctuary-card rounded-2xl p-3.5 sm:rounded-3xl sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                   الإجمالي الكلي للاستغفار
                 </p>
                 <p
@@ -307,7 +307,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
                 >
                   {formatArabicNumber(allTimeTotal)}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                   {ISTIGHFAR_REMINDER_CAPTION}
                 </p>
               </div>
@@ -326,7 +326,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
 
             {/* Daily Goal Progress Bar + Quick Goal Presets */}
             <div className="mt-5 border-t border-[#E6DEC8]/80 pt-4 dark:border-white/10">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                 <span className="tabular-nums">
                   هدف اليوم: {formatArabicNumber(todayCount)} /{' '}
                   {formatArabicNumber(dailyGoal)} ({formatArabicNumber(progressPct)}٪)
@@ -387,7 +387,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
               {/* Quick Goal Presets + Tone Switcher */}
               <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <span className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                     أهداف سريعة:
                   </span>
                   {GOAL_PRESETS.map((preset) => (
@@ -399,7 +399,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
                       className={`min-h-[32px] rounded-lg border px-2.5 text-xs font-bold tabular-nums transition-colors ${
                         dailyGoal === preset
                           ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                          : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                          : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                       }`}
                     >
                       {formatArabicNumber(preset)}
@@ -409,7 +409,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
 
                 {onChangeTasbihTone && (
                   <div className="flex items-center gap-1">
-                    <span className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <span className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
                       النغمة:
                     </span>
                     {TONE_OPTIONS.map((opt) => (
@@ -420,7 +420,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
                         className={`min-h-[30px] rounded-lg px-2 text-[11px] font-bold transition-colors ${
                           tasbihTone === opt.key
                             ? 'bg-[#14533D]/15 text-[#14533D] dark:bg-[#D4AF37]/20 dark:text-[#E5C66F]'
-                            : 'text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA]'
+                            : 'text-[#5B6B65] hover:bg-black/5 dark:hover:bg-white/5 dark:text-[#98ACA5]'
                         }`}
                       >
                         {opt.label}
@@ -501,12 +501,12 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
               </div>
             </div>
 
-            <p className="font-quran mt-3 rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 text-lg leading-[2.05] text-[#15241F] dark:border-white/10 dark:bg-[#0B1815] dark:text-[#F4EFE4]">
+            <p className="font-quran mt-3 rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 text-lg leading-[2.05] text-[#15241F] dark:border-white/10 dark:bg-[#0A1815] dark:text-[#F4EFE4]">
               {SAYYID_AL_ISTIGHFAR_DATA.text}
             </p>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5">
-              <p className="flex-1 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+              <p className="flex-1 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                 {SAYYID_AL_ISTIGHFAR_DATA.virtue}
               </p>
               <button
@@ -554,12 +554,12 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
             {ISTIGHFAR_VIRTUES_AND_FRUITS.map((v) => (
               <div
                 key={v.title}
-                className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0B1815]"
+                className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0A1815]"
               >
                 <p className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
                   {v.title}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                   {v.detail}
                 </p>
                 <p className="mt-1 text-[11px] font-semibold text-[#15241F] dark:text-[#E5C66F]">
@@ -578,14 +578,14 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
           aria-labelledby="reset-istighfar-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
         >
-          <div className="w-full max-w-sm rounded-3xl border border-[#E5DEC9] bg-white p-6 shadow-xl dark:border-[#D4AF37]/20 dark:bg-[#111F1C]">
+          <div className="w-full max-w-sm rounded-3xl border border-[#E5DEC9] bg-white p-6 shadow-xl dark:border-[#D4AF37]/20 dark:bg-[#0D1C19]">
             <h3
               id="reset-istighfar-title"
               className="text-base font-bold text-[#16221E] dark:text-[#F3EFE6]"
             >
               تأكيد تصفير استغفار اليوم
             </h3>
-            <p className="mt-2 text-sm text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-2 text-sm text-[#5B6B65] dark:text-[#98ACA5]">
               هل تريد تصفير عدّاد الاستغفار لهذا اليوم (
               {formatArabicNumber(todayCount)})؟
             </p>
@@ -593,7 +593,7 @@ export const IstighfarView: React.FC<IstighfarViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowResetConfirm(false)}
-                className="min-h-[44px] rounded-xl px-4 py-2 text-sm font-medium text-[#5B6B65] hover:bg-[#F2EEE7] dark:text-[#9EB0AA] dark:hover:bg-white/5"
+                className="min-h-[44px] rounded-xl px-4 py-2 text-sm font-medium text-[#5B6B65] hover:bg-[#F2EEE7] dark:text-[#98ACA5] dark:hover:bg-white/5"
               >
                 إلغاء
               </button>

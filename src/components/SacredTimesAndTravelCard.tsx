@@ -115,7 +115,7 @@ export const SacredTimesAndTravelCard: React.FC<
             <h3 className="text-sm font-bold text-[#16221E] sm:text-base dark:text-[#F3EFE6]">
               أثلاث الليل الشرعية ورفيق المسافر
             </h3>
-            <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
               حساب فلكي دقيق بلا إنترنت للقيام والضحى وأوقات النهي وأحكام السفر والمسح
             </p>
           </div>
@@ -135,7 +135,7 @@ export const SacredTimesAndTravelCard: React.FC<
             className={`min-h-[34px] rounded-xl px-3 text-xs font-bold transition ${
               subTab === 'night_times'
                 ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#9EB0AA]'
+                : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#98ACA5]'
             }`}
           >
             أثلاث الليل والضحى
@@ -149,7 +149,7 @@ export const SacredTimesAndTravelCard: React.FC<
             className={`min-h-[34px] rounded-xl px-3 text-xs font-bold transition ${
               subTab === 'travel'
                 ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#9EB0AA]'
+                : 'text-[#5B6B65] hover:text-[#16221E] dark:text-[#98ACA5]'
             }`}
           >
             رفيق المسافر والمسح
@@ -162,13 +162,13 @@ export const SacredTimesAndTravelCard: React.FC<
           {/* Night Thirds 3-Column Visual Strip */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF8F5] p-3 dark:border-white/10 dark:bg-[#0A1412]/70">
-              <p className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                 نهاية الثلث الأول
               </p>
               <p className="mt-1 text-base font-extrabold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
                 {windows.firstThirdEndLabel}
               </p>
-              <p className="mt-0.5 text-[10px] text-[#5B6B65] dark:text-[#8DA19A]">
+              <p className="mt-0.5 text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
                 أفضل أوقات العشاء الأولى
               </p>
             </div>
@@ -183,7 +183,7 @@ export const SacredTimesAndTravelCard: React.FC<
               >
                 {windows.islamicMidnightLabel}
               </p>
-              <p className="mt-0.5 text-[10px] text-[#5B6B65] dark:text-[#A8B9B3]">
+              <p className="mt-0.5 text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
                 آخِر وقت صلاة العشاء الاختياري
               </p>
             </div>
@@ -212,7 +212,7 @@ export const SacredTimesAndTravelCard: React.FC<
               >
                 {windows.lastThirdStartLabel}
               </p>
-              <p className="mt-0.5 text-[10px] text-[#5B6B65] dark:text-[#A8B9B3]">
+              <p className="mt-0.5 text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
                 وقت النزول الإلهي حتى الفجر ({windows.fajrLabel})
               </p>
             </div>
@@ -242,7 +242,7 @@ export const SacredTimesAndTravelCard: React.FC<
               {windows.forbiddenTimes.map((ft) => (
                 <div
                   key={ft.id}
-                  className="rounded-xl border border-[#E5DEC9]/75 bg-[#FAF8F5] px-2.5 py-2 dark:border-white/10 dark:bg-[#111F1C]"
+                  className="rounded-xl border border-[#E5DEC9]/75 bg-[#FAF8F5] px-2.5 py-2 dark:border-white/10 dark:bg-[#0D1C19]"
                 >
                   <p className="text-[11px] font-bold text-[#16221E] dark:text-[#F3EFE6]">
                     {ft.titleAr}
@@ -250,7 +250,7 @@ export const SacredTimesAndTravelCard: React.FC<
                   <p className="mt-0.5 text-[11px] font-semibold text-[#9A7418] tabular-nums dark:text-[#E5C66F]">
                     {ft.windowLabel}
                   </p>
-                  <p className="mt-0.5 text-[10px] leading-snug text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="mt-0.5 text-[10px] leading-snug text-[#5B6B65] dark:text-[#98ACA5]">
                     {ft.noteAr}
                   </p>
                 </div>
@@ -278,7 +278,7 @@ export const SacredTimesAndTravelCard: React.FC<
                 max={20000}
                 value={distanceKm}
                 onChange={(e) => setDistanceKm(Number(e.target.value) || 0)}
-                className="min-h-[36px] w-28 rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-center text-sm font-bold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                className="min-h-[36px] w-28 rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-center text-sm font-bold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
               />
             </div>
 
@@ -286,8 +286,8 @@ export const SacredTimesAndTravelCard: React.FC<
               data-testid="travel-qasr-verdict"
               className={`mt-2.5 rounded-xl px-3 py-2 text-xs ${
                 qasrEval.eligibleForQasr
-                  ? 'bg-[#2E9E6B]/12 text-[#124E39] dark:text-[#6EE7B7]'
-                  : 'bg-[#C9A033]/12 text-[#7A590E] dark:text-[#F3D785]'
+                  ? 'bg-[#2E9E6B]/12 text-[#124E39] dark:text-[#4AD295]'
+                  : 'bg-[#C9A033]/12 text-[#7A590E] dark:text-[#E9CE78]'
               }`}
             >
               <p className="font-bold">{qasrEval.verdictTitleAr}</p>
@@ -306,7 +306,7 @@ export const SacredTimesAndTravelCard: React.FC<
               ].map((item) => (
                 <div
                   key={item.p}
-                  className="rounded-xl border border-[#E5DEC9]/80 bg-white px-2 py-1.5 dark:border-white/10 dark:bg-[#111F1C]"
+                  className="rounded-xl border border-[#E5DEC9]/80 bg-white px-2 py-1.5 dark:border-white/10 dark:bg-[#0D1C19]"
                 >
                   <p className="font-bold text-[#16221E] dark:text-[#F3EFE6]">{item.p}</p>
                   <p className="text-[10px] text-[#14533D] dark:text-[#E5C66F]">{item.r}</p>
@@ -329,7 +329,7 @@ export const SacredTimesAndTravelCard: React.FC<
                 <button
                   type="button"
                   onClick={handleResetKhuffain}
-                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA] dark:hover:bg-white/10"
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-[#5B6B65] hover:bg-black/5 dark:text-[#98ACA5] dark:hover:bg-white/10"
                 >
                   <RotateCcw className="h-3 w-3" aria-hidden="true" />
                   <span>إنهاء المدة</span>
@@ -337,12 +337,12 @@ export const SacredTimesAndTravelCard: React.FC<
               )}
             </div>
 
-            <p className="mt-1 text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1 text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
               تبدأ المدة من أول مسح بعد الحدث (يوم وليلة ٢٤ ساعة للمقيم، وثلاثة أيام ٧٢ ساعة للمسافر).
             </p>
 
             {khuffainStatus.active ? (
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#14533D]/25 bg-white px-3 py-2.5 dark:border-[#D4AF37]/25 dark:bg-[#111F1C]">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#14533D]/25 bg-white px-3 py-2.5 dark:border-[#D4AF37]/25 dark:bg-[#0D1C19]">
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-[#14533D] dark:text-[#E5C66F]" aria-hidden="true" />
                   <span className="text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">

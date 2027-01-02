@@ -158,7 +158,7 @@ export const AdabMuslimView: React.FC<AdabMuslimViewProps> = ({
                       className={`flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded-xl transition-colors ${
                         isRead
                           ? 'bg-[#2E9E6B] text-white'
-                          : 'border border-[#E5DEC9] bg-white text-[#14533D] dark:border-white/15 dark:bg-[#111F1C] dark:text-[#E9CE78]'
+                          : 'border border-[#E5DEC9] bg-white text-[#14533D] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#E9CE78]'
                       }`}
                     >
                       <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
@@ -176,7 +176,7 @@ export const AdabMuslimView: React.FC<AdabMuslimViewProps> = ({
                     ))}
                   </ul>
 
-                  <p className="mt-3 rounded-xl border border-[#D4AF37]/25 bg-white px-3 py-2 text-xs leading-relaxed text-[#14533D] dark:bg-[#111F1C] dark:text-[#E9CE78]">
+                  <p className="mt-3 rounded-xl border border-[#D4AF37]/25 bg-white px-3 py-2 text-xs leading-relaxed text-[#14533D] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
                     <strong>الدليل:</strong> {item.evidence}{' '}
                     <span className="text-[#586A63] dark:text-[#98ACA5]">
                       ({item.evidenceSource})

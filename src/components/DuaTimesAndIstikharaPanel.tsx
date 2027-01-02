@@ -63,7 +63,7 @@ const OUTCOME_META: Record<
   },
   ease: {
     label: 'تيسّر الأمر وانشرح الصدر ✓',
-    badgeClass: 'text-[#1E7A52] dark:text-[#6EE7A8]',
+    badgeClass: 'text-[#1E7A52] dark:text-[#4AD295]',
   },
   turned_away: {
     label: 'صرفه الله عني وعوّضني خيرًا',
@@ -188,7 +188,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
           </div>
 
           <div className="flex flex-wrap gap-2.5 text-xs tabular-nums">
-            <div className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#0B1815]">
+            <div className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#0A1815]">
               <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
                 الثلث الأخير ({liveStatus.lastThirdStart12Ar})
               </p>
@@ -199,7 +199,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#D4AF37]/45 bg-[#FBF7EC] px-3.5 py-2.5 dark:border-[#D4AF37]/30 dark:bg-[#132620]">
+            <div className="rounded-2xl border border-[#D4AF37]/45 bg-[#FBF7EC] px-3.5 py-2.5 dark:border-[#D4AF37]/30 dark:bg-[#0D1C19]">
               <p className="text-[11px] text-[#8C6D1F] dark:text-[#E5C66F]">
                 ساعة إجابة الجمعة
               </p>
@@ -246,8 +246,8 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                 onClick={() => toggleOpeningStep(step.id)}
                 className={`flex min-h-[54px] items-start gap-3 rounded-2xl border p-3.5 text-right transition-colors ${
                   done
-                    ? 'border-[#2E9E6B]/60 bg-[#2E9E6B]/10 dark:border-[#4AD295]/50 dark:bg-[#153528]'
-                    : 'border-[#E6DEC8] bg-[#FBF8F1] hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0B1815]'
+                    ? 'border-[#2E9E6B]/60 bg-[#2E9E6B]/10 dark:border-[#4AD295]/50 dark:bg-[#0D1C19]'
+                    : 'border-[#E6DEC8] bg-[#FBF8F1] hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0A1815]'
                 }`}
               >
                 <span
@@ -314,7 +314,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
               {ISTIKHARA_STEPS.map((st, idx) => (
                 <div
                   key={st.stepNumber}
-                  className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0B1815]"
+                  className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0A1815]"
                 >
                   <p className="text-[11px] font-bold text-[#124E39] dark:text-[#E5C66F]">
                     الخطوة {formatArabicNumber(idx + 1)}
@@ -343,7 +343,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                     onChange={(e) => setIstikharaMatter(e.target.value)}
                     placeholder="مثال: قبول عرض العمل الجديد / السفر / الزواج..."
                     maxLength={140}
-                    className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3.5 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                    className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3.5 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                   />
                 </label>
 
@@ -357,13 +357,13 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                     onChange={(e) => setIstikharaNote(e.target.value)}
                     placeholder="مثال: محتار بين خيارين وأسأل الله التيسير..."
                     maxLength={200}
-                    className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3.5 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                    className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E4DAC2] bg-[#FBF8F1] px-3.5 text-sm text-[#15241F] dark:border-white/15 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                   />
                 </label>
               </div>
 
               {/* Personalized Sahih al-Bukhari Dua Preview */}
-              <div className="rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 dark:border-[#D4AF37]/25 dark:bg-[#0B1815]">
+              <div className="rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 dark:border-[#D4AF37]/25 dark:bg-[#0A1815]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
                     دعاء الاستخارة الصحيح (صحيح البخاري)
@@ -452,7 +452,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                   <article
                     key={rec.id}
                     data-testid={`istikhara-record-${rec.id}`}
-                    className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 dark:border-white/10 dark:bg-[#0B1815]"
+                    className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 dark:border-white/10 dark:bg-[#0A1815]"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
@@ -477,7 +477,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                     </div>
 
                     {rec.note && editingNoteId !== rec.id && (
-                      <p className="mt-2 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                         ملاحظة: {rec.note}
                       </p>
                     )}
@@ -499,7 +499,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                           className={`min-h-[36px] rounded-xl border px-3 text-[11px] font-bold whitespace-nowrap transition-colors ${
                             rec.outcome === opt.key
                               ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                              : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                              : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                           }`}
                         >
                           {opt.label}
@@ -516,7 +516,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                             setEditingNoteDraft(rec.note ?? '');
                           }
                         }}
-                        className="min-h-[36px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-[11px] font-semibold text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]"
+                        className="min-h-[36px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-[11px] font-semibold text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]"
                       >
                         {rec.note ? 'تعديل الملاحظة' : 'تدوين النتيجة'}
                       </button>
@@ -530,7 +530,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                           onChange={(e) => setEditingNoteDraft(e.target.value)}
                           placeholder="كيف يسّر الله الأمر أو صرفه؟"
                           maxLength={240}
-                          className="min-h-[40px] flex-1 rounded-xl border border-[#E4DAC2] bg-white px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#111F1C] dark:text-[#F4EFE4]"
+                          className="min-h-[40px] flex-1 rounded-xl border border-[#E4DAC2] bg-white px-3 text-xs text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                         />
                         <button
                           type="button"
@@ -587,19 +587,19 @@ export const DuaTimesAndIstikharaPanel: React.FC<
         {showEtiquetteGuide && (
           <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[#E6DEC8]/80 pt-4 md:grid-cols-2 dark:border-white/10">
             <div className="space-y-2.5">
-              <h4 className="flex items-center gap-1.5 text-xs font-bold text-[#124E39] dark:text-[#6EE7A8]">
+              <h4 className="flex items-center gap-1.5 text-xs font-bold text-[#124E39] dark:text-[#4AD295]">
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                 <span>شروط وآداب استجابة الدعاء</span>
               </h4>
               {DUA_ETIQUETTE_CONDITIONS.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0B1815]"
+                  className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0A1815]"
                 >
                   <p className="text-xs font-bold text-[#15241F] dark:text-[#F4EFE4]">
                     {item.title}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                     {item.detail}
                   </p>
                   <p className="mt-1 text-[11px] font-semibold text-[#124E39] dark:text-[#E5C66F]">
@@ -617,12 +617,12 @@ export const DuaTimesAndIstikharaPanel: React.FC<
               {DUA_BARRIERS.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0B1815]"
+                  className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0A1815]"
                 >
                   <p className="text-xs font-bold text-[#15241F] dark:text-[#F4EFE4]">
                     {item.title}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                     {item.detail}
                   </p>
                   <p className="mt-1 text-[11px] font-semibold text-[#8C6D1F] dark:text-[#E5C66F]">
@@ -647,14 +647,14 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                 <h3 className="text-base font-bold text-[#124E39] dark:text-[#E9CE78]">
                   {slot.title}
                 </h3>
-                <span className="shrink-0 text-[11px] font-bold text-[#2E9E6B] dark:text-[#6EE7A8]">
+                <span className="shrink-0 text-[11px] font-bold text-[#2E9E6B] dark:text-[#4AD295]">
                   {slot.timingBadge}
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C4BE]">
+              <p className="mt-2 text-xs leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                 {slot.virtue}
               </p>
-              <div className="mt-2.5 flex items-start gap-1.5 rounded-xl bg-[#FBF7EC] px-3 py-2 text-xs leading-relaxed text-[#15241F] dark:bg-[#0B1815] dark:text-[#E6E2D6]">
+              <div className="mt-2.5 flex items-start gap-1.5 rounded-xl bg-[#FBF7EC] px-3 py-2 text-xs leading-relaxed text-[#15241F] dark:bg-[#0A1815] dark:text-[#E6E2D6]">
                 <Sparkles
                   className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C9A033]"
                   aria-hidden="true"
@@ -670,7 +670,7 @@ export const DuaTimesAndIstikharaPanel: React.FC<
                   return (
                     <div
                       key={copyKey}
-                      className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0B1815]"
+                      className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 dark:border-white/10 dark:bg-[#0A1815]"
                     >
                       <p className="font-quran text-lg leading-[2] text-[#15241F] dark:text-[#F4EFE4]">
                         {d.text}

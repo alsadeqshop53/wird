@@ -549,7 +549,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                 <p className="text-xs font-bold text-[#15241F] sm:text-sm dark:text-[#F4EFE4]">
                   تذكير لطيف لحفظ سجلّك مدى الحياة
                 </p>
-                <p className="mt-0.5 text-xs text-[#586A63] dark:text-[#B4C4BE]">
+                <p className="mt-0.5 text-xs text-[#586A63] dark:text-[#B4C5BF]">
                   {backupReminder.daysSinceBackup !== null
                     ? `مرّ ${formatArabicNumber(backupReminder.daysSinceBackup)} يومًا على آخر نسخة احتياطية — احفظ نسخة جديدة على جهازك.`
                     : 'سجّلت أيامًا مباركة — ننصحك بتصدير نسخة احتياطية JSON لتطمئن على بياناتك.'}
@@ -608,7 +608,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 إجمالي التهليل
               </p>
@@ -620,7 +620,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 إجمالي الاستغفار
               </p>
@@ -632,7 +632,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 إجمالي الأذكار
               </p>
@@ -641,7 +641,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 أيام تامة
               </p>
@@ -650,7 +650,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 السلسلة الحالية
               </p>
@@ -659,7 +659,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 أطول سلسلة
               </p>
@@ -668,7 +668,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 فروض مسجّلة
               </p>
@@ -677,7 +677,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 أيام الصدقة
               </p>
@@ -686,7 +686,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 الصلاة على النبي ﷺ
               </p>
@@ -698,7 +698,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 ركعات السنن الرواتب
               </p>
@@ -710,7 +710,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 دقائق الخلوة والتركيز
               </p>
@@ -722,7 +722,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1714]/80">
+            <div className="rounded-2xl border border-[#E6DEC8]/75 bg-[#FAF6EC]/80 p-3.5 dark:border-white/8 dark:bg-[#0A1815]/80">
               <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
                 الصيام والسنن المهجورة
               </p>
@@ -750,7 +750,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               >
                 خريطة الالتزام (آخر {formatArabicNumber(heatmapRange)} يومًا)
               </h2>
-              <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                 اضغط على أي يوم لمعاينة تفاصيل عباداتك فيه
               </p>
             </div>
@@ -781,7 +781,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
             </div>
           </div>
 
-          <div className="mt-3 flex items-center gap-3 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+          <div className="mt-3 flex items-center gap-3 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-xs bg-[#2E9E6B]" aria-hidden="true" />
               <span>تمام</span>
@@ -814,7 +814,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                   ? 'bg-[#2E9E6B] text-white'
                   : day.status === 'partial'
                     ? 'bg-[#D4AF37]/85 text-[#0A1412]'
-                    : 'bg-[#EFEAE0] text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]';
+                    : 'bg-[#EFEAE0] text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#98ACA5]';
 
               return (
                 <button
@@ -826,7 +826,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     heatmapRange === 90 ? 'min-h-[32px] text-[10px]' : 'min-h-[44px] text-xs'
                   } ${colorClass} ${
                     isSelected
-                      ? 'ring-2 ring-[#14533D] ring-offset-2 ring-offset-white dark:ring-[#E9CE78] dark:ring-offset-[#111F1C]'
+                      ? 'ring-2 ring-[#14533D] ring-offset-2 ring-offset-white dark:ring-[#E9CE78] dark:ring-offset-[#0D1C19]'
                       : ''
                   } ${day.isToday ? 'border border-[#14533D] dark:border-[#E9CE78]' : ''}`}
                 >
@@ -839,7 +839,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
           {selectedDay && (
             <div
               data-testid="heatmap-selected-day-detail"
-              className="mt-4 space-y-2 border-t border-[#E5DEC9]/70 pt-3.5 text-xs text-[#5B6B65] tabular-nums dark:border-white/10 dark:text-[#9EB0AA]"
+              className="mt-4 space-y-2 border-t border-[#E5DEC9]/70 pt-3.5 text-xs text-[#5B6B65] tabular-nums dark:border-white/10 dark:text-[#98ACA5]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span>
@@ -952,7 +952,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     }}
                   />
                 </div>
-                <p className="text-xs text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                <p className="text-xs text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                   تم حفظ {formatArabicNumber(offlineProgress.cachedCount)} من{' '}
                   {formatArabicNumber(offlineProgress.total)} آية للقارئ المختار.
                 </p>
@@ -1084,7 +1084,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
             <button
               type="button"
               onClick={() => setShowResetHistoryModal(true)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-medium text-[#5B6B65] hover:bg-[#F2EEE7] hover:text-amber-700 dark:text-[#9EB0AA] dark:hover:bg-white/5 dark:hover:text-amber-300"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-medium text-[#5B6B65] hover:bg-[#F2EEE7] hover:text-amber-700 dark:text-[#98ACA5] dark:hover:bg-white/5 dark:hover:text-amber-300"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>بدء سجل يومي جديد من اليوم</span>
@@ -1095,7 +1095,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
         {/* Dedicated Serene Aqeedah & Tawakkul Card */}
         <section
           aria-labelledby="aqeedah-card-heading"
-          className="rounded-3xl border border-[#D4AF37]/30 bg-[#FAF8F5] p-6 dark:border-[#D4AF37]/25 dark:bg-[#0F1E1A]"
+          className="rounded-3xl border border-[#D4AF37]/30 bg-[#FAF8F5] p-6 dark:border-[#D4AF37]/25 dark:bg-[#0D1C19]"
         >
           <div className="flex items-center gap-2.5 text-[#14533D] dark:text-[#D4AF37]">
             <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -1108,7 +1108,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
             «{AQEEDAH_ANCHOR}»
           </p>
 
-          <p className="mt-3 text-sm leading-relaxed text-[#5B6B65] dark:text-[#C5D1CC]">
+          <p className="mt-3 text-sm leading-relaxed text-[#5B6B65] dark:text-[#B4C5BF]">
             الأذكار والقرآن الكريم أسبابٌ شرعيةٌ مباركة للتوكل على الله وحده،
             فالنفع والدفع والحفظ والشفاء بيد الله سبحانه وتعالى وحده لا شريك له،
             دون تعلّق بتمائم أو حُجب أو طقوس؛ بل بقلبٍ مطمئنٍ موقنٍ بوعد الله
@@ -1264,7 +1264,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
             {/* Reading Font Studio (4 Curated Arabic Fonts + Live Specimen + Size) */}
             <div
               data-testid="settings-reading-font-studio"
-              className="space-y-3 rounded-2xl border border-[#DFD5BC] bg-[#FAF6EC]/70 p-4 dark:border-[#E2C675]/20 dark:bg-[#0A1714]/75"
+              className="space-y-3 rounded-2xl border border-[#DFD5BC] bg-[#FAF6EC]/70 p-4 dark:border-[#E5C66F]/20 dark:bg-[#0A1815]/75"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
@@ -1284,13 +1284,13 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     fontSize: `${Math.min(30, Math.max(20, settings.quran_font_size))}px`,
                     lineHeight: 1.9,
                   }}
-                  className="text-[#124E39] dark:text-[#F2D98A]"
+                  className="text-[#124E39] dark:text-[#E9CE78]"
                 >
                   {activeReadingFont.sampleAyah}
                 </p>
                 <p
                   style={{ fontFamily: activeReadingFont.cssStack }}
-                  className="mt-1 text-sm text-[#4B5F58] dark:text-[#C5D3CE]"
+                  className="mt-1 text-sm text-[#4B5F58] dark:text-[#B4C5BF]"
                 >
                   {activeReadingFont.sampleDhikr}
                 </p>
@@ -1311,7 +1311,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                       className={`flex flex-col items-start justify-between rounded-2xl border p-3 text-right transition-all ${
                         selected
                           ? 'border-[#124E39] bg-[#124E39]/10 ring-1 ring-[#124E39]/25 dark:border-[#E5C66F] dark:bg-[#E5C66F]/12 dark:ring-[#E5C66F]/30'
-                          : 'border-[#E6DEC8] bg-white hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#11231F]'
+                          : 'border-[#E6DEC8] bg-white hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19]'
                       }`}
                     >
                       <div className="flex w-full items-center justify-between gap-2">
@@ -1340,7 +1340,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               </div>
 
               {/* Direct Quran / Dhikr Reading Size Stepper */}
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E6DEC8] bg-white px-3 py-2 dark:border-white/10 dark:bg-[#11231F]">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E6DEC8] bg-white px-3 py-2 dark:border-white/10 dark:bg-[#0D1C19]">
                 <span className="text-xs font-semibold text-[#586A63] dark:text-[#98ACA5]">
                   حجم خط المصحف والأذكار
                 </span>
@@ -1509,7 +1509,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     />
                     <span>صوت التسبيح الهادئ</span>
                   </p>
-                  <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     نقرة خشبية هادئة ونغمة لطيفة عند المحطات
                   </p>
                 </div>
@@ -1564,7 +1564,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                           className={`min-h-[34px] rounded-xl border text-xs font-bold transition-colors ${
                             active
                               ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                              : 'border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#98ACA5]'
+                              : 'border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                           }`}
                         >
                           {label}
@@ -1585,7 +1585,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     />
                     <span>الوضع المختصر لصفحة اليوم</span>
                   </p>
-                  <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     يعرض بطاقات اليوم الأساسية بشكل مضغوط وسريع
                   </p>
                 </div>
@@ -1619,7 +1619,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     />
                     <span>الاهتزاز الحسي عند التسبيح</span>
                   </p>
-                  <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     نبضة خفيفة عند كل ضغطة ومحطات ٣٣ و ٦٦ و ١٠٠
                   </p>
                 </div>
@@ -1651,7 +1651,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     />
                     <span>إبقاء الشاشة مضاءة أثناء القراءة</span>
                   </p>
-                  <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     تمنع انطفاء الشاشة تلقائيًا داخل المصحف والأذكار ووضع التركيز
                   </p>
                 </div>
@@ -1686,7 +1686,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     />
                     <span>تنبيه لطيف عند دخول وقت الصلاة</span>
                   </p>
-                  <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     ينبّهك بنغمة هادئة وإشعار محلي عند دخول الفروض حسب مدينتك
                   </p>
                 </div>
@@ -1722,7 +1722,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                       <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>الذكر التلقائي الهادئ على الشاشة</span>
                     </p>
-                    <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                       بطاقة ذكر لطيفة تظهر كل فترة تختارها لتعطر يومك بالذكر دون إزعاج
                     </p>
                   </div>
@@ -1761,7 +1761,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                           className={`min-h-[34px] rounded-xl border px-2 py-1 text-[11px] font-bold transition ${
                             active
                               ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                              : 'border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#98ACA5]'
+                              : 'border-[#E5DEC9] bg-white text-[#586A63] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                           }`}
                         >
                           {opt.label}
@@ -1783,7 +1783,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                           auto_dhikr_category: e.target.value as AutoDhikrCategory,
                         })
                       }
-                      className="min-h-[36px] flex-1 rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-xs font-bold text-[#15241F] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F4EFE4]"
+                      className="min-h-[36px] flex-1 rounded-xl border border-[#E5DEC9] bg-white px-2.5 text-xs font-bold text-[#15241F] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                     >
                       {(
                         Object.entries(AUTO_DHIKR_CATEGORY_LABELS) as Array<
@@ -1801,7 +1801,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     <button
                       type="button"
                       onClick={onOpenQuranRadio}
-                      className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-[#14533D]/35 bg-white px-3 py-1.5 text-xs font-bold text-[#14533D] transition hover:bg-[#14533D]/10 dark:border-[#D4AF37]/35 dark:bg-[#111F1C] dark:text-[#E9CE78]"
+                      className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-[#14533D]/35 bg-white px-3 py-1.5 text-xs font-bold text-[#14533D] transition hover:bg-[#14533D]/10 dark:border-[#D4AF37]/35 dark:bg-[#0D1C19] dark:text-[#E9CE78]"
                     >
                       <Radio className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>إذاعة القرآن المباشرة</span>
@@ -1822,7 +1822,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     />
                     <span>قفل الخصوصية برمز سري</span>
                   </p>
-                  <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     يحمي دفتر الأدعية، محاسبة النفس، دفتر التدبّر، ووصية المسلم
                   </p>
                 </div>
@@ -1927,7 +1927,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                   <p className="text-xs font-semibold text-[#16221E] dark:text-[#F3EFE6]">
                     قفل دفتر الأدعية وقائمة «بظهر الغيب»
                   </p>
-                  <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
                     {settings.privacy_pin_hash
                       ? 'يطلب الرمز السري عند فتح دفتر دعواتك الخاصة'
                       : 'فعّل الرمز السري أعلاه ليُطبّق القفل على الدفتر'}
@@ -1962,7 +1962,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                   <p className="text-sm font-semibold text-[#16221E] dark:text-[#F3EFE6]">
                     التذكيرات المحلية الذكية
                   </p>
-                  <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     تعمل محليًا بتوقيت القاهرة وتتخطى ما أتممته تلقائيًا
                   </p>
                 </div>
@@ -1990,7 +1990,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                 <div>
                   <label
                     htmlFor="morning-reminder-time"
-                    className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                    className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                   >
                     تنبيه الصبح
                   </label>
@@ -2007,7 +2007,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                 <div>
                   <label
                     htmlFor="evening-reminder-time"
-                    className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                    className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                   >
                     تنبيه آخر النهار
                   </label>
@@ -2024,7 +2024,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                 <div className="col-span-2">
                   <label
                     htmlFor="mulk-reminder-time"
-                    className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                    className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                   >
                     تنبيه سورة الملك قبل النوم (توقيت القاهرة)
                   </label>
@@ -2047,7 +2047,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     <p className="text-sm font-semibold text-[#16221E] dark:text-[#F3EFE6]">
                       تذكيرك الخاص
                     </p>
-                    <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                       وقت واسم تختارهما أنت — إشعار محلي هادئ يوميًا
                     </p>
                   </div>
@@ -2076,7 +2076,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     <div>
                       <label
                         htmlFor="custom-reminder-label"
-                        className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                        className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                       >
                         اسم التذكير
                       </label>
@@ -2095,7 +2095,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                     <div>
                       <label
                         htmlFor="custom-reminder-time"
-                        className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                        className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                       >
                         وقت التذكير
                       </label>
@@ -2118,7 +2118,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
                   <p className="text-sm font-semibold text-[#16221E] dark:text-[#F3EFE6]">
                     تذكير الاستغفار اللطيف
                   </p>
-                  <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     الساعة ١١:٠٠ صباحًا و ٨:٠٠ مساءً بتوقيت القاهرة
                   </p>
                 </div>
@@ -2175,7 +2175,7 @@ export const RecordAndSettingsView: React.FC<RecordAndSettingsViewProps> = ({
               {notificationStatusMessage && (
                 <p
                   role="status"
-                  className="rounded-xl bg-[#FAF8F5] px-3 py-2 text-xs text-[#586A63] dark:bg-[#0A1412] dark:text-[#C5D1CC]"
+                  className="rounded-xl bg-[#FAF8F5] px-3 py-2 text-xs text-[#586A63] dark:bg-[#0A1412] dark:text-[#B4C5BF]"
                 >
                   {notificationStatusMessage}
                 </p>

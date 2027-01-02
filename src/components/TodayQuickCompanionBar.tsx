@@ -130,8 +130,8 @@ export const TodayQuickCompanionBar: React.FC<TodayQuickCompanionBarProps> = ({
                   onClick={() => onToggleFardPrayer(p.key)}
                   className={`flex min-h-[44px] items-center justify-center gap-1 rounded-xl border px-1 text-xs font-bold whitespace-nowrap transition-colors ${
                     done
-                      ? 'border-[#2E9E6B] bg-[#2E9E6B]/14 text-[#14533D] dark:border-[#4AD295]/55 dark:bg-[#2E9E6B]/16 dark:text-[#57DC9F]'
-                      : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#4E615A] hover:border-[#D4AF37]/55 dark:border-white/10 dark:bg-[#0A1613] dark:text-[#C5D1CC]'
+                      ? 'border-[#2E9E6B] bg-[#2E9E6B]/14 text-[#14533D] dark:border-[#4AD295]/55 dark:bg-[#2E9E6B]/16 dark:text-[#4AD295]'
+                      : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#4E615A] hover:border-[#D4AF37]/55 dark:border-white/10 dark:bg-[#0A1815] dark:text-[#B4C5BF]'
                   }`}
                 >
                   {done && <Check className="h-3 w-3 shrink-0" aria-hidden="true" />}
@@ -171,7 +171,7 @@ export const TodayQuickCompanionBar: React.FC<TodayQuickCompanionBarProps> = ({
                   } ${
                     done
                       ? 'border-[#D4AF37] bg-[#D4AF37]/16 text-[#14533D] dark:border-[#E5C66F]/60 dark:text-[#E9CE78]'
-                      : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#4E615A] hover:border-[#D4AF37]/55 dark:border-white/10 dark:bg-[#0A1613] dark:text-[#C5D1CC]'
+                      : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#4E615A] hover:border-[#D4AF37]/55 dark:border-white/10 dark:bg-[#0A1815] dark:text-[#B4C5BF]'
                   }`}
                 >
                   {done && <Check className="h-3 w-3 shrink-0" aria-hidden="true" />}
@@ -186,7 +186,7 @@ export const TodayQuickCompanionBar: React.FC<TodayQuickCompanionBarProps> = ({
       {/* Row 2 & 3: Daily Intention Renewal Strip + Quick Shortcuts */}
       {!compact && (
         <>
-          <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#FAF8F4] p-3 dark:border-[#E5C66F]/16 dark:bg-[#091512]/80">
+          <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#FAF8F4] p-3 dark:border-[#E5C66F]/16 dark:bg-[#081512]/80">
             <div className="flex flex-wrap items-start justify-between gap-2.5">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#14533D] dark:text-[#E9CE78]">
@@ -196,7 +196,7 @@ export const TodayQuickCompanionBar: React.FC<TodayQuickCompanionBarProps> = ({
                 <p className="mt-1 text-xs leading-relaxed text-[#16221E] dark:text-[#E6EAE8]">
                   {activeIntention.intentionPhrase}
                 </p>
-                <p className="font-quran mt-1 text-xs text-[#54665F] dark:text-[#A4B7B0]">
+                <p className="font-quran mt-1 text-xs text-[#54665F] dark:text-[#98ACA5]">
                   {activeIntention.hadithAnchor}
                 </p>
               </div>
@@ -232,7 +232,7 @@ export const TodayQuickCompanionBar: React.FC<TodayQuickCompanionBarProps> = ({
                       className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3 py-2 text-right text-xs font-semibold transition-colors ${
                         selected
                           ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                          : 'border-[#E5DEC9] bg-white text-[#16221E] hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#111F1C] dark:text-[#DCE4E0]'
+                          : 'border-[#E5DEC9] bg-white text-[#16221E] hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#DCE4E0]'
                       }`}
                     >
                       <span>{opt.title}</span>
@@ -249,14 +249,14 @@ export const TodayQuickCompanionBar: React.FC<TodayQuickCompanionBarProps> = ({
             <button
               type="button"
               onClick={onJumpToAdhkar}
-              className="flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#E5DEC9] bg-white px-3 py-2 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
+              className="flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#E5DEC9] bg-white px-3 py-2 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19]"
             >
               <Library className="h-4 w-4 shrink-0 text-[#14533D] dark:text-[#D4AF37]" aria-hidden="true" />
               <div className="min-w-0">
                 <p className="truncate text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   أذكار اليوم
                 </p>
-                <p className="truncate text-[10px] text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                <p className="truncate text-[10px] text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                   صباح {formatArabicNumber(morningAdhkarDone.done)}/{formatArabicNumber(morningAdhkarDone.total)} · مساء {formatArabicNumber(eveningAdhkarDone.done)}/{formatArabicNumber(eveningAdhkarDone.total)}
                 </p>
               </div>
@@ -265,14 +265,14 @@ export const TodayQuickCompanionBar: React.FC<TodayQuickCompanionBarProps> = ({
             <button
               type="button"
               onClick={onJumpToQuran}
-              className="flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#E5DEC9] bg-white px-3 py-2 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
+              className="flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#E5DEC9] bg-white px-3 py-2 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19]"
             >
               <BookMarked className="h-4 w-4 shrink-0 text-[#14533D] dark:text-[#D4AF37]" aria-hidden="true" />
               <div className="min-w-0">
                 <p className="truncate text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   ورد القرآن
                 </p>
-                <p className="truncate text-[10px] text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                <p className="truncate text-[10px] text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                   ص {formatArabicNumber(khatmah.currentPage)} · {formatArabicNumber(khatmahTodayDone)}/٥ صلوات
                 </p>
               </div>
@@ -285,7 +285,7 @@ export const TodayQuickCompanionBar: React.FC<TodayQuickCompanionBarProps> = ({
               className={`flex min-h-[46px] items-center gap-2 rounded-2xl border px-3 py-2 text-right transition-colors ${
                 isFriday
                   ? 'border-[#D4AF37] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/18'
-                  : 'border-[#E5DEC9] bg-white hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]'
+                  : 'border-[#E5DEC9] bg-white hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19]'
               }`}
             >
               <Sun className="h-4 w-4 shrink-0 text-[#C9A033] dark:text-[#E9CE78]" aria-hidden="true" />
@@ -293,7 +293,7 @@ export const TodayQuickCompanionBar: React.FC<TodayQuickCompanionBarProps> = ({
                 <p className="truncate text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   ركن الجمعة
                 </p>
-                <p className="truncate text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">
+                <p className="truncate text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
                   {isFriday ? 'اليوم جمعة — الكهف والدعاء' : 'الكهف وساعة الإجابة'}
                 </p>
               </div>
@@ -307,19 +307,19 @@ export const TodayQuickCompanionBar: React.FC<TodayQuickCompanionBarProps> = ({
               className={`flex min-h-[46px] items-center gap-2 rounded-2xl border px-3 py-2 text-right transition-colors ${
                 prayerAlertEnabled
                   ? 'border-[#2E9E6B]/45 bg-[#2E9E6B]/10'
-                  : 'border-[#E5DEC9] bg-white hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]'
+                  : 'border-[#E5DEC9] bg-white hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19]'
               }`}
             >
               {prayerAlertEnabled ? (
                 <Bell className="h-4 w-4 shrink-0 text-[#14533D] dark:text-[#4AD295]" aria-hidden="true" />
               ) : (
-                <BellOff className="h-4 w-4 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]" aria-hidden="true" />
+                <BellOff className="h-4 w-4 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]" aria-hidden="true" />
               )}
               <div className="min-w-0">
                 <p className="truncate text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   تنبيه الأذان
                 </p>
-                <p className="truncate text-[10px] text-[#5B6B65] dark:text-[#9EB0AA]">
+                <p className="truncate text-[10px] text-[#5B6B65] dark:text-[#98ACA5]">
                   {prayerAlertEnabled ? 'مُفعّل بهدوء' : 'اضغط للتفعيل'}
                 </p>
               </div>

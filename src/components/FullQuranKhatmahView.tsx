@@ -705,7 +705,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                     }}
                     placeholder="ابحث باسم سورة أو كلمة..."
                     aria-label="ابحث في سور وآيات القرآن الكريم"
-                    className="min-h-[44px] w-full rounded-2xl border border-[#E4DAC2] bg-[#FBF8F1] pr-10 pl-3 text-sm text-[#15241F] dark:border-white/10 dark:bg-[#0B1815] dark:text-[#F4EFE4]"
+                    className="min-h-[44px] w-full rounded-2xl border border-[#E4DAC2] bg-[#FBF8F1] pr-10 pl-3 text-sm text-[#15241F] dark:border-white/10 dark:bg-[#0A1815] dark:text-[#F4EFE4]"
                   />
                 </div>
                 <button
@@ -732,7 +732,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
             {verseSearchRanFor && (
               <div
                 data-testid="quran-verse-search-results"
-                className="mt-4 rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 dark:bg-[#0B1916]"
+                className="mt-4 rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 dark:bg-[#0A1815]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
@@ -765,7 +765,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                         onClick={() =>
                           openSurahAt(hit.surahNumber, hit.ayahNumber)
                         }
-                        className="block w-full rounded-xl border border-[#E4DAC2] bg-white p-3 text-right transition-colors hover:border-[#D4AF37] dark:border-white/10 dark:bg-[#10211D]"
+                        className="block w-full rounded-xl border border-[#E4DAC2] bg-white p-3 text-right transition-colors hover:border-[#D4AF37] dark:border-white/10 dark:bg-[#0D1C19]"
                       >
                         <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#124E39] dark:text-[#E5C66F]">
                           <span>
@@ -797,7 +797,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                       onClick={() => setSurahFilter(chip.id)}
                       className={`min-h-[34px] rounded-xl border px-3 text-xs font-bold transition-colors ${
                         active
-                          ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                          ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                           : 'btn-secondary'
                       }`}
                     >
@@ -854,7 +854,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                       type="button"
                       data-testid={`surah-item-${surah.number}`}
                       onClick={() => openSurahAt(surah.number)}
-                      className="flex min-h-[66px] items-center justify-between gap-3 rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] px-4 py-3 text-right transition-all hover:border-[#D4AF37]/60 hover:bg-[#F3EDE0] dark:border-white/10 dark:bg-[#0B1815] dark:hover:bg-[#11241F]"
+                      className="flex min-h-[66px] items-center justify-between gap-3 rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] px-4 py-3 text-right transition-all hover:border-[#D4AF37]/60 hover:bg-[#F3EDE0] dark:border-white/10 dark:bg-[#0A1815] dark:hover:bg-[#11241F]"
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#124E39]/10 text-xs font-bold text-[#124E39] tabular-nums dark:bg-[#D4AF37]/15 dark:text-[#E5C66F]">
@@ -866,7 +866,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                               سورة {surah.name}
                             </p>
                             {hifz?.status === 'memorized' && (
-                              <span className="shrink-0 rounded-md bg-[#2E9E6B]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#124E39] dark:text-[#6EE7A8]">
+                              <span className="shrink-0 rounded-md bg-[#2E9E6B]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#124E39] dark:text-[#4AD295]">
                                 محفوظة
                               </span>
                             )}
@@ -878,7 +878,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                             {isOfflineCached && (
                               <span
                                 title="نص السورة محفوظ على جهازك بدون إنترنت"
-                                className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-[#124E39]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#124E39] dark:bg-[#2E9E6B]/18 dark:text-[#6EE7A8]"
+                                className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-[#124E39]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#124E39] dark:bg-[#2E9E6B]/18 dark:text-[#4AD295]"
                               >
                                 <Check className="h-2.5 w-2.5" aria-hidden="true" />
                                 <span>أوفلاين</span>
@@ -971,7 +971,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                     type="button"
                     data-testid={`juz-item-${juz.juz}`}
                     onClick={() => openSurahAt(juz.startSurah, juz.startAyah)}
-                    className="flex min-h-[78px] flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 text-right transition-all hover:border-[#D4AF37]/65 hover:bg-[#F3EDE0] dark:border-white/10 dark:bg-[#0B1815] dark:hover:bg-[#11241F]"
+                    className="flex min-h-[78px] flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 text-right transition-all hover:border-[#D4AF37]/65 hover:bg-[#F3EDE0] dark:border-white/10 dark:bg-[#0A1815] dark:hover:bg-[#11241F]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-2">
@@ -1009,7 +1009,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                   type="button"
                   data-testid={`hizb-item-${h.hizb}`}
                   onClick={() => openSurahAt(h.surahNumber)}
-                  className="flex min-h-[72px] flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 text-right transition-all hover:border-[#D4AF37]/65 hover:bg-[#F3EDE0] dark:border-white/10 dark:bg-[#0B1815] dark:hover:bg-[#11241F]"
+                  className="flex min-h-[72px] flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-3.5 text-right transition-all hover:border-[#D4AF37]/65 hover:bg-[#F3EDE0] dark:border-white/10 dark:bg-[#0A1815] dark:hover:bg-[#11241F]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2">
@@ -1054,7 +1054,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-4 sm:grid-cols-2 dark:bg-[#0B1916]">
+          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#D4AF37]/30 bg-[#FBF7EC] p-4 sm:grid-cols-2 dark:bg-[#0A1815]">
             <div className="space-y-2.5">
               <label className="block text-xs font-bold text-[#15241F] dark:text-[#F4EFE4]">
                 رقم الصفحة (١ إلى ٦٠٤):
@@ -1071,7 +1071,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                     );
                     setPageInput(n);
                   }}
-                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E4DAC2] bg-white px-4 text-lg font-bold tabular-nums text-[#15241F] dark:border-white/15 dark:bg-[#11231F] dark:text-[#F4EFE4]"
+                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E4DAC2] bg-white px-4 text-lg font-bold tabular-nums text-[#15241F] dark:border-white/15 dark:bg-[#0D1C19] dark:text-[#F4EFE4]"
                 />
               </label>
 
@@ -1086,7 +1086,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
               />
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#10211D]">
+            <div className="flex flex-col justify-between rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]">
               <div>
                 <p className="text-xs font-semibold text-[#586A63] dark:text-[#98ACA5]">
                   الموافق لصفحة {formatArabicNumber(pageInput)}
@@ -1179,7 +1179,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
               </span>
             </div>
 
-            <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[#ECE5D5] dark:bg-[#081311]">
+            <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[#ECE5D5] dark:bg-[#081512]">
               <div
                 className="h-full rounded-full bg-gradient-to-l from-[#14533D] to-[#2E9E6B] transition-[width] duration-200 dark:from-[#E5C66F] dark:to-[#C9A033]"
                 style={{ width: `${Math.min(100, hifzSummary.percentage)}%` }}
@@ -1187,18 +1187,18 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
             </div>
 
             <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
-              <div className="rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] p-3 dark:border-white/10 dark:bg-[#0B1815]">
+              <div className="rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] p-3 dark:border-white/10 dark:bg-[#0A1815]">
                 <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
                   سور محفوظة
                 </p>
                 <p
                   data-testid="hifz-memorized-count"
-                  className="mt-1 text-lg font-bold text-[#124E39] tabular-nums dark:text-[#6EE7A8]"
+                  className="mt-1 text-lg font-bold text-[#124E39] tabular-nums dark:text-[#4AD295]"
                 >
                   {formatArabicNumber(hifzSummary.memorizedSurahs)}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] p-3 dark:border-white/10 dark:bg-[#0B1815]">
+              <div className="rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] p-3 dark:border-white/10 dark:bg-[#0A1815]">
                 <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
                   قيد الحفظ
                 </p>
@@ -1206,7 +1206,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                   {formatArabicNumber(hifzSummary.inProgressSurahs)}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] p-3 dark:border-white/10 dark:bg-[#0B1815]">
+              <div className="rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] p-3 dark:border-white/10 dark:bg-[#0A1815]">
                 <p className="text-[11px] text-[#586A63] dark:text-[#98ACA5]">
                   آيات محفوظة
                 </p>
@@ -1229,7 +1229,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                       اقتراح مراجعة اليوم: سورة{' '}
                       {hifzSummary.recommendedReviewSurah.name}
                     </p>
-                    <p className="text-[#586A63] dark:text-[#B4C4BE]">
+                    <p className="text-[#586A63] dark:text-[#B4C5BF]">
                       أقدم سورة محفوظة في سجل مراجعتك لتثبيت الحفظ
                     </p>
                   </div>
@@ -1262,7 +1262,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                     قيد الحفظ
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <span className="h-2.5 w-2.5 rounded-sm border border-[#D7CCB4] bg-[#FBF8F1] dark:border-white/20 dark:bg-[#0B1815]" />
+                    <span className="h-2.5 w-2.5 rounded-sm border border-[#D7CCB4] bg-[#FBF8F1] dark:border-white/20 dark:bg-[#0A1815]" />
                     لم تبدأ
                   </span>
                 </div>
@@ -1276,10 +1276,10 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                   const rec = hifzProgress[surah.number];
                   const cellClass =
                     rec?.status === 'memorized'
-                      ? 'border-[#2E9E6B]/60 bg-[#2E9E6B]/20 text-[#124E39] dark:text-[#6EE7A8]'
+                      ? 'border-[#2E9E6B]/60 bg-[#2E9E6B]/20 text-[#124E39] dark:text-[#4AD295]'
                       : rec?.status === 'in_progress'
-                        ? 'border-[#D4AF37]/60 bg-[#D4AF37]/20 text-[#8C6A10] dark:text-[#F4D983]'
-                        : 'border-[#E6DEC8] bg-[#FBF8F1] text-[#586A63] hover:border-[#D4AF37] dark:border-white/10 dark:bg-[#0B1815] dark:text-[#98ACA5]';
+                        ? 'border-[#D4AF37]/60 bg-[#D4AF37]/20 text-[#8C6A10] dark:text-[#E9CE78]'
+                        : 'border-[#E6DEC8] bg-[#FBF8F1] text-[#586A63] hover:border-[#D4AF37] dark:border-white/10 dark:bg-[#0A1815] dark:text-[#98ACA5]';
                   return (
                     <button
                       key={surah.number}
@@ -1333,7 +1333,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                     onClick={() => setAnnotationFilter(opt.id)}
                     className={`min-h-[34px] rounded-xl border px-3 text-xs font-bold ${
                       annotationFilter === opt.id
-                        ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                        ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                         : 'btn-secondary'
                     }`}
                   >
@@ -1344,7 +1344,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
             </div>
 
             {filteredAnnotations.length === 0 ? (
-              <div className="mt-5 rounded-2xl border border-dashed border-[#D4AF37]/35 bg-[#FBF8F1] p-6 text-center dark:bg-[#0B1815]">
+              <div className="mt-5 rounded-2xl border border-dashed border-[#D4AF37]/35 bg-[#FBF8F1] p-6 text-center dark:bg-[#0A1815]">
                 <Bookmark
                   className="mx-auto h-7 w-7 text-[#C9A033] opacity-70"
                   aria-hidden="true"
@@ -1366,7 +1366,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                     <article
                       key={ann.id}
                       data-testid={`saved-annotation-${ann.id}`}
-                      className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 dark:border-white/10 dark:bg-[#0B1815]"
+                      className="rounded-2xl border border-[#E6DEC8] bg-[#FBF8F1] p-4 dark:border-white/10 dark:bg-[#0A1815]"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <button
@@ -1420,7 +1420,7 @@ export const FullQuranKhatmahView: React.FC<FullQuranKhatmahViewProps> = ({
                       </p>
 
                       {ann.note && (
-                        <p className="mt-2 rounded-xl border border-[#D4AF37]/25 bg-white px-3 py-2 text-xs leading-[1.85] text-[#4E6059] dark:bg-[#10211D] dark:text-[#D9E2DE]">
+                        <p className="mt-2 rounded-xl border border-[#D4AF37]/25 bg-white px-3 py-2 text-xs leading-[1.85] text-[#4E6059] dark:bg-[#0D1C19] dark:text-[#D9E2DE]">
                           {ann.note}
                         </p>
                       )}

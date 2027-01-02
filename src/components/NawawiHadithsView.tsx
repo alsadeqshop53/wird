@@ -73,13 +73,13 @@ export const NawawiHadithsView: React.FC<NawawiHadithsViewProps> = ({
               الأربعون النووية الكاملة ({formatArabicNumber(totalCount)} حديثًا)
             </h2>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#5B6B65] sm:text-sm dark:text-[#9EB0AA]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#5B6B65] sm:text-sm dark:text-[#98ACA5]">
             أعظم جوامع كلم النبي ﷺ في أصول الدين والأخلاق وتزكية النفس، مرتّبة بالشرح الميسّر والفوائد العملية مع متابعة دراستك لكل حديث.
           </p>
         </div>
 
         <div className="text-left">
-          <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">المُتعلَّم</p>
+          <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">المُتعلَّم</p>
           <p
             data-testid="nawawi-studied-count"
             className="text-xl font-bold text-[#14533D] tabular-nums dark:text-[#D4AF37]"
@@ -120,7 +120,7 @@ export const NawawiHadithsView: React.FC<NawawiHadithsViewProps> = ({
               className={`min-h-[40px] rounded-xl px-3.5 text-xs font-bold whitespace-nowrap transition-colors ${
                 filter === tab.key
                   ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                  : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
               }`}
             >
               {tab.label}
@@ -130,7 +130,7 @@ export const NawawiHadithsView: React.FC<NawawiHadithsViewProps> = ({
 
         <div className="relative w-full sm:w-72">
           <Search
-            className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#9EB0AA]"
+            className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#98ACA5]"
             aria-hidden="true"
           />
           <input
@@ -147,7 +147,7 @@ export const NawawiHadithsView: React.FC<NawawiHadithsViewProps> = ({
 
       {/* List */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
+        <div className="rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#98ACA5]">
           لا يوجد حديث مطابق لبحثك أو الفلتر المختار حاليًا.
         </div>
       ) : (
@@ -172,7 +172,7 @@ export const NawawiHadithsView: React.FC<NawawiHadithsViewProps> = ({
                 className={`rounded-2xl border transition-colors ${
                   isOpen
                     ? 'border-[#D4AF37]/45 bg-[#FAF8F5] dark:bg-[#0A1412]/80'
-                    : 'border-[#E5DEC9] bg-white dark:border-white/10 dark:bg-[#0F1B18]'
+                    : 'border-[#E5DEC9] bg-white dark:border-white/10 dark:bg-[#0D1C19]'
                 }`}
               >
                 <button
@@ -200,21 +200,21 @@ export const NawawiHadithsView: React.FC<NawawiHadithsViewProps> = ({
                       <h3 className="text-sm font-bold text-[#16221E] sm:text-base dark:text-[#F3EFE6]">
                         {hadith.title}
                       </h3>
-                      <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                      <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                         {hadith.narrator} · {hadith.source}
                       </p>
                     </div>
                   </div>
                   {isOpen ? (
-                    <ChevronUp className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]" />
+                    <ChevronUp className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]" />
                   ) : (
-                    <ChevronDown className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]" />
+                    <ChevronDown className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]" />
                   )}
                 </button>
 
                 {isOpen && (
                   <div className="animate-panel-enter space-y-4 border-t border-[#E5DEC9]/75 px-4 pt-4 pb-5 sm:px-5 dark:border-white/10">
-                    <div className="rounded-2xl border border-[#D4AF37]/30 bg-white px-4 py-3.5 dark:bg-[#101F1C]">
+                    <div className="rounded-2xl border border-[#D4AF37]/30 bg-white px-4 py-3.5 dark:bg-[#0D1C19]">
                       <p className="font-quran text-lg leading-[2] text-[#16221E] sm:text-xl dark:text-[#E9CE78]">
                         «{hadith.text}»
                       </p>

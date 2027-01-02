@@ -298,7 +298,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                 وصية المسلم ودفتر الديون والأمانات
               </h2>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
               «ما حق امرئ مسلم له شيء يوصي فيه يبيت ليلتين إلا ووصيته مكتوبة
               عنده» — محفوظة بخصوصية تامة على جهازك فقط.
             </p>
@@ -347,7 +347,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="wasiyyah-message-input"
-              className="block text-xs font-bold text-[#5B6B65] dark:text-[#9EB0AA]"
+              className="block text-xs font-bold text-[#5B6B65] dark:text-[#98ACA5]"
             >
               رسالتي ووصيتي لأهلي
             </label>
@@ -388,7 +388,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                 onChange={(e) => setExecutorNameDraft(e.target.value)}
                 aria-label="اسم الوصي المؤتمن"
                 placeholder="اسم الوصيّ المؤتمن (أخي / زوجتي / صديق ثقة)"
-                className="min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                className="min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
               />
               <input
                 type="text"
@@ -398,7 +398,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                 onChange={(e) => setExecutorPhoneDraft(e.target.value)}
                 aria-label="رقم تواصل الوصي"
                 placeholder="رقم الهاتف أو وسيلة التواصل (اختياري)"
-                className="min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                className="min-h-[40px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
               />
             </div>
             <textarea
@@ -409,7 +409,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
               onChange={(e) => setDigitalNotesDraft(e.target.value)}
               aria-label="ملاحظات الحسابات الرقمية والأوراق المهمة"
               placeholder="ملاحظة عن مكان الأوراق المهمة، الحسابات البنكية أو الرقمية، وما يُغلق منها..."
-              className="mt-2.5 w-full rounded-xl border border-[#E5DEC9] bg-white p-2.5 text-xs leading-relaxed text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+              className="mt-2.5 w-full rounded-xl border border-[#E5DEC9] bg-white p-2.5 text-xs leading-relaxed text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
             />
           </div>
 
@@ -434,7 +434,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
             <h3 className="font-bold text-[#16221E] dark:text-[#F3EFE6]">
               إضافة دَين أو أمانة أو وصية
             </h3>
-            <span className="text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+            <span className="text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
               قائمة حاليًا: {formatArabicNumber(unsettledCount)}
             </span>
           </div>
@@ -448,7 +448,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                 className={`min-h-[36px] rounded-xl border px-3 text-xs font-semibold transition-colors ${
                   kind === k
                     ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                    : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                 }`}
               >
                 {KIND_META[k].short}
@@ -460,7 +460,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
             <div>
               <label
                 htmlFor="wasiyyah-person"
-                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 الاسم / الجهة
               </label>
@@ -480,7 +480,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
             <div>
               <label
                 htmlFor="wasiyyah-detail"
-                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 المبلغ أو تفاصيل الأمانة
               </label>
@@ -542,7 +542,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                     className={`min-h-[34px] rounded-xl px-3 text-[11px] font-bold transition-colors ${
                       statusFilter === val
                         ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                        : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                        : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                     }`}
                   >
                     {label}
@@ -568,7 +568,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
             </div>
 
             {filteredItems.length === 0 ? (
-              <p className="mt-3 text-center text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="mt-3 text-center text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                 لا توجد بنود مطابقة للتصفية الحالية.
               </p>
             ) : (
@@ -596,7 +596,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                                 className={`min-h-[32px] rounded-lg border px-2.5 text-[11px] font-bold ${
                                   editKind === k
                                     ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                                    : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                                    : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                                 }`}
                               >
                                 {KIND_META[k].short}
@@ -609,14 +609,14 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                               value={editPerson}
                               onChange={(e) => setEditPerson(e.target.value)}
                               aria-label="تعديل الاسم"
-                              className="min-h-[38px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                              className="min-h-[38px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                             />
                             <input
                               type="text"
                               value={editDetail}
                               onChange={(e) => setEditDetail(e.target.value)}
                               aria-label="تعديل التفاصيل"
-                              className="min-h-[38px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                              className="min-h-[38px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                             />
                           </div>
                           <input
@@ -625,7 +625,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                             onChange={(e) => setEditNotes(e.target.value)}
                             aria-label="تعديل الملاحظة"
                             placeholder="ملاحظة اختيارية..."
-                            className="min-h-[38px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                            className="min-h-[38px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                           />
                           <div className="flex items-center gap-2">
                             <button
@@ -658,7 +658,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                               {item.personName} · {item.amountOrDetail}
                             </p>
                             {item.notes && (
-                              <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                              <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                                 {item.notes}
                               </p>
                             )}
@@ -671,7 +671,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                               className={`inline-flex min-h-[36px] items-center gap-1 rounded-xl px-2.5 text-xs font-semibold ${
                                 item.settled
                                   ? 'bg-[#2E9E6B]/20 text-[#14533D] dark:text-[#4AD295]'
-                                  : 'border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                                  : 'border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                               }`}
                             >
                               <CheckCircle2
@@ -687,7 +687,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                               data-testid="wasiyyah-edit-item-btn"
                               onClick={() => startEditItem(item)}
                               aria-label={`تعديل بند ${item.personName}`}
-                              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-black/5 dark:text-[#9EB0AA] dark:hover:bg-white/10"
+                              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:bg-black/5 dark:text-[#98ACA5] dark:hover:bg-white/10"
                             >
                               <Pencil className="h-4 w-4" aria-hidden="true" />
                             </button>
@@ -695,7 +695,7 @@ export const WasiyyahLedgerCard: React.FC<WasiyyahLedgerCardProps> = ({
                               type="button"
                               onClick={() => handleDeleteItem(item.id)}
                               aria-label={`حذف بند ${item.personName}`}
-                              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:text-red-500 dark:text-[#9EB0AA]"
+                              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5B6B65] hover:text-red-500 dark:text-[#98ACA5]"
                             >
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </button>

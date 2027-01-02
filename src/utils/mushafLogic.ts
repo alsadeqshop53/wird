@@ -217,7 +217,7 @@ export const MUSHAF_PAPER_META: Record<
     label: 'المظهر الحالي',
     swatchStyle: 'bg-gradient-to-br from-[#F9F6EE] to-[#0F1F1C]',
     surfaceClass:
-      'bg-[#FFFDF8] border-[#DFD3B3] dark:bg-[#0D1B18] dark:border-[#D4AF37]/25',
+      'bg-[#FFFDF8] border-[#DFD3B3] dark:bg-[#0D1C19] dark:border-[#D4AF37]/25',
     textClass: 'text-[#15241F] dark:text-[#F4EFE4]',
     accentClass: 'text-[#124E39] dark:text-[#E5C66F]',
     mutedClass: 'text-[#586A63] dark:text-[#98ACA5]',

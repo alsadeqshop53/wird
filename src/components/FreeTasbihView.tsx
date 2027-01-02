@@ -259,7 +259,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
             type="button"
             data-testid="open-blind-tap-tasbih-btn"
             onClick={() => setBlindTapOpen(true)}
-            className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#C9A033]/35 bg-[#C9A033]/10 px-3 text-xs font-bold whitespace-nowrap text-[#8C6A14] transition hover:bg-[#C9A033]/20 dark:border-[#E5C66F]/30 dark:bg-[#E5C66F]/12 dark:text-[#F5DC8B]"
+            className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#C9A033]/35 bg-[#C9A033]/10 px-3 text-xs font-bold whitespace-nowrap text-[#8C6A14] transition hover:bg-[#C9A033]/20 dark:border-[#E5C66F]/30 dark:bg-[#E5C66F]/12 dark:text-[#E9CE78]"
           >
             <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
             <span>مسبحة صامتة</span>
@@ -275,7 +275,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
         {/* Tone Selector Strip */}
         {onChangeTasbihTone && (
           <div className="sanctuary-card flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2 lg:shrink-0">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
               {tasbihTone === 'silent' ? (
                 <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
               ) : (
@@ -300,7 +300,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                     className={`min-h-[34px] rounded-xl px-3 text-xs font-bold whitespace-nowrap transition-colors ${
                       active
                         ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                        : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                        : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                     }`}
                   >
                     {opt.label}
@@ -325,7 +325,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                   <h2 className="text-base font-bold text-[#16221E] sm:text-lg dark:text-[#F3EFE6]">
                     تسبيح دُبر الصلوات التلقائي
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     ينتقل تلقائيًا بين التسبيح والتحميد والتكبير وختام المائة
                   </p>
                 </div>
@@ -358,7 +358,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                           ? 'border-[#2E9E6B]/40 bg-[#2E9E6B]/12 text-[#14533D] dark:text-[#4AD295]'
                           : isCurrent
                             ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37]/15 dark:text-[#E9CE78]'
-                            : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                            : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                       }`}
                     >
                       <p className="text-xs font-bold">{step.shortLabel}</p>
@@ -380,7 +380,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                 >
                   {currentPpStep.text}
                 </p>
-                <p className="mx-auto mt-1 max-w-xl text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                <p className="mx-auto mt-1 max-w-xl text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                   {currentPpStep.virtue}
                 </p>
               </div>
@@ -394,7 +394,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                 onClick={handleTapPostPrayer}
                 disabled={ppCompleted}
                 aria-label={`تسبيح بعد الصلاة — ${currentPpStep.shortLabel}، الإجمالي ${ppTotalDone} من ١٠٠`}
-                className={`touch-manipulation group flex w-full items-center gap-3.5 rounded-2xl border border-[#DFD5BC]/90 bg-[#FAF7F0] px-4 py-3.5 text-right transition-all duration-150 hover:border-[#C9A033]/55 focus-visible:outline-2 focus-visible:outline-[#D4AF37] active:scale-[0.985] disabled:cursor-default dark:border-[#E5C66F]/18 dark:bg-[#0B1916] ${
+                className={`touch-manipulation group flex w-full items-center gap-3.5 rounded-2xl border border-[#DFD5BC]/90 bg-[#FAF7F0] px-4 py-3.5 text-right transition-all duration-150 hover:border-[#C9A033]/55 focus-visible:outline-2 focus-visible:outline-[#D4AF37] active:scale-[0.985] disabled:cursor-default dark:border-[#E5C66F]/18 dark:bg-[#0A1815] ${
                   pulseRing ? 'scale-[0.99]' : ''
                 }`}
               >
@@ -436,7 +436,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                     >
                       {formatArabicNumber(ppTotalDone)}
                     </span>
-                    <span className="mt-1 text-[10px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                    <span className="mt-1 text-[10px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                       من ١٠٠
                     </span>
                   </div>
@@ -446,7 +446,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                   <p className="text-sm font-bold text-[#14533D] dark:text-[#E9CE78]">
                     {ppCompleted ? 'تقبّل الله صلاتك ✓' : 'اضغط للتسبيح والانتقال'}
                   </p>
-                  <p className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                  <p className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                     {currentPpStep.shortLabel}:{' '}
                     {formatArabicNumber(ppCompleted ? currentPpStep.target : ppStepCount)} /{' '}
                     {formatArabicNumber(currentPpStep.target)}
@@ -492,7 +492,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                 <h2 className="text-base font-bold text-[#16221E] sm:text-lg dark:text-[#F3EFE6]">
                   السبحة الإلكترونية الحرة
                 </h2>
-                <p className="mt-0.5 text-xs text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                <p className="mt-0.5 text-xs text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                   مجموع تسبيحاتك الكلي: {formatArabicNumber(totalAllDhikr)} تسبيحة
                 </p>
               </div>
@@ -529,7 +529,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                               preset.target
                             );
                           }}
-                          className="min-h-[36px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs font-semibold text-[#16221E] transition-colors hover:border-[#D4AF37] disabled:opacity-45 dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                          className="min-h-[36px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs font-semibold text-[#16221E] transition-colors hover:border-[#D4AF37] disabled:opacity-45 dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                         >
                           {alreadyAdded ? '✓ ' : '+ '}
                           {preset.title} ({formatArabicNumber(preset.target)})
@@ -544,7 +544,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                     <div>
                       <label
                         htmlFor="custom-tasbih-title"
-                        className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                        className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                       >
                         اسم الذكر
                       </label>
@@ -556,13 +556,13 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                         value={newTitle}
                         onChange={(e) => setNewTitle(e.target.value)}
                         placeholder="مثال: الباقيات الصالحات"
-                        className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-sm text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                        className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-sm text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="custom-tasbih-target"
-                        className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                        className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                       >
                         هدف الدورة
                       </label>
@@ -577,7 +577,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                           onChange={(e) =>
                             setNewTarget(Math.max(1, Number(e.target.value) || 33))
                           }
-                          className="min-h-[42px] w-24 rounded-xl border border-[#E5DEC9] bg-white px-3 text-center text-sm font-bold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                          className="min-h-[42px] w-24 rounded-xl border border-[#E5DEC9] bg-white px-3 text-center text-sm font-bold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                         />
                         <div className="flex flex-wrap gap-1">
                           {TARGET_PRESETS.slice(0, 3).map((preset) => (
@@ -588,7 +588,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                               className={`min-h-[36px] rounded-lg px-2.5 text-xs font-semibold tabular-nums ${
                                 newTarget === preset
                                   ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                                  : 'border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                                  : 'border border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                               }`}
                             >
                               {formatArabicNumber(preset)}
@@ -602,7 +602,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                   <div>
                     <label
                       htmlFor="custom-tasbih-text"
-                      className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                      className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                     >
                       صيغة الذكر
                     </label>
@@ -615,7 +615,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                       value={newText}
                       onChange={(e) => setNewText(e.target.value)}
                       placeholder="سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ"
-                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-sm text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                      className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E5DEC9] bg-white px-3 text-sm text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
                     />
                   </div>
 
@@ -623,7 +623,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowAddForm(false)}
-                      className="min-h-[40px] rounded-xl px-4 text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                      className="min-h-[40px] rounded-xl px-4 text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                     >
                       إلغاء
                     </button>
@@ -666,7 +666,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                         className={`mt-0.5 text-[11px] tabular-nums ${
                           isSelected
                             ? 'text-white/85 dark:text-[#E9CE78]/90'
-                            : 'text-[#5B6B65] dark:text-[#9EB0AA]'
+                            : 'text-[#5B6B65] dark:text-[#98ACA5]'
                         }`}
                       >
                         {formatArabicNumber(item.count)} /{' '}
@@ -687,7 +687,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                         className={`ml-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                           isSelected
                             ? 'text-white/80 hover:text-white dark:text-[#E9CE78]'
-                            : 'text-[#5B6B65] hover:text-red-500 dark:text-[#9EB0AA]'
+                            : 'text-[#5B6B65] hover:text-red-500 dark:text-[#98ACA5]'
                         }`}
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -749,7 +749,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
               </p>
 
               {activeItem.virtue && (
-                <p className="mx-auto mt-1 max-w-xl text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                <p className="mx-auto mt-1 max-w-xl text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                   {activeItem.virtue}
                 </p>
               )}
@@ -758,7 +758,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
             {/* Inline Cycle Target Selector */}
             {onUpdateItemTarget && (
               <div className="mt-3 flex flex-wrap items-center justify-center gap-1">
-                <span className="ml-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                <span className="ml-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                   الهدف:
                 </span>
                 {TARGET_PRESETS.map((preset) => {
@@ -772,7 +772,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                       className={`min-h-[32px] rounded-lg px-2 text-xs font-bold tabular-nums transition-colors ${
                         selected
                           ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                          : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                          : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                       }`}
                     >
                       {formatArabicNumber(preset)}
@@ -788,7 +788,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                   className={`inline-flex min-h-[32px] items-center gap-1 rounded-lg px-2 text-xs font-bold transition-colors ${
                     isUnlimited
                       ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                      : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                      : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                   }`}
                 >
                   <InfinityIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -804,7 +804,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                 data-testid="free-tasbih-tap-btn"
                 onClick={handleTapFree}
                 aria-label={`تسبيح ${activeItem.title} — العدد الحالي ${activeItem.count}${isUnlimited ? ' (عدّ مفتوح)' : ` من ${target}`}`}
-                className={`touch-manipulation group flex w-full items-center gap-3.5 rounded-2xl border border-[#DFD5BC]/90 bg-[#FAF7F0] px-4 py-3.5 text-right transition-all duration-150 hover:border-[#C9A033]/55 hover:bg-[#F5F0E4] focus-visible:outline-2 focus-visible:outline-[#D4AF37] active:scale-[0.985] dark:border-[#E5C66F]/18 dark:bg-[#0B1916] dark:hover:border-[#E5C66F]/35 ${
+                className={`touch-manipulation group flex w-full items-center gap-3.5 rounded-2xl border border-[#DFD5BC]/90 bg-[#FAF7F0] px-4 py-3.5 text-right transition-all duration-150 hover:border-[#C9A033]/55 hover:bg-[#F5F0E4] focus-visible:outline-2 focus-visible:outline-[#D4AF37] active:scale-[0.985] dark:border-[#E5C66F]/18 dark:bg-[#0A1815] dark:hover:border-[#E5C66F]/35 dark:hover:bg-[#0D1C19] ${
                   pulseRing ? 'scale-[0.99]' : ''
                 }`}
               >
@@ -846,7 +846,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                     >
                       {formatArabicNumber(activeItem.count)}
                     </span>
-                    <span className="mt-1 text-[10px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                    <span className="mt-1 text-[10px] font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                       {isUnlimited ? '∞' : `من ${formatArabicNumber(target)}`}
                     </span>
                   </div>
@@ -857,7 +857,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                     <span className="text-sm font-bold text-[#14533D] dark:text-[#E9CE78]">
                       {isRoundComplete ? 'أتممت الدورة ✓' : 'اضغط هنا للتسبيح'}
                     </span>
-                    <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                    <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                       {isUnlimited
                         ? 'عدّ مفتوح'
                         : `المتبقي ${formatArabicNumber(Math.max(0, target - activeItem.count))}`}
@@ -873,7 +873,7 @@ export const FreeTasbihView: React.FC<FreeTasbihViewProps> = ({
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                     <span className="inline-flex items-center gap-1">
                       <Sparkles className="h-3 w-3 text-[#D4AF37]" aria-hidden="true" />
                       <span>الإجمالي: {formatArabicNumber(activeItem.totalAllTime)}</span>

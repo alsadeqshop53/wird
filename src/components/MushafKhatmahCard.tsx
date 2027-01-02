@@ -182,7 +182,7 @@ export const MushafKhatmahCard: React.FC<MushafKhatmahCardProps> = ({
       </div>
 
       {/* Progress Bar */}
-      <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#ECE5D5] dark:bg-[#081311]">
+      <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#ECE5D5] dark:bg-[#081512]">
         <div
           className="h-full rounded-full bg-gradient-to-l from-[#14533D] to-[#2E9E6B] transition-[width] duration-200 dark:from-[#E5C66F] dark:to-[#C9A033]"
           style={{ width: `${plan.progressPct}%` }}
@@ -205,7 +205,7 @@ export const MushafKhatmahCard: React.FC<MushafKhatmahCardProps> = ({
                 onClick={() => handleSelectDuration(preset.days)}
                 className={`min-h-[38px] rounded-xl border px-3 text-xs font-bold tabular-nums transition-all ${
                   active
-                    ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081311]'
+                    ? 'border-[#124E39] bg-[#124E39] text-white dark:border-[#E5C66F] dark:bg-[#E5C66F] dark:text-[#081512]'
                     : 'btn-secondary'
                 }`}
               >
@@ -216,7 +216,7 @@ export const MushafKhatmahCard: React.FC<MushafKhatmahCardProps> = ({
         </div>
 
         {/* Custom Days Fine-Tuning Stepper */}
-        <div className="inline-flex items-center gap-1 rounded-xl border border-[#E4DAC2] bg-[#F8F4EA] p-1 dark:border-white/10 dark:bg-[#0A1613]">
+        <div className="inline-flex items-center gap-1 rounded-xl border border-[#E4DAC2] bg-[#F8F4EA] p-1 dark:border-white/10 dark:bg-[#0A1815]">
           <button
             type="button"
             aria-label="تقليل مدة الختمة ٥ أيام"
@@ -242,7 +242,7 @@ export const MushafKhatmahCard: React.FC<MushafKhatmahCardProps> = ({
       </div>
 
       {/* Auto-Computed Daily Plan Summary */}
-      <div className="mt-3 grid grid-cols-3 gap-2 rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] p-2.5 sm:p-3.5 dark:border-[#E2C675]/15 dark:bg-[#0B1815]">
+      <div className="mt-3 grid grid-cols-3 gap-2 rounded-2xl border border-[#E6DEC8]/80 bg-[#FBF8F1] p-2.5 sm:p-3.5 dark:border-[#E5C66F]/15 dark:bg-[#0A1815]">
         <div>
           <p className="text-[11px] font-medium text-[#586A63] dark:text-[#98ACA5]">
             وِردك بعد كل صلاة
@@ -296,7 +296,7 @@ export const MushafKhatmahCard: React.FC<MushafKhatmahCardProps> = ({
                 onClick={() => handleTogglePrayerSlot(slot.key)}
                 className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-2 text-center transition-all ${
                   done
-                    ? 'border-[#2E9E6B] bg-[#2E9E6B]/15 text-[#124E39] dark:border-[#4AD295]/60 dark:bg-[#2E9E6B]/20 dark:text-[#6EE7A8]'
+                    ? 'border-[#2E9E6B] bg-[#2E9E6B]/15 text-[#124E39] dark:border-[#4AD295]/60 dark:bg-[#2E9E6B]/20 dark:text-[#4AD295]'
                     : 'btn-secondary'
                 }`}
               >
@@ -404,7 +404,7 @@ export const MushafKhatmahCard: React.FC<MushafKhatmahCardProps> = ({
       {khatmDuaOpen && (
         <div
           data-testid="khatm-quran-dua-panel"
-          className="animate-panel-enter mt-4 space-y-3 rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 dark:border-[#E2C675]/25 dark:bg-[#0B1815]"
+          className="animate-panel-enter mt-4 space-y-3 rounded-2xl border border-[#D4AF37]/35 bg-[#FBF7EC] p-4 dark:border-[#E5C66F]/25 dark:bg-[#0A1815]"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>

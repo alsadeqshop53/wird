@@ -265,7 +265,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
                 className={`min-h-[36px] rounded-xl border px-3 text-xs font-bold whitespace-nowrap transition-colors ${
                   nisabStandard === 'gold'
                     ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                    : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                 }`}
               >
                 نصاب الذهب ({formatArabicNumber(NISAB_GOLD_GRAMS)} جم)
@@ -277,7 +277,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
                 className={`min-h-[36px] rounded-xl border px-3 text-xs font-bold whitespace-nowrap transition-colors ${
                   nisabStandard === 'silver'
                     ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                    : 'border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                 }`}
               >
                 نصاب الفضة ({formatArabicNumber(NISAB_SILVER_GRAMS)} جم)
@@ -303,7 +303,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="zakat-gold-price"
-                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 سعر جرام الذهب عيار ٢٤ ({currency})
               </label>
@@ -319,7 +319,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="zakat-silver-price"
-                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 سعر جرام الفضة اليوم ({currency})
               </label>
@@ -339,7 +339,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="zakat-gold-24"
-                className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 ذهب عيار ٢٤ (جم)
               </label>
@@ -356,7 +356,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="zakat-gold-21"
-                className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 ذهب عيار ٢١ (جم)
               </label>
@@ -374,7 +374,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="zakat-gold-18"
-                className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 ذهب عيار ١٨ (جم)
               </label>
@@ -391,7 +391,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="zakat-silver-grams"
-                className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 فضة مدخرة (جم)
               </label>
@@ -412,7 +412,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="zakat-cash"
-                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 النقد والمدخرات البنكية
               </label>
@@ -430,7 +430,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="zakat-investments"
-                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 عروض تجارة أو أسهم/ديون لك
               </label>
@@ -447,7 +447,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="zakat-debts"
-                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 الديون الحالة عليك (تُخصم)
               </label>
@@ -466,21 +466,21 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
           {/* Result Panel */}
           <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#FAF8F5] p-4 sm:p-5 dark:bg-[#0A1412]">
             <div className="space-y-1.5 text-xs tabular-nums">
-              <div className="flex items-center justify-between text-[#5B6B65] dark:text-[#9EB0AA]">
+              <div className="flex items-center justify-between text-[#5B6B65] dark:text-[#98ACA5]">
                 <span>{malResult.nisabLabelAr}</span>
                 <strong className="text-[#16221E] dark:text-[#F3EFE6]">
                   {formatArabicNumber(malResult.nisabThreshold)} {currency}
                 </strong>
               </div>
               {malResult.pureGold24kGrams > 0 && (
-                <div className="flex items-center justify-between text-[#5B6B65] dark:text-[#9EB0AA]">
+                <div className="flex items-center justify-between text-[#5B6B65] dark:text-[#98ACA5]">
                   <span>مكافئ الذهب الصافي (عيار ٢٤)</span>
                   <strong className="text-[#16221E] dark:text-[#F3EFE6]">
                     {formatArabicNumber(malResult.pureGold24kGrams)} جم
                   </strong>
                 </div>
               )}
-              <div className="flex items-center justify-between text-[#5B6B65] dark:text-[#9EB0AA]">
+              <div className="flex items-center justify-between text-[#5B6B65] dark:text-[#98ACA5]">
                 <span>صافي الوعاء الزكوي</span>
                 <strong className="text-[#16221E] dark:text-[#F3EFE6]">
                   {formatArabicNumber(malResult.netZakatableWealth)} {currency}
@@ -489,7 +489,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             </div>
 
             <div className="mt-4 border-t border-[#E5DEC9]/70 pt-3.5 dark:border-white/10">
-              <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                 {malResult.isZakatDue
                   ? 'بلغ المال النصاب — الزكاة الواجبة (٢٫٥٪):'
                   : 'لم يبلغ صافي المال النصاب الشرعي بعد (لا زكاة واجبة، والصدقة باب خير مفتوح)'}
@@ -500,7 +500,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
                   className={`text-3xl font-bold tabular-nums ${
                     malResult.isZakatDue
                       ? 'text-[#14533D] dark:text-[#E9CE78]'
-                      : 'text-[#5B6B65] dark:text-[#9EB0AA]'
+                      : 'text-[#5B6B65] dark:text-[#98ACA5]'
                   }`}
                 >
                   {formatArabicNumber(malResult.zakatDueAmount)}{' '}
@@ -550,7 +550,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
           data-testid="zakat-fitr-panel"
           className="animate-panel-enter mt-4 space-y-4"
         >
-          <p className="text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+          <p className="text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
             زكاة الفطر فرضٌ على كل مسلمٍ صغيرٍ أو كبير، تُخرج طعامًا من قوت البلد (صاعًا ≈ ٢٫٥ – ٣ كجم) أو قيمته عند من يُجيزه قبل صلاة عيد الفطر.
           </p>
 
@@ -558,7 +558,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="fitr-members-input"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>عدد أفراد الأسرة (بمن فيهم المعالون)</span>
@@ -577,7 +577,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
             <div>
               <label
                 htmlFor="fitr-amount-input"
-                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
               >
                 قيمة الفرد الواحد ({currency})
               </label>
@@ -594,7 +594,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
           </div>
 
           <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#FAF8F5] p-5 dark:bg-[#0A1412]">
-            <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
               إجمالي زكاة الفطر عن {formatArabicNumber(fitrResult.members)} أفراد (ما يعادل نحو{' '}
               {formatArabicNumber(Math.round(fitrResult.members * 2.75))} كجم طعامًا):
             </p>
@@ -648,7 +648,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
                 aria-label="تاريخ الحول القادم"
                 value={hawlDateDraft}
                 onChange={(e) => setHawlDateDraft(e.target.value)}
-                className="min-h-[42px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs font-semibold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6] dark:[color-scheme:dark]"
+                className="min-h-[42px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs font-semibold text-[#16221E] tabular-nums dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6] dark:[color-scheme:dark]"
               />
               <input
                 type="text"
@@ -656,7 +656,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
                 value={hawlNoteDraft}
                 onChange={(e) => setHawlNoteDraft(e.target.value)}
                 placeholder="مثال: ١ رمضان من كل عام هجري"
-                className="min-h-[42px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]"
+                className="min-h-[42px] rounded-xl border border-[#E5DEC9] bg-white px-3 text-xs text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]"
               />
             </div>
             <div className="mt-2.5 flex justify-end">
@@ -682,7 +682,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
               )}
             </div>
             {zakatState.records.length === 0 ? (
-              <p className="mt-2 rounded-2xl border border-dashed border-[#D8CEB6] p-4 text-center text-xs text-[#5B6B65] dark:border-white/15 dark:text-[#9EB0AA]">
+              <p className="mt-2 rounded-2xl border border-dashed border-[#D8CEB6] p-4 text-center text-xs text-[#5B6B65] dark:border-white/15 dark:text-[#98ACA5]">
                 لم تُسجّل زكاة بعد — احسب زكاتك في التبويب السابق واضغط «تسجيل في سجلي».
               </p>
             ) : (
@@ -698,7 +698,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
                         {formatArabicNumber(rec.amount)} {rec.currencyLabel} ·{' '}
                         {rec.kind === 'fitr' ? 'زكاة الفطر' : 'زكاة المال'}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+                      <p className="mt-0.5 text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
                         {rec.hijriDate || rec.date}
                         {rec.note ? ` · ${rec.note}` : ''}
                       </p>
@@ -707,7 +707,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
                       type="button"
                       aria-label="حذف سجل الزكاة"
                       onClick={() => handleDeleteRecord(rec.id)}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5B6B65] hover:text-red-500 dark:text-[#9EB0AA]"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5B6B65] hover:text-red-500 dark:text-[#98ACA5]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -731,7 +731,7 @@ export const ZakatSuiteCard: React.FC<ZakatSuiteCardProps> = ({
                   <p className="text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">
                     {formatArabicNumber(item.num)}. {item.title}
                   </p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                     {item.desc}
                   </p>
                 </div>

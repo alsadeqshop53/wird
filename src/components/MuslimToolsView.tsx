@@ -449,7 +449,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                       محاسبة النفس الليلية والصدقة اليومية
                     </h2>
                   </div>
-                  <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     «حاسبوا أنفسكم قبل أن تُحاسبوا» — مراجعة هادئة لقلبك وعملك
                     للآخرة قبل النوم
                   </p>
@@ -488,7 +488,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
               <div className="mt-4">
                 <label
                   htmlFor="muhasabah-note-input"
-                  className="block text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                  className="block text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                 >
                   خاطرة خاصة أو نية إصلاح لغدٍ (محفوظة بتاريخ اليوم)
                 </label>
@@ -524,7 +524,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                       متابع الصدقة اليومية
                     </h3>
                   </div>
-                  <span className="text-xs text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                  <span className="text-xs text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                     اليوم {formatArabicNumber(sadaqahDoneCount)} / ٥ · أيام
                     الصدقة:{' '}
                     <strong className="text-[#14533D] dark:text-[#E9CE78]">
@@ -601,7 +601,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                       تذكير الصيام التطوعي اليوم
                     </h2>
                   </div>
-                  <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                  <span className="text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                     {formatArabicNumber(fastingInfo.hijriDay)}{' '}
                     {fastingInfo.hijriMonthName}
                   </span>
@@ -612,7 +612,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                     {fastingInfo.recommendationAr}
                   </p>
                   {!fastingInfo.isWhiteDay && (
-                    <p className="mt-1.5 text-xs text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                    <p className="mt-1.5 text-xs text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                       متبقي على الأيام البيض القادمة (١٣ – ١٥ هـ):{' '}
                       <strong>
                         {formatArabicNumber(fastingInfo.daysUntilWhiteDays)}
@@ -677,7 +677,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                 </div>
 
                 <div className="mt-4">
-                  <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-[#5B6B65] dark:text-[#98ACA5]">
                     {ARABIC_WEEKDAY_HEADERS.map((wd) => (
                       <span key={wd} className="py-1">
                         {wd}
@@ -743,11 +743,11 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                           {hijriCalendar.hijriMonthNameAr}{' '}
                           {formatArabicNumber(hijriCalendar.hijriYear)} هـ
                         </span>
-                        <span className="text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                        <span className="text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                           يوافق: {selectedHijriDay.gregorianLabel}
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] text-[#5B6B65] dark:text-[#C5D1CC]">
+                      <p className="mt-1 text-[11px] text-[#5B6B65] dark:text-[#B4C5BF]">
                         {selectedHijriDay.isWhiteDay
                           ? 'من الأيام البيض المباركة (١٣–١٥ هـ) — يُسن صيامها.'
                           : selectedHijriDay.isFriday
@@ -759,7 +759,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                     </div>
                   )}
 
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
                     <span>الذهبي: الأيام البيض (١٣–١٥)</span>
                     <span>·</span>
                     <span>الأخضر: يوم الجمعة</span>
@@ -769,7 +769,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                 </div>
 
                 <div className="mt-5 border-t border-[#E5DEC9]/70 pt-4 dark:border-white/10">
-                  <h3 className="text-xs font-bold text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <h3 className="text-xs font-bold text-[#5B6B65] dark:text-[#98ACA5]">
                     أقرب المواسم والمناسبات الشرعية القادمة
                   </h3>
                   <div className="mt-2.5 space-y-2">
@@ -781,11 +781,11 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">
                             {occ.nameAr}{' '}
-                            <span className="font-normal text-[#5B6B65] dark:text-[#9EB0AA]">
+                            <span className="font-normal text-[#5B6B65] dark:text-[#98ACA5]">
                               ({occ.hijriLabel})
                             </span>
                           </p>
-                          <p className="mt-0.5 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                          <p className="mt-0.5 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                             {occ.virtueAr}
                           </p>
                         </div>
@@ -858,7 +858,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                       اتجاه القبلة الشريفة
                     </h2>
                   </div>
-                  <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="mt-1 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     {coords.label}
                   </p>
                 </div>
@@ -869,7 +869,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                   >
                     {formatArabicNumber(Math.round(qiblaBearing))}°
                   </p>
-                  <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     {qiblaDirectionAr}
                   </p>
                 </div>
@@ -879,7 +879,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
               <div className="mt-3.5">
                 <label
                   htmlFor="qibla-city-select"
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                 >
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>اختر مدينتك مباشرة (يعمل دون إنترنت)</span>
@@ -913,13 +913,13 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                   <span className="absolute top-2 text-xs font-bold text-[#14533D] dark:text-[#D4AF37]">
                     ش
                   </span>
-                  <span className="absolute bottom-2 text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <span className="absolute bottom-2 text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                     ج
                   </span>
-                  <span className="absolute right-3 text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <span className="absolute right-3 text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                     شرق
                   </span>
-                  <span className="absolute left-3 text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <span className="absolute left-3 text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
                     غرب
                   </span>
 
@@ -943,7 +943,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                   </p>
                 )}
 
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                   <span>
                     الزاوية من الشمال:{' '}
                     <strong className="text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
@@ -992,7 +992,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
               {geoMessage && (
                 <p
                   role="status"
-                  className="mt-3 rounded-xl bg-[#FAF8F5] px-3 py-2 text-xs text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#C5D1CC]"
+                  className="mt-3 rounded-xl bg-[#FAF8F5] px-3 py-2 text-xs text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#B4C5BF]"
                 >
                   {geoMessage}
                 </p>
@@ -1004,7 +1004,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                   type="button"
                   aria-expanded={showCalibrationTip}
                   onClick={() => setShowCalibrationTip((p) => !p)}
-                  className="flex min-h-[34px] w-full items-center justify-between text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]"
+                  className="flex min-h-[34px] w-full items-center justify-between text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]"
                 >
                   <span>نصائح معايرة البوصلة بدقة (حركة 8 والتحقق بالشمس)</span>
                   {showCalibrationTip ? (
@@ -1014,7 +1014,7 @@ export const MuslimToolsView: React.FC<MuslimToolsViewProps> = ({
                   )}
                 </button>
                 {showCalibrationTip && (
-                  <ul className="mt-2 space-y-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#C5D1CC]">
+                  <ul className="mt-2 space-y-1 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#B4C5BF]">
                     <li>
                       • أمسك الهاتف أفقيًا بشكل مستوٍ وأبعده عن المغناطيس أو
                       الحافظات المعدنية.

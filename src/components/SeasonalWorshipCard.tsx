@@ -98,7 +98,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
             >
               مخطط رمضان ومواسم الطاعات
             </h2>
-            <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
               برنامج عملي متكامل لثلاثين يومًا في رمضان والعشر الأوائل من ذي الحجة
             </p>
           </div>
@@ -142,7 +142,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
           {/* Stats Summary */}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <div className="rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]">
-              <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">الصيام</p>
+              <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">الصيام</p>
               <p
                 data-testid="ramadan-fasted-count"
                 className="mt-0.5 text-lg font-bold text-[#14533D] tabular-nums dark:text-[#E9CE78]"
@@ -151,19 +151,19 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
               </p>
             </div>
             <div className="rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]">
-              <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">القيام</p>
+              <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">القيام</p>
               <p className="mt-0.5 text-lg font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
                 {formatArabicNumber(ramadanStats.daysTaraweeh)} / ٣٠
               </p>
             </div>
             <div className="rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]">
-              <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">أجزاء القرآن</p>
+              <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">أجزاء القرآن</p>
               <p className="mt-0.5 text-lg font-bold text-[#16221E] tabular-nums dark:text-[#F3EFE6]">
                 {formatArabicNumber(ramadanStats.daysJuz)} / ٣٠
               </p>
             </div>
             <div className="rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF8F5] p-3 text-center dark:border-white/10 dark:bg-[#0A1412]">
-              <p className="text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">إنجاز الشهر</p>
+              <p className="text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">إنجاز الشهر</p>
               <p className="mt-0.5 text-lg font-bold text-[#14533D] tabular-nums dark:text-[#4AD295]">
                 {formatArabicNumber(ramadanStats.completionPct)}٪
               </p>
@@ -172,7 +172,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
 
           {/* 30-Day Grid */}
           <div>
-            <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
+            <p className="text-xs font-semibold text-[#5B6B65] dark:text-[#98ACA5]">
               اختر يوم رمضان لتسجيل عباداته (الليالي الوترية في العشر الأواخر مميّزة بالذهبي)
             </p>
             <div className="mt-2 grid grid-cols-6 gap-1.5 sm:grid-cols-10">
@@ -193,7 +193,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
                     'border-[#D4AF37]/60 bg-[#D4AF37]/20 text-[#14533D] dark:text-[#E9CE78]';
                 } else if (isOddLastTen) {
                   style =
-                    'border-[#D4AF37]/50 bg-[#FAF8F5] text-[#14533D] dark:bg-[#0F1E1A] dark:text-[#E9CE78]';
+                    'border-[#D4AF37]/50 bg-[#FAF8F5] text-[#14533D] dark:bg-[#0D1C19] dark:text-[#E9CE78]';
                 }
 
                 return (
@@ -204,7 +204,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
                     onClick={() => setSelectedRamadanDay(day)}
                     className={`flex min-h-[40px] flex-col items-center justify-center rounded-xl border text-xs font-bold tabular-nums transition-transform active:scale-95 ${style} ${
                       isSelected
-                        ? 'ring-2 ring-[#14533D] ring-offset-1 dark:ring-[#E9CE78] dark:ring-offset-[#111F1C]'
+                        ? 'ring-2 ring-[#14533D] ring-offset-1 dark:ring-[#E9CE78] dark:ring-offset-[#0D1C19]'
                         : ''
                     }`}
                   >
@@ -246,7 +246,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
                     className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-right text-xs font-semibold transition-colors ${
                       checked
                         ? 'border-[#2E9E6B]/45 bg-[#2E9E6B]/14 text-[#14533D] dark:text-[#4AD295]'
-                        : 'border-[#E5DEC9] bg-white text-[#16221E] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]'
+                        : 'border-[#E5DEC9] bg-white text-[#16221E] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -257,7 +257,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
             </div>
 
             {selectedRamadanDay >= 21 && (
-              <p className="mt-3 rounded-xl border border-[#D4AF37]/30 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#14533D] dark:bg-[#111F1C] dark:text-[#E9CE78]">
+              <p className="mt-3 rounded-xl border border-[#D4AF37]/30 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#14533D] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
                 <Sparkles className="ml-1 inline h-3.5 w-3.5" aria-hidden="true" />
                 دعاء العشر الأواخر: «اللهم إنك عفوٌّ تحب العفو فاعفُ عني»
               </p>
@@ -266,7 +266,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
         </div>
       ) : (
         <div className="animate-panel-enter space-y-3">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
             <span>أعظم أيام الدنيا عند الله — أكثر من الصيام والتكبير والصدقة</span>
             <span className="font-bold text-[#14533D] dark:text-[#E9CE78]">
               {formatArabicNumber(dhulHijjahDoneCount)} / ١٠
@@ -297,7 +297,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
                       اليوم {formatArabicNumber(day)} من ذي الحجة
                       {isArafah ? ' (يوم عرفة المبارك)' : day === 10 ? ' (عيد الأضحى)' : ''}
                     </p>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                       {DHUL_HIJJAH_DAY_NOTES[day]}
                     </p>
                   </div>
@@ -305,7 +305,7 @@ export const SeasonalWorshipCard: React.FC<SeasonalWorshipCardProps> = ({
                     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${
                       done
                         ? 'border-[#2E9E6B] bg-[#2E9E6B] text-white'
-                        : 'border-[#CFC6B0] bg-white dark:border-white/20 dark:bg-[#111F1C]'
+                        : 'border-[#CFC6B0] bg-white dark:border-white/20 dark:bg-[#0D1C19]'
                     }`}
                   >
                     {done && <Check className="h-3.5 w-3.5" aria-hidden="true" />}

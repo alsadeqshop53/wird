@@ -62,7 +62,7 @@ export const PrivacyPinGate: React.FC<PrivacyPinGateProps> = ({
       <h3 className="mt-4 text-lg font-bold text-[#16221E] dark:text-[#F3EFE6]">
         {sectionTitle} محمي بالرمز السري
       </h3>
-      <p className="mt-1.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+      <p className="mt-1.5 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
         {description}
       </p>
 
@@ -106,7 +106,7 @@ export const PrivacyPinGate: React.FC<PrivacyPinGateProps> = ({
         </button>
       </form>
 
-      <p className="mt-4 inline-flex items-center justify-center gap-1.5 text-[11px] text-[#5B6B65] dark:text-[#9EB0AA]">
+      <p className="mt-4 inline-flex items-center justify-center gap-1.5 text-[11px] text-[#5B6B65] dark:text-[#98ACA5]">
         <ShieldCheck className="h-3.5 w-3.5 text-[#2E9E6B]" aria-hidden="true" />
         <span>يُفتح لبقية الجلسة الحالية، ويمكنك قفله يدويًا من الإعدّادات</span>
       </p>

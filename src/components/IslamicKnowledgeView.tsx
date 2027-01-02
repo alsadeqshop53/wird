@@ -377,7 +377,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
             </span>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#98ACA5]"
                 aria-hidden="true"
               />
               <input
@@ -387,14 +387,14 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                 onChange={(e) => setInternalSearch(e.target.value)}
                 placeholder="ابحث في زاد العلم: التجويد، المواريث، خطأ شائع، الأنبياء..."
                 aria-label="بحث موحّد داخل زاد العلم"
-                className="min-h-[40px] w-full rounded-xl border border-[#DFD5BC] bg-white/90 pr-9 pl-9 text-xs sm:text-sm text-[#16221E] focus-visible:outline-2 focus-visible:outline-[#D4AF37] dark:border-white/12 dark:bg-[#0A1714]/90 dark:text-[#F3EFE6]"
+                className="min-h-[40px] w-full rounded-xl border border-[#DFD5BC] bg-white/90 pr-9 pl-9 text-xs sm:text-sm text-[#16221E] focus-visible:outline-2 focus-visible:outline-[#D4AF37] dark:border-white/12 dark:bg-[#0A1815]/90 dark:text-[#F3EFE6]"
               />
               {internalSearch.trim().length > 0 && (
                 <button
                   type="button"
                   aria-label="مسح البحث الداخلي"
                   onClick={() => setInternalSearch('')}
-                  className="absolute top-1/2 left-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[#5B6B65] hover:text-[#16221E] dark:text-[#9EB0AA]"
+                  className="absolute top-1/2 left-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[#5B6B65] hover:text-[#16221E] dark:text-[#98ACA5]"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -407,7 +407,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                 className="max-h-72 space-y-1.5 overflow-y-auto rounded-2xl border border-[#D4AF37]/30 bg-[#FAF8F5] p-2.5 dark:bg-[#0A1412]"
               >
                 {unifiedHits.length === 0 ? (
-                  <p className="py-4 text-center text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                  <p className="py-4 text-center text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                     لا توجد نتائج مطابقة لـ «{internalSearch}» داخل زاد العلم.
                   </p>
                 ) : (
@@ -417,13 +417,13 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                       type="button"
                       data-testid={`knowledge-hit-${hit.id}`}
                       onClick={() => handleOpenInternalHit(hit)}
-                      className="flex w-full items-start justify-between gap-3 rounded-xl border border-transparent bg-white px-3.5 py-2.5 text-right transition-colors hover:border-[#D4AF37]/45 dark:bg-[#111F1C]"
+                      className="flex w-full items-start justify-between gap-3 rounded-xl border border-transparent bg-white px-3.5 py-2.5 text-right transition-colors hover:border-[#D4AF37]/45 dark:bg-[#0D1C19]"
                     >
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-bold text-[#16221E] sm:text-sm dark:text-[#F3EFE6]">
                           {hit.title}
                         </p>
-                        <p className="mt-0.5 truncate text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                        <p className="mt-0.5 truncate text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                           {hit.snippet}
                         </p>
                       </div>
@@ -503,7 +503,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
       {/* ==================== DAILY SUGGESTED KNOWLEDGE WIRD ==================== */}
       <section
         data-testid="daily-knowledge-wird-card"
-        className="rounded-3xl border border-[#D4AF37]/30 bg-white px-5 py-4 dark:border-[#D4AF37]/20 dark:bg-[#111F1C]"
+        className="rounded-3xl border border-[#D4AF37]/30 bg-white px-5 py-4 dark:border-[#D4AF37]/20 dark:bg-[#0D1C19]"
       >
         <button
           type="button"
@@ -520,15 +520,15 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
               <h2 className="text-sm font-bold text-[#16221E] sm:text-base dark:text-[#F3EFE6]">
                 وِرد العلم اليومي المقترح (٥ دقائق)
               </h2>
-              <p className="text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                 درس واحد + حديث نووي + سُنّة مهجورة + تصحيح خطأ شائع يتجدد يوميًا
               </p>
             </div>
           </div>
           {dailyWirdExpanded ? (
-            <ChevronUp className="h-4.5 w-4.5 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]" />
+            <ChevronUp className="h-4.5 w-4.5 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]" />
           ) : (
-            <ChevronDown className="h-4.5 w-4.5 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]" />
+            <ChevronDown className="h-4.5 w-4.5 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]" />
           )}
         </button>
 
@@ -693,7 +693,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                     className={`min-h-[42px] rounded-2xl border px-4 text-xs font-bold transition-colors sm:text-sm ${
                       isSelected
                         ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                        : 'border-[#E5DEC9] bg-white text-[#16221E] hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]'
+                        : 'border-[#E5DEC9] bg-white text-[#16221E] hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]'
                     }`}
                   >
                     {guide.shortTitle}
@@ -709,7 +709,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                   <h2 className="text-lg font-bold text-[#16221E] sm:text-xl dark:text-[#F3EFE6]">
                     {activeGuide.title}
                   </h2>
-                  <p className="mt-1 text-xs text-[#5B6B65] sm:text-sm dark:text-[#9EB0AA]">
+                  <p className="mt-1 text-xs text-[#5B6B65] sm:text-sm dark:text-[#98ACA5]">
                     {activeGuide.subtitle}
                   </p>
                 </div>
@@ -759,11 +759,11 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                         <h3 className="text-sm font-bold text-[#16221E] sm:text-base dark:text-[#F3EFE6]">
                           {step.title}
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-[#586A63] sm:text-sm dark:text-[#C5D1CC]">
+                        <p className="mt-1 text-xs leading-relaxed text-[#586A63] sm:text-sm dark:text-[#B4C5BF]">
                           {step.detail}
                         </p>
                         {step.dhikr && (
-                          <p className="font-quran mt-2.5 rounded-xl border border-[#D4AF37]/30 bg-white px-3.5 py-2.5 text-lg leading-[1.95] text-[#14533D] dark:bg-[#111F1C] dark:text-[#E9CE78]">
+                          <p className="font-quran mt-2.5 rounded-xl border border-[#D4AF37]/30 bg-white px-3.5 py-2.5 text-lg leading-[1.95] text-[#14533D] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
                             {step.dhikr}
                           </p>
                         )}
@@ -783,7 +783,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                     {activeGuide.quickTable.map((row, idx) => (
                       <div
                         key={idx}
-                        className="flex flex-col justify-between gap-1 bg-white px-4 py-3 text-xs sm:flex-row sm:items-center sm:text-sm dark:bg-[#0D1A17]"
+                        className="flex flex-col justify-between gap-1 bg-white px-4 py-3 text-xs sm:flex-row sm:items-center sm:text-sm dark:bg-[#0D1C19]"
                       >
                         <span className="font-semibold text-[#16221E] dark:text-[#F3EFE6]">
                           {row.caseLabel}
@@ -802,7 +802,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                 <p className="text-xs font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   تنبيهات وأخطاء شائعة يُستحب تجنبها
                 </p>
-                <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#5B6B65] sm:text-sm dark:text-[#C5D1CC]">
+                <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#5B6B65] sm:text-sm dark:text-[#B4C5BF]">
                   {activeGuide.commonMistakes.map((mistake, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="mt-1 text-[#D4AF37]" aria-hidden="true">
@@ -815,7 +815,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
               </div>
 
               {/* Evidence */}
-              <div className="rounded-2xl border border-[#D4AF37]/30 bg-white px-4 py-3.5 dark:bg-[#101F1C]">
+              <div className="rounded-2xl border border-[#D4AF37]/30 bg-white px-4 py-3.5 dark:bg-[#0D1C19]">
                 <p className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
                   الدليل الشرعي
                 </p>
@@ -855,7 +855,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                   className={`flex min-h-[76px] flex-col justify-between rounded-2xl border p-4 text-right transition-colors ${
                     isSelected
                       ? 'border-[#14533D] bg-[#14533D] text-white dark:border-[#D4AF37] dark:bg-[#D4AF37]/15 dark:text-[#E9CE78]'
-                      : 'border-[#E5DEC9] bg-white text-[#16221E] hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#111F1C] dark:text-[#F3EFE6]'
+                      : 'border-[#E5DEC9] bg-white text-[#16221E] hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#F3EFE6]'
                   }`}
                 >
                   <span className="text-sm font-bold">{track.shortTitle}</span>
@@ -863,7 +863,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                     className={`mt-1.5 text-xs tabular-nums ${
                       isSelected
                         ? 'text-white/85 dark:text-[#E9CE78]/90'
-                        : 'text-[#5B6B65] dark:text-[#9EB0AA]'
+                        : 'text-[#5B6B65] dark:text-[#98ACA5]'
                     }`}
                   >
                     {formatArabicNumber(done)} / {formatArabicNumber(items.length)}{' '}
@@ -875,12 +875,12 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
           </div>
 
           {/* Active Track Header & Lessons */}
-          <section className="rounded-3xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#D4AF37]/15 dark:bg-[#111F1C]">
+          <section className="rounded-3xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#D4AF37]/15 dark:bg-[#0D1C19]">
             <div className="border-b border-[#E5DEC9]/70 pb-4 dark:border-white/10">
               <h2 className="text-lg font-bold text-[#16221E] dark:text-[#F3EFE6]">
                 {activeTrackMeta.title}
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="mt-1 text-xs leading-relaxed text-[#5B6B65] dark:text-[#98ACA5]">
                 {activeTrackMeta.description}
               </p>
             </div>
@@ -896,7 +896,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                     className={`rounded-2xl border transition-colors ${
                       isExpanded
                         ? 'border-[#D4AF37]/40 bg-[#FAF8F5] dark:bg-[#0A1412]/80'
-                        : 'border-[#E5DEC9] bg-white dark:border-white/10 dark:bg-[#0F1B18]'
+                        : 'border-[#E5DEC9] bg-white dark:border-white/10 dark:bg-[#0D1C19]'
                     }`}
                   >
                     <button
@@ -925,19 +925,19 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                           <h3 className="text-sm font-bold text-[#16221E] sm:text-base dark:text-[#F3EFE6]">
                             {lesson.title}
                           </h3>
-                          <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+                          <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                             {lesson.subtitle}
                           </p>
                         </div>
                       </div>
                       {isExpanded ? (
                         <ChevronUp
-                          className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]"
+                          className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]"
                           aria-hidden="true"
                         />
                       ) : (
                         <ChevronDown
-                          className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#9EB0AA]"
+                          className="h-5 w-5 shrink-0 text-[#5B6B65] dark:text-[#98ACA5]"
                           aria-hidden="true"
                         />
                       )}
@@ -950,7 +950,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                         </p>
 
                         {/* Authentic Evidence */}
-                        <div className="rounded-2xl border border-[#D4AF37]/30 bg-white px-4 py-3.5 dark:bg-[#101F1C]">
+                        <div className="rounded-2xl border border-[#D4AF37]/30 bg-white px-4 py-3.5 dark:bg-[#0D1C19]">
                           <p className="text-xs font-bold text-[#124E39] dark:text-[#E5C66F]">
                             الدليل الشرعي
                           </p>
@@ -981,7 +981,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
 
                         {/* Practical Life & How to Reply Grid */}
                         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                          <div className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#101F1C]">
+                          <div className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]">
                             <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#124E39] dark:text-[#4AD295]">
                               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>التطبيق العملي في حياتك</span>
@@ -991,7 +991,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                             </p>
                           </div>
 
-                          <div className="rounded-2xl border border-[#D4AF37]/25 bg-white p-4 dark:bg-[#101F1C]">
+                          <div className="rounded-2xl border border-[#D4AF37]/25 bg-white p-4 dark:bg-[#0D1C19]">
                             <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#124E39] dark:text-[#E9CE78]">
                               <MessageSquareQuote
                                 className="h-3.5 w-3.5"
@@ -1006,7 +1006,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                         </div>
 
                         {/* Personal Lesson Reflection & Notes Notebook */}
-                        <div className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#101F1C]">
+                        <div className="rounded-2xl border border-[#E6DEC8] bg-white p-4 dark:border-white/10 dark:bg-[#0D1C19]">
                           <div className="flex items-center justify-between gap-2">
                             <label
                               htmlFor={`note-${lesson.id}`}
@@ -1119,20 +1119,20 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
 
       {/* ==================== SECTION 2: SEARCHABLE Q&A BANK ==================== */}
       {effectiveSection === 'qa' && (
-        <section className="rounded-3xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#D4AF37]/15 dark:bg-[#111F1C]">
+        <section className="rounded-3xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#D4AF37]/15 dark:bg-[#0D1C19]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-bold text-[#16221E] dark:text-[#F3EFE6]">
                 بنك الأسئلة والأجوبة الشرعية العملية
               </h2>
-              <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                 ابحث في المسائل الفقهية والعقدية والشبهات لتحصل على إجابة مختصرة موثقة بالدليل
               </p>
             </div>
 
             <div className="relative w-full sm:w-80">
               <Search
-                className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#9EB0AA]"
+                className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#5B6B65] dark:text-[#98ACA5]"
                 aria-hidden="true"
               />
               <input
@@ -1157,7 +1157,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                 className={`min-h-[38px] rounded-xl px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
                   qaFilter === cat.key
                     ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] hover:text-[#16221E] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                 }`}
               >
                 {cat.label}
@@ -1166,7 +1166,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
           </div>
 
           {filteredQaItems.length === 0 ? (
-            <div className="mt-6 rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#9EB0AA]">
+            <div className="mt-6 rounded-2xl bg-[#FAF8F5] p-8 text-center text-sm text-[#5B6B65] dark:bg-[#0A1412] dark:text-[#98ACA5]">
               لا توجد مسألة مطابقة لبحثك حاليًا. جرّب كلمة أخرى مثل «الصلاة» أو «الزكاة» أو «التوبة».
             </div>
           ) : (
@@ -1205,7 +1205,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                         className={`flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-xl border transition-colors ${
                           isSaved
                             ? 'border-[#D4AF37]/50 bg-[#D4AF37]/15 text-[#14533D] dark:text-[#D4AF37]'
-                            : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#111F1C] dark:text-[#9EB0AA]'
+                            : 'border-[#E5DEC9] bg-white text-[#5B6B65] dark:border-white/10 dark:bg-[#0D1C19] dark:text-[#98ACA5]'
                         }`}
                       >
                         <Bookmark className="h-4 w-4" aria-hidden="true" />
@@ -1217,7 +1217,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                         <p className="text-xs leading-[1.9] text-[#16221E] sm:text-sm dark:text-[#DCE4E0]">
                           {item.detailedAnswer}
                         </p>
-                        <p className="rounded-xl border border-[#D4AF37]/25 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#124E39] dark:bg-[#101F1C] dark:text-[#E9CE78]">
+                        <p className="rounded-xl border border-[#D4AF37]/25 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#124E39] dark:bg-[#0D1C19] dark:text-[#E9CE78]">
                           <strong>الدليل:</strong> {item.evidence}
                         </p>
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1270,14 +1270,14 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
       {effectiveSection === 'quiz' && (
         <section
           data-testid="knowledge-quiz-section"
-          className="rounded-3xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#D4AF37]/15 dark:bg-[#111F1C]"
+          className="rounded-3xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#D4AF37]/15 dark:bg-[#0D1C19]"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DEC9]/70 pb-4 dark:border-white/10">
             <div>
               <h2 className="text-lg font-bold text-[#16221E] dark:text-[#F3EFE6]">
                 اختبار تثبيت العلم الشرعي
               </h2>
-              <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#9EB0AA]">
+              <p className="mt-0.5 text-xs text-[#5B6B65] dark:text-[#98ACA5]">
                 اختبر إلمامك بالمسائل العملية مع تصحيح فوري وبيان الدليل الشرعي لكل إجابة
               </p>
             </div>
@@ -1289,7 +1289,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                 className={`min-h-[36px] rounded-xl px-3 text-xs font-semibold whitespace-nowrap ${
                   quizTrackFilter === 'all'
                     ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                    : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                 }`}
               >
                 شامل
@@ -1302,7 +1302,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                   className={`min-h-[36px] rounded-xl px-3 text-xs font-semibold whitespace-nowrap ${
                     quizTrackFilter === t.key
                       ? 'bg-[#14533D] text-white dark:bg-[#D4AF37] dark:text-[#0A1412]'
-                      : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#9EB0AA]'
+                      : 'border border-[#E5DEC9] bg-[#FAF8F5] text-[#5B6B65] dark:border-white/10 dark:bg-[#0A1412] dark:text-[#98ACA5]'
                   }`}
                 >
                   {t.shortTitle}
@@ -1321,7 +1321,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                 <h3 className="mt-3 text-xl font-bold text-[#16221E] dark:text-[#F3EFE6]">
                   بارك الله في علمك يا {displayName}!
                 </h3>
-                <p className="mt-2 text-sm text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                <p className="mt-2 text-sm text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                   أجبت بشكل صحيح على{' '}
                   <strong className="text-[#14533D] dark:text-[#E9CE78]">
                     {formatArabicNumber(correctCount)} من{' '}
@@ -1376,7 +1376,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                     {wrongAnswers.map((entry) => (
                       <div
                         key={entry.question.id}
-                        className="space-y-1.5 rounded-xl border border-[#E5DEC9] bg-white p-3.5 text-xs sm:text-sm dark:border-white/10 dark:bg-[#111F1C]"
+                        className="space-y-1.5 rounded-xl border border-[#E5DEC9] bg-white p-3.5 text-xs sm:text-sm dark:border-white/10 dark:bg-[#0D1C19]"
                       >
                         <p className="font-bold text-[#16221E] dark:text-[#F3EFE6]">
                           {entry.question.question}
@@ -1387,7 +1387,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
                         <p className="font-bold text-[#14533D] dark:text-[#4AD295]">
                           الصواب: {entry.question.options[entry.question.correctIndex]}
                         </p>
-                        <p className="leading-relaxed text-[#586A63] dark:text-[#C5D1CC]">
+                        <p className="leading-relaxed text-[#586A63] dark:text-[#B4C5BF]">
                           {entry.question.explanation}
                         </p>
                         <p className="text-xs font-semibold text-[#14533D] dark:text-[#E9CE78]">
@@ -1402,7 +1402,7 @@ export const IslamicKnowledgeView: React.FC<IslamicKnowledgeViewProps> = ({
           ) : (
             currentQuizQuestion && (
               <div className="mt-5 space-y-4">
-                <div className="flex items-center justify-between text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#9EB0AA]">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#5B6B65] tabular-nums dark:text-[#98ACA5]">
                   <span>
                     السؤال {formatArabicNumber(quizIndex + 1)} من{' '}
                     {formatArabicNumber(quizQuestions.length)}
