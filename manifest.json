@@ -1,0 +1,60 @@
+{
+  "id": "./",
+  "name": "وِرد — الحفظ والتيسير",
+  "short_name": "وِرد",
+  "description": "رفيقك اليومي الخاص للقرآن والأذكار والتحصين والدعاء — يعمل دون اتصال بالإنترنت.",
+  "start_url": "./",
+  "scope": "./",
+  "dir": "rtl",
+  "lang": "ar",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0A1412",
+  "background_color": "#0A1412",
+  "shortcuts": [
+    {
+      "name": "وِرد اليوم",
+      "short_name": "وِردي",
+      "url": "./?go=today",
+      "icons": [{ "src": "./pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "المصحف",
+      "short_name": "المصحف",
+      "url": "./?go=quran",
+      "icons": [{ "src": "./pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "إذاعة القرآن المباشرة",
+      "short_name": "الإذاعة",
+      "url": "./?go=radio",
+      "icons": [{ "src": "./pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "أجواء الخشوع الصوتية",
+      "short_name": "الخشوع",
+      "url": "./?go=khushu",
+      "icons": [{ "src": "./pwa-192x192.png", "sizes": "192x192" }]
+    }
+  ],
+  "icons": [
+    {
+      "src": "./pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

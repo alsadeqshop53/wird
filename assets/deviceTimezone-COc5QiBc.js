@@ -1,0 +1,1 @@
+var e=`wird_device_timezone_v1`,t=function(){try{let e=Intl.DateTimeFormat().resolvedOptions().timeZone;if(typeof e==`string`&&e.length>0)return e}catch{}try{let t=window.localStorage.getItem(e);if(typeof t==`string`&&t.length>0)return t}catch{}return`UTC`}();try{window.localStorage.setItem(e,t)}catch{}export{t};
