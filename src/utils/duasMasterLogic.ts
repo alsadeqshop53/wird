@@ -244,21 +244,6 @@ export function computeDuaJournalStats(
   };
 }
 
-export function toggleJournalPersistToday(
-  entry: DuaJournalEntry,
-  todayCairo: string
-): DuaJournalEntry {
-  const existing = entry.persistedDates ?? [];
-  const hasToday = existing.includes(todayCairo);
-  const nextDates = hasToday
-    ? existing.filter((d) => d !== todayCairo)
-    : [...existing, todayCairo].sort();
-  return {
-    ...entry,
-    persistedDates: nextDates,
-  };
-}
-
 export function sortAndFilterJournalEntries(
   entries: DuaJournalEntry[],
   options: {
@@ -398,3 +383,4 @@ export const DEFAULT_DAILY_DUA_WIRD = {
   completedDate: undefined as string | undefined,
   completedIds: [] as string[],
 };
+export { toggleJournalPersistToday } from './duasJournalHelpers';

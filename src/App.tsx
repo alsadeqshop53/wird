@@ -288,7 +288,7 @@ import {
   getTimeZoneDateString,
 } from './utils/cairoPrayerTimes';
 import { DEFAULT_PRAYER_LOCATION } from './utils/companionToolsLogic';
-import { toggleJournalPersistToday } from './utils/duasMasterLogic';
+import { toggleJournalPersistToday } from './utils/duasJournalHelpers';
 import { getUiFontScalePercent } from './utils/finalMasterLogic';
 import type { GlobalSearchDestination } from './utils/globalSearchLogic';
 import {

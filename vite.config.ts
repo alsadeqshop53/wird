@@ -35,6 +35,8 @@ export default defineConfig(() => {
       include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
     },
     build: {
+      // تحذيرات الأحجام لا معنى لها هنا: hls.js وdata-knowledge كسولان أصلاً
+      chunkSizeWarningLimit: 700,
       rollupOptions: {
         output: {
           manualChunks(id) {
@@ -45,13 +47,7 @@ export default defineConfig(() => {
               if (id.includes('hls.js')) return 'vendor-hls';
               return 'vendor-misc';
             }
-            if (
-              id.includes('/src/data/quran') ||
-              id.includes('/src/data/mushaf') ||
-              id.includes('/src/data/surahCatalog')
-            ) {
-              return 'data-quran';
-            }
+            // بيانات زاد العلم تُجمع في شانكر واحد يُحمّل عند أول فتح للقسم أو البحث
             if (
               id.includes('/src/data/islamicKnowledge') ||
               id.includes('/src/data/nawawiHadiths') ||
@@ -65,9 +61,7 @@ export default defineConfig(() => {
             ) {
               return 'data-knowledge';
             }
-            if (id.includes('/src/data/')) {
-              return 'data-adhkar-duas';
-            }
+            // باقي البيانات: تُقسَّم تلقائيًا مع مستورداتها الكسولة — لا لصق قسري في شانكر الإقلاع
             return undefined;
           },
         },

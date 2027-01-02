@@ -129,6 +129,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // أصول البيلد المُلوَّنة بالبصمة (/assets/*.hash.js|css): Cache-First مع تحديث خلفي —
+  // البصمة في الاسم تضمن الجِدّة، والزيارة المتكررة تعمل من الكاش بلا انتظار شبكة
+  if (url.origin === self.location.origin && url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.match(request).then(async (cached) => {
+        const network = fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              const copy = response.clone();
+              caches.open(APP_CACHE).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          })
+          .catch(() => undefined);
+        return cached || (await network) || new Response('', { status: 503 });
+      })
+    );
+    return;
+  }
+
   // Navigation & same-origin app bundles: Network-First so updates appear immediately while keeping offline fallback
   if (request.mode === 'navigate' || url.origin === self.location.origin) {
     event.respondWith(
