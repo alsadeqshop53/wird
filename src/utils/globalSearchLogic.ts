@@ -270,7 +270,7 @@ export function searchGlobalAppContent(
     }
   }
 
-  // 4. Knowledge Lessons (5 tracks including Muamalat)
+  // 4. Knowledge Lessons (10 tracks including Muamalat)
   for (const lesson of KNOWLEDGE_LESSONS) {
     const body = `${lesson.subtitle} ${lesson.summary} ${lesson.keyPoints.join(' ')} ${lesson.practicalLife}`;
     const score = scoreMatch(normQuery, lesson.title, body);
@@ -384,7 +384,7 @@ export function searchGlobalAppContent(
     }
   }
 
-  // 8. Q&A Bank (52 questions)
+  // 8. Q&A Bank (104 questions)
   for (const qa of ISLAMIC_QA_BANK) {
     const score = scoreMatch(
       normQuery,

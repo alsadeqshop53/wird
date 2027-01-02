@@ -574,7 +574,7 @@ export const SIDEBAR_CHAPTERS: readonly SidebarChapterNode[] = [
       {
         id: 'knowledge-worship-page',
         titleAr: 'أدلة العبادات',
-        subtitleAr: '١٦ دليلًا فقهيًا عمليًا موثَّقًا',
+        subtitleAr: '١٩ دليلًا فقهيًا عمليًا موثَّقًا',
         target: 'knowledge-worship',
         details: [],
       },

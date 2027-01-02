@@ -339,7 +339,7 @@ export const QuranRadioMiniBar: React.FC<QuranRadioMiniBarProps> = ({
   return (
     <div
       data-testid="quran-radio-mini-bar"
-      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] inset-x-3 z-40 mx-auto max-w-md lg:bottom-5 lg:inset-x-auto lg:left-5 lg:w-80"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] inset-x-3 z-[45] mx-auto max-w-md lg:bottom-5 lg:inset-x-auto lg:left-5 lg:w-80"
     >
       <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#14533D]/35 bg-white/95 px-3 py-2 shadow-xl backdrop-blur-xl dark:border-[#D4AF37]/35 dark:bg-[#0F1F1C]/95">
         <button

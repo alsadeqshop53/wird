@@ -302,7 +302,7 @@ const QUICK_GROUPS: QuickGroup[] = [
       {
         id: 'qa-worship-adv',
         label: 'دليل الصيام والمسافر والزكاة',
-        subtitle: '١٦ دليلًا فقهيًا عمليًا موثَّقًا',
+        subtitle: '١٩ دليلًا فقهيًا عمليًا موثَّقًا',
         icon: BookOpen,
         destination: { tab: 'knowledge', section: 'worship', guideId: 'fasting_advanced' },
       },

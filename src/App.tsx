@@ -1194,9 +1194,21 @@ export default function App() {
       setSidebarOpen(false);
       setDetailPageId(null);
       navigateToSidebarTarget(page.target);
+      // التنقل داخل نفس التاب لازم يرجّعك لأول الصفحة — لا هبوط منتصف الصفحة (جناح 15 P1)
+      window.scrollTo({ top: 0 });
     },
     [navigateToSidebarTarget]
   );
+
+  // الانتقال الموحّد لبطاقة المواقيت في صفحة الأساسيات — يستخدمه الهيرو وقلب العادات (جناح 15)
+  const handleGoToPrayerCompanion = useCallback(() => {
+    setTodayPage('essentials');
+    window.setTimeout(() => {
+      document
+        .querySelector('[data-testid="cairo-prayer-card"]')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 90);
+  }, []);
 
   const handleSidebarNavigate = useCallback(
     (pageId: string) => {
@@ -3394,7 +3406,7 @@ export default function App() {
 
           <nav
             aria-label="التنقل الرئيسي"
-            className="flex items-center gap-4 text-sm font-semibold xl:gap-5"
+            className="no-scrollbar flex min-w-0 items-center gap-2.5 overflow-x-auto text-sm font-semibold xl:gap-4 2xl:gap-5"
           >
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -3405,6 +3417,7 @@ export default function App() {
                   type="button"
                   data-testid={`nav-tab-${item.id}`}
                   onClick={() => setActiveTab(item.id)}
+                  title={item.label}
                   className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 border-b-2 px-1 py-1 whitespace-nowrap ${
                     active
                       ? 'border-[#124E39] text-[#124E39] dark:border-[#E5C66F] dark:text-[#E9CE78]'
@@ -3419,7 +3432,7 @@ export default function App() {
                     }`}
                     aria-hidden="true"
                   />
-                  <span>{item.label}</span>
+                  <span className="hidden 2xl:inline">{item.label}</span>
                 </button>
               );
             })}
@@ -3499,10 +3512,12 @@ export default function App() {
             />
             <span
               aria-hidden="true"
-              className="mx-0.5 h-4 w-px bg-[#E6DEC8] dark:bg-white/15"
+              className="mx-0.5 hidden h-4 w-px bg-[#E6DEC8] min-[1330px]:inline-block dark:bg-white/15"
             />
-            <ShareAppButton variant="compact" />
-            <PWAInstallButton variant="compact" />
+            <span className="hidden items-center gap-0.5 min-[1330px]:inline-flex">
+              <ShareAppButton variant="compact" />
+              <PWAInstallButton variant="compact" />
+            </span>
             <button
               type="button"
               onClick={() =>
@@ -3754,14 +3769,7 @@ export default function App() {
               onSaveDuaToJournal={handleAddJournalEntry}
               onJumpToMilestone={handleJumpToMilestone}
               onExecuteSmartAction={handleExecuteSmartAction}
-              onScrollToPrayerTimes={() => {
-                setTodayPage('essentials');
-                window.setTimeout(() => {
-                  document
-                    .querySelector('[data-testid="cairo-prayer-card"]')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }, 90);
-              }}
+              onScrollToPrayerTimes={handleGoToPrayerCompanion}
             />
 
             {/* شريط الاستغفار السريع على الموبايل — بلا أي تبديل أوضاع (شُل نهائيًا وفق نموذج السلم) */}
@@ -3962,6 +3970,8 @@ export default function App() {
                     onDeleteCustomHabit={handleDeleteCustomHabit}
                     onQuickIstighfarAdd={handleIstighfarIncrement}
                     onNavigateTab={setActiveTab}
+                    onNavigateTarget={navigateToSidebarTarget}
+                    onGoToPrayerEssentials={handleGoToPrayerCompanion}
                     onJumpToHeartPharmacy={handleJumpToHeartPharmacy}
                   />
                 </div>
@@ -4420,8 +4430,9 @@ export default function App() {
         </footer>
       </main>
 
-      {/* Subtle Floating Quick-Istighfar Button (Desktop only — mobile uses non-overlapping inline button) */}
-      {activeTab === 'today' && (
+      {/* Subtle Floating Quick-Istighfar Button (Desktop only — mobile uses non-overlapping inline button)
+          مُخفى عند رسوّ الإذاعة حتى لا يُغطّيه الميني بار ولا العكس (جناح 15 P0) */}
+      {activeTab === 'today' && !(radioStation && !radioOpen) && (
         <button
           type="button"
           data-testid="quick-istighfar-fab"

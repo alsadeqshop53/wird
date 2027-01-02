@@ -30,6 +30,7 @@ import {
   getCurrentSpiritualWindow,
 } from '../utils/dailyHubLogic';
 import { formatArabicNumber } from '../utils/wirdLogic';
+import type { SidebarTarget } from '../data/sidebarRegistry';
 
 interface DailyWorshipHubCardProps {
   todayCairo: string;
@@ -43,6 +44,10 @@ interface DailyWorshipHubCardProps {
   onDeleteCustomHabit: (habitId: string) => void;
   onQuickIstighfarAdd: (delta: number) => void;
   onNavigateTab: (tab: AppTab) => void;
+  /** روابط عميقة للوجهات الفعلية بدل البوابات — إن وُجدت (جناح 15) */
+  onNavigateTarget?: (target: SidebarTarget) => void;
+  /** الانتقال لصفحة الأساسيات مع تمرير لبطاقة المواقيت — يعالج البلاطة الميتة (جناح 15 P1) */
+  onGoToPrayerEssentials?: () => void;
   onJumpToHeartPharmacy: (stateId: string) => void;
 }
 
@@ -60,6 +65,8 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
   onDeleteCustomHabit,
   onQuickIstighfarAdd,
   onNavigateTab,
+  onNavigateTarget,
+  onGoToPrayerEssentials,
   onJumpToHeartPharmacy,
 }) => {
   const [now, setNow] = useState<Date>(() => new Date());
@@ -215,11 +222,15 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
         {/* Pillar 1: Prayers & Sunnah */}
         <button
           type="button"
-          onClick={() =>
+          onClick={() => {
+            if (onGoToPrayerEssentials) {
+              onGoToPrayerEssentials();
+              return;
+            }
             document
               .querySelector('[data-testid="cairo-prayer-card"]')
-              ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-          }
+              ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }}
           className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
         >
           <span className="text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
@@ -254,7 +265,11 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
         {/* Pillar 3: Adhkar */}
         <button
           type="button"
-          onClick={() => onNavigateTab('library')}
+          onClick={() =>
+            onNavigateTarget
+              ? onNavigateTarget('library-adhkar')
+              : onNavigateTab('library')
+          }
           className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
         >
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
@@ -293,7 +308,11 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
           </p>
           <button
             type="button"
-            onClick={() => onNavigateTab('duas')}
+            onClick={() =>
+              onNavigateTarget
+                ? onNavigateTarget('duas-istighfar')
+                : onNavigateTab('duas')
+            }
             className="mt-0.5 text-right text-[11px] text-[#14533D] hover:underline dark:text-[#E9CE78]"
           >
             السبحة والأدعية ←
@@ -303,7 +322,11 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
         {/* Pillar 5: Sadaqah & Muhasabah */}
         <button
           type="button"
-          onClick={() => onNavigateTab('record')}
+          onClick={() =>
+            onNavigateTarget
+              ? onNavigateTarget('record-log')
+              : onNavigateTab('record')
+          }
           className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
         >
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">
@@ -321,7 +344,11 @@ export const DailyWorshipHubCard: React.FC<DailyWorshipHubCardProps> = ({
         {/* Pillar 6: Islamic Knowledge & Nawawi */}
         <button
           type="button"
-          onClick={() => onNavigateTab('knowledge')}
+          onClick={() =>
+            onNavigateTarget
+              ? onNavigateTarget('knowledge-lessons')
+              : onNavigateTab('knowledge')
+          }
           className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-3.5 text-right transition-colors hover:border-[#D4AF37]/50 dark:border-white/10 dark:bg-[#0F1B18]"
         >
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B6B65] dark:text-[#9EB0AA]">

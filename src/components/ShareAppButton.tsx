@@ -117,7 +117,7 @@ export const ShareAppButton: React.FC<ShareAppButtonProps> = ({
           onClick={() => setOpen(true)}
           aria-label="إهداء ومشاركة تطبيق وِرد لمن تحب"
           title="إهداء التطبيق لمن تحب"
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#9A7418] transition hover:bg-[#D4AF37]/15 active:scale-90 dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
+          className="relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#9A7418] transition hover:bg-[#D4AF37]/15 active:scale-90 after:absolute after:-inset-1 after:content-[''] dark:text-[#E5C66F] dark:hover:bg-[#E5C66F]/15"
         >
           <Gift className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
